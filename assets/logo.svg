@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="akrasya mutfak">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500&amp;display=swap');</style>
+  </defs>
+  <rect width="600" height="600" fill="#01261F"/>
+  <text x="300" y="300" text-anchor="middle" font-family="Quicksand, 'Varela Round', sans-serif" font-weight="500" font-size="128" letter-spacing="2" fill="#B9B4A0">akrasya</text>
+  <line x1="78" y1="372" x2="300" y2="372" stroke="#B9B4A0" stroke-width="7" stroke-linecap="round"/>
+  <text x="522" y="392" text-anchor="end" font-family="Quicksand, 'Varela Round', sans-serif" font-weight="500" font-size="64" letter-spacing="1" fill="#B9B4A0">mutfak</text>
+</svg>
