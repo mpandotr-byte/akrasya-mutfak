@@ -114,10 +114,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Aşama sınırları (kaydırma oranı)
   const B = [0, 0.07, 0.24, 0.40, 0.55, 0.72, 1];
   // Render zaman çizelgesi: kaydırma oranı → kare (1..240)
-  // 1-30 ölçü çizgileri · 30-82 gövdeler · 82-124 kapaklar · 124-165 tezgah/ankastre
-  // 165-212 ışıklar + aksesuar · 212-240 son kamera süzülmesi
+  // 1-5 boş oda · 5-72 gövdeler · 72-132 kapaklar · 132-186 tezgah/ankastre
+  // 186-240 ışıklar + aksesuar (fotogerçekçi AI kareleri)
   const COUNT = 240;
-  const FMAP = [[0, 1], [0.07, 30], [0.24, 82], [0.40, 124], [0.55, 165], [0.72, 212], [1, 240]];
+  const FMAP = [[0, 1], [0.07, 5], [0.24, 72], [0.40, 132], [0.55, 186], [0.72, 240], [1, 240]];
   const frameAt = p => {
     for (let k = 0; k < FMAP.length - 1; k++) {
       const [p0, f0] = FMAP[k], [p1, f1] = FMAP[k + 1];
@@ -138,7 +138,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function render(p) {
     // kare: ilk aşamada intro animasyonu ile kaydırmanın büyüğü
-    player.render(Math.max(frameAt(p), 1 + intro * 27));
+    player.render(Math.max(frameAt(p), 1 + intro * 4));
 
     sticky.style.setProperty('--night', String(easeOut(clamp((p - B[4]) / (B[5] - B[4])))));
     sticky.style.setProperty('--tag', String(clamp((p - B[5]) / 0.1)));
