@@ -128,7 +128,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const player = new SeqPlayer(canvas, {
     count: COUNT,
-    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=21',
+    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=23',
     maxDpr: 1.5,
     focus: [0.5, 0.5]
   });
@@ -797,7 +797,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (v !== '3b') { if (api) api.stop(); return; }
     if (api) { api.start(); sync3d(); return; }
     stage.classList.add('is-busy');
-    apiP = apiP || import(new URL('js/cfg3d.js?v=9', document.baseURI).href).then(mod => (api = mod.create(gl)));
+    apiP = apiP || import(new URL('js/cfg3d.js?v=11', document.baseURI).href).then(mod => (api = mod.create(gl)));
     apiP.then(() => { stage.classList.remove('is-busy'); if (view === '3b') { api.start(); sync3d(); } })
       .catch(() => { stage.classList.remove('is-busy'); v3d.hidden = true; apiP = null; setView('foto'); });
   }
@@ -822,7 +822,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const n = e.target.name;
     if (n === 'model') { const h = form.querySelector(`input[name="handle"][value="${DEF_HANDLE[e.target.value]}"]`); if (h) h.checked = true; }
     if (GROUPS.includes(n)) render();
-    if (n === 'lay' || n === 'ada') fitIsland();
+    if (n === 'lay' || n === 'ada' || n === 'a') fitIsland();
     measure();
     if (ONLY3D.includes(n) && view !== '3b') setView('3b'); else sync3d();
     capText();
