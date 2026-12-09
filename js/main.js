@@ -559,3 +559,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   show(1);
 })();
+
+/* Mobil: teklif formu ekrandayken alttaki sabit butonlar formun üstüne binmesin */
+(function quoteInView() {
+  const q = document.getElementById('teklif');
+  if (!q || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => document.body.classList.toggle('in-quote', es[0].isIntersecting), { rootMargin: '-15% 0px -15% 0px' }).observe(q);
+})();
