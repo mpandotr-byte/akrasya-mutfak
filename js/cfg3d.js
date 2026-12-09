@@ -74,7 +74,7 @@ function floorTex(kind) {
 export function create(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(max-width: 900px)').matches ? 1.75 : 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -85,7 +85,7 @@ export function create(canvas) {
   scene.add(new THREE.HemisphereLight('#FFFBF4', '#B5A996', 0.85));
   const fill = new THREE.DirectionalLight('#FFF2E2', 0.7); scene.add(fill); scene.add(fill.target);
   const sun = new THREE.DirectionalLight('#FFF1DC', 3.0);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 7;
+  sun.castShadow = true; { const sm = matchMedia('(max-width: 900px)').matches ? 2048 : 4096; sun.shadow.mapSize.set(sm, sm); } sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 7;
   scene.add(sun, sun.target);
 
   const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 80);
@@ -107,6 +107,10 @@ export function create(canvas) {
     ceil: std({ color: '#F7F4EE', roughness: 1, emissive: '#F7F1E6', emissiveIntensity: 0.42 }),
     sky: new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 3.7, 4.0) }),
     plinth: std({ color: '#121212', roughness: 0.7 }),
+    carc: std({ color: '#0B0B0B', roughness: 0.95 }),
+    chrome: std({ color: '#DADDE0', roughness: 0.1, metalness: 1 }),
+    ring: new THREE.MeshBasicMaterial({ color: '#4A4A4E' }),
+    disp: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 1.1, 1.5) }),
     steel: std({ color: '#C6C9CD', roughness: 0.28, metalness: 1 }),
     glass: phy({ color: '#08080A', roughness: 0.04, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.03 }),
     black: std({ color: '#141414', roughness: 0.4, metalness: 0.7 }),
@@ -129,6 +133,31 @@ export function create(canvas) {
   real('ceviz.webp', WOODS, 'ceviz'); real('mese.webp', WOODS, 'mese');
   real('mermer-beyaz.webp', STONES, 'beyaz'); real('mermer-siyah.webp', STONES, 'siyah'); real('traverten.webp', STONES, 'krem');
   real('parke.webp', FLOORS, 'mese', 'koyu'); real('beton.webp', FLOORS, 'beton');
+  // zemin yansıması: sahne, zeminin altındaki sanal kameradan düşük çözünürlükte çizilir
+  const reflRT = new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+  const vcam = new THREE.PerspectiveCamera(), floorU = { tRefl: { value: reflRT.texture }, reflM: { value: new THREE.Matrix4() }, reflK: { value: 0.5 }, reflBlur: { value: 2.0 } };
+  let floorMesh = null, reflOK = true;
+  M.floor.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, floorU);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 reflM;\nvarying vec4 vRefl;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvRefl = reflM * modelMatrix * vec4( transformed, 1.0 );');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tRefl;\nuniform float reflK;\nuniform float reflBlur;\nvarying vec4 vRefl;')
+      .replace('#include <opaque_fragment>', 'float rFres = pow( 1.0 - clamp( dot( normalize( vViewPosition ), normal ), 0.0, 1.0 ), 2.2 );\nvec3 rCol = texture2D( tRefl, vRefl.xy / vRefl.w, reflBlur ).rgb;\noutgoingLight += min( rCol, vec3( 1.1 ) ) * reflK * ( 0.06 + 0.94 * rFres );\n#include <opaque_fragment>');
+  };
+  const _f = new THREE.Vector3(), _u = new THREE.Vector3(), _bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+  function reflect() {
+    if (!reflOK || !floorMesh) return;
+    try {
+      camera.updateMatrixWorld(); camera.getWorldDirection(_f); _u.set(0, 1, 0).applyQuaternion(camera.quaternion);
+      vcam.position.set(camera.position.x, -camera.position.y, camera.position.z); vcam.up.set(_u.x, -_u.y, _u.z);
+      vcam.lookAt(vcam.position.x + _f.x, vcam.position.y - _f.y, vcam.position.z + _f.z);
+      vcam.fov = camera.fov; vcam.aspect = camera.aspect; vcam.near = camera.near; vcam.far = camera.far; vcam.updateProjectionMatrix(); vcam.updateMatrixWorld();
+      floorU.reflM.value.copy(_bias).multiply(vcam.projectionMatrix).multiply(vcam.matrixWorldInverse);
+      const prev = renderer.getRenderTarget(); floorMesh.visible = false;
+      renderer.setRenderTarget(reflRT); renderer.clear(); renderer.render(scene, vcam);
+      renderer.setRenderTarget(prev); floorMesh.visible = true;
+    } catch (e) { reflOK = false; floorU.reflK.value = 0; if (floorMesh) floorMesh.visible = true; }
+  }
   const unit = new THREE.BoxGeometry(1, 1, 1);
   const cyl = new THREE.CylinderGeometry(1, 1, 1, 20);
   const sph = new THREE.SphereGeometry(1, 28, 20);
@@ -154,6 +183,17 @@ export function create(canvas) {
     const m = new THREE.Mesh(cyl, mat); m.scale.set(r, len, r); m.position.set(x, y, z);
     if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2;
     m.castShadow = true; parent.add(m); return m;
+  }
+
+  /* gövde: kapakların arkasında koyu derz bırakır (kapak araları gerçek dolap gibi okunur) */
+  function carcass(g, x, y, w, h, d, mat, inset) {
+    box(g, w, h, d - 0.004, mat, x, y, 0);
+    if (w > 0.06) box(g, w - 0.036, h - (inset ? 0.036 : 0), 0.004, M.carc, x + 0.018, y + (inset ? 0.018 : 0), d - 0.004, false);
+  }
+  function tap(g, mat, x, y, z) { // kuğu boynu batarya
+    const pts = [[0, 0, 0], [0, 0.24, 0], [0, 0.33, 0.035], [0, 0.345, 0.1], [0, 0.31, 0.165], [0, 0.265, 0.18]].map(p => new THREE.Vector3(p[0], p[1], p[2]));
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.0105, 12, false), mat); m.position.set(x, y, z); m.castShadow = true; g.add(m);
+    rod(g, 0.021, 0.035, mat, x, y + 0.0175, z, 'y'); rod(g, 0.005, 0.085, mat, x + 0.05, y + 0.075, z, 'x');
   }
 
   /* kapak: ön yüzü z düzleminde, (x,y) sol alt köşe */
@@ -184,7 +224,12 @@ export function create(canvas) {
     // alt dolaplar
     if (bl > 0.05) {
       box(g, bl, PL, BD - 0.08, M.plinth, bx, 0, 0);
-      box(g, bl, BH, BD - 0.022, M.front, bx, PL, 0);
+      const hasSink = !!o.sink && bl > 1.7, SW = 0.5, SZ0 = 0.13, SZ1 = 0.5, SDp = 0.19;
+      const sx = bx + bl * (o.tall === 'start' ? 0.28 : 0.72) - 0.25, hx = bx + bl * (o.tall === 'start' ? 0.68 : 0.3) - 0.3;
+      if (hasSink) {
+        carcass(g, bx, PL, sx - bx, BH, BD - 0.022, M.front); carcass(g, sx + SW, PL, bx + bl - sx - SW, BH, BD - 0.022, M.front);
+        box(g, SW, BH - SDp - 0.01, BD - 0.03, M.carc, sx, PL, 0);
+      } else carcass(g, bx, PL, bl, BH, BD - 0.022, M.front);
       const n = Math.max(1, Math.round(bl / 0.6)), w = bl / n, top = c.handle === 'yok' ? 0.028 : 0;
       if (top) box(g, bl, top, 0.01, M.plinth, bx, PL + BH - top, BD - 0.03, false); // kulpsuz kanal
       for (let i = 0; i < n; i++) {
@@ -193,20 +238,29 @@ export function create(canvas) {
           hs.forEach(hh => { y -= hh; door(g, c, x, y, w, hh, BD - 0.022, M.front, c.handle === 'dugme' ? 'mid' : 'top'); }); }
         else door(g, c, x, PL, w, BH - top, BD - 0.022, M.front, c.model === 'shaker' || c.handle === 'dugme' ? 'top' : 'top');
       }
-      box(g, bl + (o.tall ? 0 : 0), WT, BD + 0.02, M.stone, bx, PL + BH, 0);             // tezgah
+      if (hasSink) {                                                                        // tezgah (evye boşluklu)
+        box(g, sx - bx, WT, BD + 0.02, M.stone, bx, PL + BH, 0); box(g, bx + bl - sx - SW, WT, BD + 0.02, M.stone, sx + SW, PL + BH, 0);
+        box(g, SW, WT, SZ0, M.stone, sx, PL + BH, 0); box(g, SW, WT, BD + 0.02 - SZ1, M.stone, sx, PL + BH, SZ1);
+        const by = CT - SDp, t = 0.006;                                                      // tezgah altı çelik evye
+        box(g, SW, t, SZ1 - SZ0, M.steel, sx, by, SZ0, false);
+        box(g, SW, SDp - WT, t, M.steel, sx, by, SZ0 - t, false); box(g, SW, SDp - WT, t, M.steel, sx, by, SZ1, false);
+        box(g, t, SDp - WT, SZ1 - SZ0, M.steel, sx - t, by, SZ0, false); box(g, t, SDp - WT, SZ1 - SZ0, M.steel, sx + SW, by, SZ0, false);
+        rod(g, 0.028, 0.004, M.plinth, sx + SW / 2, by + t + 0.002, (SZ0 + SZ1) / 2, 'y').castShadow = false;
+      } else box(g, bl, WT, BD + 0.02, M.stone, bx, PL + BH, 0);
       const bsTop = c.upper === 'yok' || o.low ? CT + 0.12 : UY;
       box(g, bl, bsTop - CT, 0.015, M.stone, bx, CT, 0, false);                             // tezgah arası
       if (c.upper !== 'yok' && !o.low) {                                                    // üst dolaplar
         const uh = (c.upper === 'tavan' ? c.h - 0.02 : 2.16) - UY, um = c.model === 'modern' || c.model === 'japandi' ? M.wood : M.front;
-        box(g, bl, uh, UD - 0.02, um, bx, UY, 0);
+        carcass(g, bx, UY, bl, uh, UD - 0.02, um, true);
         for (let i = 0; i < n; i++) door(g, c, bx + i * w, UY, w, uh, UD - 0.02, um, c.handle === 'yok' ? null : 'low');
         box(g, bl - 0.04, 0.006, 0.02, M.glow, bx + 0.02, UY - 0.007, UD - 0.08, false);    // dolap altı LED
       }
-      if (o.sink && bl > 1.7) {                                                             // evye, batarya, ocak
-        const sx = bx + bl * (o.tall === 'start' ? 0.28 : 0.72) - 0.25, hx = bx + bl * (o.tall === 'start' ? 0.68 : 0.3) - 0.3;
-        box(g, 0.5, 0.004, 0.4, M.black, sx, CT, 0.12, false);
-        rod(g, 0.011, 0.3, M.black, sx + 0.25, CT + 0.15, 0.07, 'y'); rod(g, 0.009, 0.16, M.black, sx + 0.25, CT + 0.3, 0.15, 'z');
-        box(g, 0.6, 0.005, 0.5, M.glass, hx, CT, 0.07, false);
+      if (hasSink) {                                                                        // batarya, ocak, davlumbaz
+        tap(g, c.model === 'shaker' ? M.brass : c.model === 'modern' ? M.chrome : M.black, sx + SW / 2, CT, 0.07);
+        box(g, 0.6, 0.006, 0.5, M.glass, hx, CT, 0.07, false);
+        [[0.16, 0.36, 0.075], [0.44, 0.36, 0.095], [0.16, 0.15, 0.095], [0.44, 0.15, 0.075]].forEach(b => { const r = new THREE.Mesh(new THREE.RingGeometry(b[2] - 0.003, b[2], 48), M.ring); r.rotation.x = -Math.PI / 2; r.position.set(hx + b[0], CT + 0.0068, 0.07 + 0.5 - b[1]); g.add(r); });
+        box(g, 0.14, 0.0005, 0.012, M.ring, hx + 0.23, CT + 0.0062, 0.07 + 0.455, false);
+        if (c.upper !== 'yok' && !o.low) box(g, 0.56, 0.025, UD + 0.06, M.steel, hx + 0.02, UY - 0.03, 0, false);
         const vx = (sx + hx) / 2 + 0.3;                                                     // vazo ve kesme tahtaları
         rod(g, 0.05, 0.16, M.clay, vx, CT + 0.08, 0.2, 'y'); const vs = new THREE.Mesh(sph, M.clay); vs.scale.set(0.07, 0.06, 0.07); vs.position.set(vx, CT + 0.2, 0.2); vs.castShadow = true; g.add(vs);
         [[-0.05, 0.32, 0.5], [0.06, 0.4, -0.3], [0, 0.46, 0.15]].forEach(p => { const st = rod(g, 0.004, p[1], M.leaf, vx + p[0], CT + 0.24 + p[1] / 2, 0.2, 'y'); st.rotation.z = p[2]; });
@@ -216,7 +270,7 @@ export function create(canvas) {
     // boy dolaplar: buzdolabı + fırın kolonu
     if (tallW) {
       box(g, tallW, PL, BD - 0.08, M.plinth, tx, 0, 0);
-      box(g, tallW, tallH - PL, BD - 0.022, tallMat, tx, PL, 0);
+      carcass(g, tx, PL, tallW, tallH - PL, BD - 0.022, tallMat, true);
       const fw = tallW > 0.6 ? 0.9 : 0.6, fx = o.tall === 'end' ? tx + tallW - fw : tx, ox = o.tall === 'end' ? tx : tx + fw;
       if (c.model === 'modern') { // inox buzdolabı
         box(g, fw - 0.02, 1.95 - PL, 0.03, M.steel, fx + 0.01, PL, BD - 0.022);
@@ -230,7 +284,13 @@ export function create(canvas) {
       }
       if (tallW > 0.6) {
         door(g, c, ox, PL, 0.6, 0.62, BD - 0.022, tallMat, c.handle === 'yok' ? null : 'top');
-        [0.74, 1.22].forEach(y => { box(g, 0.56, 0.44, 0.02, M.glass, ox + 0.02, y, BD - 0.02); rod(g, 0.006, 0.44, M.steel, ox + 0.3, y + 0.395, BD + 0.02, 'x'); });
+        [0.74, 1.22].forEach(y => {                                                          // ankastre fırın + mikrodalga
+          box(g, 0.564, 0.452, 0.02, M.black, ox + 0.018, y, BD - 0.022);
+          box(g, 0.5, 0.27, 0.004, M.glass, ox + 0.05, y + 0.045, BD - 0.002, false);
+          rod(g, 0.007, 0.46, M.steel, ox + 0.3, y + 0.352, BD + 0.03, 'x'); [-0.2, 0.2].forEach(dx => rod(g, 0.005, 0.03, M.steel, ox + 0.3 + dx, y + 0.352, BD + 0.014, 'z'));
+          box(g, 0.1, 0.02, 0.002, M.disp, ox + 0.25, y + 0.405, BD - 0.002, false);
+          [-0.19, 0.19].forEach(dx => rod(g, 0.014, 0.012, M.steel, ox + 0.3 + dx, y + 0.415, BD + 0.004, 'z'));
+        });
         door(g, c, ox, 1.70, 0.6, tallH - 1.70, BD - 0.022, tallMat, null);
       }
     }
@@ -241,7 +301,7 @@ export function create(canvas) {
     const g = new THREE.Group(), L = c.il, D = c.id, fall = c.model === 'modern' || c.model === 'mono';
     const seatL = L >= 2.0 ? Math.min(1.1, L * 0.38) : 0, bodyL = L - seatL - (fall ? 0.03 : 0), x0 = fall ? 0.03 : 0;
     box(g, bodyL - 0.06, PL, D - 0.16, M.plinth, x0 + 0.03, 0, 0.08);
-    box(g, bodyL, BH, D - 0.04, M.front, x0, PL, 0.02);
+    box(g, bodyL, BH, D - 0.044, M.front, x0, PL, 0.02); box(g, bodyL - 0.036, BH, 0.004, M.carc, x0 + 0.018, PL, D - 0.024, false);
     const n = Math.max(1, Math.round(bodyL / 0.9)), w = bodyL / n, top = c.handle === 'yok' ? 0.028 : 0;
     for (let i = 0; i < n; i++) [0, 1].forEach(r => {
       const hh = (BH - top) / 2;
@@ -257,6 +317,7 @@ export function create(canvas) {
         const s = new THREE.Mesh(cyl, sm); s.scale.set(0.19, 0.05, 0.19); s.position.set(sx, 0.66, sz); s.castShadow = true; g.add(s);
         [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(p => rod(g, 0.012, 0.64, lm, sx + p[0] * 0.13, 0.32, sz + p[1] * 0.13, 'y'));
         box(g, 0.34, 0.16, 0.02, sm, sx - 0.17, 0.74, sz + 0.16);
+        { const fr = new THREE.Mesh(new THREE.TorusGeometry(0.184, 0.006, 8, 36), lm); fr.rotation.x = Math.PI / 2; fr.position.set(sx, 0.24, sz); g.add(fr); }
       }
     }
     const bw = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M.black); bw.scale.set(0.17, 0.09, 0.17); bw.position.set(L * 0.3, CT + 0.1 + (c.model === 'shaker' ? 0.01 : 0), D * 0.45); bw.castShadow = true; g.add(bw);
@@ -275,9 +336,9 @@ export function create(canvas) {
     root = new THREE.Group(); scene.add(root);
     // malzemeleri güncelle
     M.front.color.set(c.frontHex); M.front.roughness = c.model === 'shaker' ? 0.62 : 0.5;
-    M.wood.map = WOODS[c.woodKey || (c.model === 'shaker' ? 'ceviz' : 'mese')]; M.wood.needsUpdate = true;
+    M.wood.map = WOODS[c.woodKey || (c.model === 'shaker' ? 'ceviz' : 'mese')]; M.wood.bumpMap = M.wood.map; M.wood.bumpScale = 0.35; M.wood.needsUpdate = true;
     M.stone.map = STONES[c.top]; M.stone.roughness = c.top === 'krem' ? 0.42 : 0.14; M.stone.clearcoat = c.top === 'krem' ? 0.1 : 0.55; M.stone.needsUpdate = true;
-    const ft = FLOORS[c.floor]; M.floor.map = ft; M.floor.color.set(c.floor === 'koyu' && ft === FLOORS.mese ? '#6E5240' : c.floor === 'beton' ? '#D9D6D0' : '#CFC4B4'); M.floor.roughness = c.floor === 'beton' ? 0.7 : 0.42; M.floor.needsUpdate = true;
+    const ft = FLOORS[c.floor]; M.floor.map = ft; M.floor.color.set(c.floor === 'koyu' && ft === FLOORS.mese ? '#6E5240' : c.floor === 'beton' ? '#C9C6C0' : '#B9AD9C'); M.floor.roughness = c.floor === 'beton' ? 0.7 : 0.42; M.floor.needsUpdate = true;
 
     const W = c.a, lay = c.lay;
     let D = Math.max(BD + 1.6, lay === 'l' || lay === 'u' ? c.b : 0, lay === 'u' ? c.c : 0);
@@ -287,11 +348,13 @@ export function create(canvas) {
     const wx0 = lw ? 0 : -SM, wx1 = rw ? W : W + SM, DR = D + 3.2, RW = wx1 - wx0;             // kapalı oda
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(RW, DR), M.floor);
     { const sc = ft.image && ft.image.width > 1500 ? (c.floor === 'beton' ? 3.0 : 2.4) : (c.floor === 'beton' ? 2.4 : 1.6); ft.repeat.set(RW / sc, DR / sc); }
-    fl.rotation.x = -Math.PI / 2; fl.position.set((wx0 + wx1) / 2, 0, DR / 2); fl.receiveShadow = true; root.add(fl);
+    fl.rotation.x = -Math.PI / 2; fl.position.set((wx0 + wx1) / 2, 0, DR / 2); fl.receiveShadow = true; root.add(fl); floorMesh = fl;
+    floorU.reflK.value = reflOK ? (c.floor === 'beton' ? 0.22 : c.floor === 'koyu' ? 0.42 : 0.3) : 0; floorU.reflBlur.value = c.floor === 'beton' ? 3.0 : 2.0;
     box(root, RW, c.h, 0.1, M.wall, wx0, 0, -0.1, false);
     const win = !rw;                                                                             // boş yan duvarda pencere
     const cl = new THREE.Mesh(new THREE.PlaneGeometry(RW, DR), M.ceil); cl.rotation.x = Math.PI / 2; cl.position.set((wx0 + wx1) / 2, c.h, DR / 2); cl.castShadow = win; root.add(cl);
-    [0.95, Math.min(D - 0.3, 2.4)].forEach(z => { const l = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(W, 4) * 0.7, 0.035), M.glow); l.rotation.x = Math.PI / 2; l.position.set(W / 2, c.h - 0.004, z); root.add(l); }); // tavan lineer LED (yalnız alttan görünür)
+    { const sg = new THREE.CircleGeometry(0.042, 24), nx = Math.max(2, Math.round(W / 1.1));                                  // tavan spotları
+      [1.05, Math.min(D - 0.2, 2.5)].forEach(z => { for (let k = 0; k < nx; k++) { const d = new THREE.Mesh(sg, M.glow); d.rotation.x = Math.PI / 2; d.position.set(W * (k + 0.5) / nx, c.h - 0.004, z); root.add(d); } }); }
     box(root, RW, 0.08, 0.012, M.wall, wx0, 0, 0, false);                                        // süpürgelik
     const strip = (x, ry, z0, z1, y0, y1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), M.wall); m.rotation.y = ry; m.position.set(x, (y0 + y1) / 2, (z0 + z1) / 2); m.receiveShadow = true; m.castShadow = win; root.add(m); };
     strip(wx0, Math.PI / 2, 0, DR, 0, c.h);                                                      // yan duvarlar tek yüzlü: dışarıdan bakınca görüşü kapatmaz
@@ -330,7 +393,7 @@ export function create(canvas) {
     const dir = had && lay === lastLay ? off.normalize() : new THREE.Vector3(lay === 'u' ? 0 : lay === 'par' ? -0.18 : -0.34, lay === 'u' ? 0.22 : lay === 'par' ? 0.46 : 0.16, 1).normalize(); lastLay = lay;
     const azM = lay === 'u' ? 0.16 : 0.3; controls.minAzimuthAngle = -Math.PI * azM; controls.maxAzimuthAngle = Math.PI * azM;
     camera.position.copy(target).addScaledVector(dir, baseDist * zoom);
-    controls.target.copy(target); controls.update(); dirty = true;
+    controls.target.copy(target); controls.update(); renderer.shadowMap.needsUpdate = true; dirty = true;
   }
 
   let composer = null, gtao = null;
@@ -347,10 +410,11 @@ export function create(canvas) {
   } catch (e) { composer = null; }
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); }
+    renderer.setSize(w, h, false); { const pr = renderer.getPixelRatio(); reflRT.setSize(Math.max(64, Math.round(w * pr / 2)), Math.max(64, Math.round(h * pr / 2))); } if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); }
     camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true;
   }
   function draw() {
+    reflect();
     if (composer) { try { composer.render(); return; } catch (e) { composer = null; } }
     renderer.render(scene, camera);
   }

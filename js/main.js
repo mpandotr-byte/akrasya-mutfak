@@ -33,10 +33,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const waHref = CONFIG.whatsapp
     ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Merhaba Akrasya Mutfak, bilgi almak istiyorum.')}`
     : '#teklif';
-  $$('.js-wa-link').forEach(a => {
-    a.setAttribute('href', waHref);
-    if (!CONFIG.whatsapp) a.removeAttribute('target');
-  });
+  $$('.js-wa-link').forEach(a => { a.setAttribute('href', waHref); a.hidden = !CONFIG.whatsapp; });
+  $$('.js-ig-alt').forEach(a => (a.hidden = !!CONFIG.whatsapp));
+  $$('.js-phone-row').forEach(p => (p.hidden = !CONFIG.phone));
+  $$('.js-mail-row').forEach(p => (p.hidden = !CONFIG.email));
   $$('.js-mail-link').forEach(a => a.setAttribute('href', CONFIG.email ? 'mailto:' + CONFIG.email : '#teklif'));
   if (CONFIG.email) $$('.js-mail-text').forEach(s => (s.textContent = CONFIG.email));
   const y = $('#yil'); if (y) y.textContent = new Date().getFullYear();
@@ -128,7 +128,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const player = new SeqPlayer(canvas, {
     count: COUNT,
-    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=18',
+    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=21',
     maxDpr: 1.5,
     focus: [0.5, 0.5]
   });
@@ -485,16 +485,17 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const text = buildText();
     $('#qzText').textContent = text;
 
-    const wa = $('#sendWa');
-    if (CONFIG.whatsapp) {
-      wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
-      wa.removeAttribute('aria-disabled'); wa.style.opacity = '';
-    } else {
-      wa.removeAttribute('href'); wa.setAttribute('aria-disabled', 'true');
-      wa.style.opacity = '.45'; wa.title = 'WhatsApp numarası henüz tanımlanmadı';
+    const wa = $('#sendWa'), mail = $('#sendMail'), ig = $('#sendIg'), msg = $('#qzDoneMsg');
+    wa.hidden = !CONFIG.whatsapp; mail.hidden = !CONFIG.email;
+    if (CONFIG.whatsapp) wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+    if (CONFIG.email) mail.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Fiyat teklifi talebi – ' + (data()['Ad Soyad'] || ''))}&body=${encodeURIComponent(text)}`;
+    // WhatsApp / e-posta tanımlı değilse talep Instagram mesajıyla iletilir: özet panoya kopyalanır
+    const igOnly = !CONFIG.whatsapp && !CONFIG.email;
+    ig.hidden = !igOnly;
+    if (igOnly) {
+      msg.textContent = '"Instagram\'dan gönder"e dokunun: talep özetiniz kopyalanır ve mesaj ekranı açılır. Özeti yapıştırıp göndermeniz yeterli; en kısa sürede dönüş yapıp keşif randevusu planlayalım.';
+      ig.onclick = () => { try { navigator.clipboard.writeText(text); } catch (_) {} ig.textContent = 'Özet kopyalandı · Instagram açılıyor'; setTimeout(() => (ig.textContent = "Instagram'dan gönder"), 4000); };
     }
-    const mail = $('#sendMail');
-    mail.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Fiyat teklifi talebi – ' + (data()['Ad Soyad'] || ''))}&body=${encodeURIComponent(text)}`;
 
     if (CONFIG.formEndpoint) {
       try {
@@ -796,7 +797,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (v !== '3b') { if (api) api.stop(); return; }
     if (api) { api.start(); sync3d(); return; }
     stage.classList.add('is-busy');
-    apiP = apiP || import(new URL('js/cfg3d.js?v=7', document.baseURI).href).then(mod => (api = mod.create(gl)));
+    apiP = apiP || import(new URL('js/cfg3d.js?v=9', document.baseURI).href).then(mod => (api = mod.create(gl)));
     apiP.then(() => { stage.classList.remove('is-busy'); if (view === '3b') { api.start(); sync3d(); } })
       .catch(() => { stage.classList.remove('is-busy'); v3d.hidden = true; apiP = null; setView('foto'); });
   }

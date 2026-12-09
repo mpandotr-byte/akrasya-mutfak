@@ -10,14 +10,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Akrasya Mutfak · Mutfaktaki sanat">
   <meta property="og:description" content="Ölçüye özel mutfak dolabı, vestiyer ve gardırop. Foça / İzmir.">
-  <meta property="og:image" content="assets/og.png">
+  <link rel="canonical" href="https://akrasyamutfak.com/">
+  <meta property="og:url" content="https://akrasyamutfak.com/">
+  <meta property="og:site_name" content="Akrasya Mutfak">
+  <meta property="og:image" content="https://akrasyamutfak.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="tr_TR">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=21">
 
   <script type="application/ld+json">
   {
@@ -25,7 +29,8 @@
     "@type": "HomeAndConstructionBusiness",
     "name": "Akrasya Mutfak",
     "description": "Ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarım ve üretimi.",
-    "image": "assets/og.png",
+    "url": "https://akrasyamutfak.com/",
+    "image": "https://akrasyamutfak.com/assets/og.png",
     "address": { "@type": "PostalAddress", "addressLocality": "Foça", "addressRegion": "İzmir", "addressCountry": "TR" },
     "areaServed": ["Foça", "İzmir", "Türkiye"],
     "sameAs": ["https://www.instagram.com/akrasyayapi/"],
@@ -132,7 +137,7 @@
         <canvas id="seq" aria-label="Boş odadan bitmiş mutfağa: aşama aşama kurulan fotogerçekçi mutfak" role="img"></canvas>
         <div class="stage__load" id="seqLoad"><span>Render yükleniyor</span><i><b id="seqBar"></b></i></div>
         <figure class="real" aria-hidden="true">
-          <img src="assets/seq/final.webp?v=18" alt="" decoding="async" loading="lazy">
+          <img src="assets/seq/final.webp?v=21" alt="" decoding="async" loading="lazy">
           <figcaption>Bitmiş mutfak</figcaption>
         </figure>
         <div class="scan" aria-hidden="true"><i></i></div>
@@ -665,10 +670,11 @@
         <div class="qz__done" id="qzDone" hidden>
           <div class="done__icon">✓</div>
           <h3>Teklif talebiniz hazır.</h3>
-          <p>Aşağıdaki butonlardan birini kullanarak talebinizi bize iletin. En kısa sürede dönüş yapıp keşif randevusu planlayalım.</p>
+          <p id="qzDoneMsg">Aşağıdaki butonlardan birini kullanarak talebinizi bize iletin. En kısa sürede dönüş yapıp keşif randevusu planlayalım.</p>
           <div class="btns">
             <a class="btn btn--wa" id="sendWa" target="_blank" rel="noopener">WhatsApp ile gönder</a>
             <a class="btn btn--dark" id="sendMail">E-posta ile gönder</a>
+            <a class="btn btn--dark" id="sendIg" href="https://ig.me/m/akrasyayapi" target="_blank" rel="noopener" hidden>Instagram'dan gönder</a>
             <button type="button" class="btn btn--line" id="copySummary">Özeti kopyala</button>
           </div>
           <pre class="done__text" id="qzText"></pre>
@@ -713,7 +719,8 @@
       <h2 class="display">Hayalinizdeki mutfağı<br><em>birlikte kuralım.</em></h2>
       <div class="btns">
         <a href="#teklif" class="btn btn--sand">Fiyat Teklifi Al ↗</a>
-        <a href="#" class="btn btn--ghost js-wa-link" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+        <a href="#" class="btn btn--ghost js-wa-link" target="_blank" rel="noopener" hidden>WhatsApp'tan yazın</a>
+        <a href="https://ig.me/m/akrasyayapi" class="btn btn--ghost js-ig-alt" target="_blank" rel="noopener">Instagram'dan yazın</a>
       </div>
     </div>
     <div class="footer__cols">
@@ -724,8 +731,10 @@
       </div>
       <div>
         <h4>İletişim</h4>
-        <p><a class="js-phone-link"><span class="js-phone-text">Telefon eklenecek</span></a></p>
-        <p><a class="js-mail-link"><span class="js-mail-text">E-posta eklenecek</span></a></p>
+        <p class="js-phone-row" hidden><a class="js-phone-link"><span class="js-phone-text"></span></a></p>
+        <p class="js-mail-row" hidden><a class="js-mail-link"><span class="js-mail-text"></span></a></p>
+        <p><a href="#teklif">Teklif formu</a></p>
+        <p><a href="https://ig.me/m/akrasyayapi" target="_blank" rel="noopener">Instagram'dan mesaj ↗</a></p>
       </div>
       <div>
         <h4>Menü</h4>
@@ -755,17 +764,16 @@
 <dialog class="modal" id="kvkkModal">
   <h3>KVKK Aydınlatma Metni (özet)</h3>
   <p>Teklif formu aracılığıyla paylaştığınız ad soyad, telefon, e-posta ve proje bilgileri yalnızca fiyat teklifi hazırlanması ve sizinle iletişime geçilmesi amacıyla Akrasya Mutfak tarafından işlenir; üçüncü kişilerle paylaşılmaz. 6698 sayılı Kanun kapsamındaki haklarınız için bizimle iletişime geçebilirsiniz.</p>
-  <p class="muted">Not: Tam metin, şirket unvanı ve iletişim bilgileri eklenerek güncellenmelidir.</p>
   <form method="dialog"><button class="btn btn--dark btn--sm">Kapat</button></form>
 </dialog>
 
 <!-- Sabit WhatsApp + mobil teklif çubuğu -->
-<a class="fab-wa js-wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
+<a class="fab-wa js-wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın" hidden>
   <svg viewBox="0 0 32 32" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3 2.3 3.5 5.6 4.9c2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.7-.4z"/></svg>
 </a>
 <div class="mbar"><a href="#teklif" class="btn btn--sand">Fiyat Teklifi Al</a></div>
 
-<script src="js/seq-player.js?v=18" defer></script>
-<script src="js/main.js?v=18" defer></script>
+<script src="js/seq-player.js?v=21" defer></script>
+<script src="js/main.js?v=21" defer></script>
 </body>
 </html>
