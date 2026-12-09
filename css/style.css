@@ -520,3 +520,47 @@ body.show-fab .fab-wa{opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ============ KENDİ MUTFAĞINI TASARLA ============ */
+.cfg{padding:clamp(90px,11vw,160px) 0;background:radial-gradient(120% 80% at 80% 0%,#0B3A2F 0%,var(--g900) 55%,#011A15 100%);position:relative}
+.cfg__head{max-width:780px;margin-bottom:clamp(34px,4.5vw,60px)}
+.cfg__head .sub{margin:0}
+.cfg__grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(22px,3vw,44px);align-items:start}
+.cfg__stage{position:sticky;top:92px;margin:0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0a1512;box-shadow:0 40px 90px -40px rgba(0,0,0,.8),0 0 0 1px var(--line-d)}
+.cfg__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s var(--ease)}
+.cfg__stage img.is-on{opacity:1}
+.cfg__stage figcaption{position:absolute;left:16px;bottom:16px;right:16px;width:fit-content;max-width:calc(100% - 32px);padding:8px 14px;border-radius:999px;background:rgba(1,38,31,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfg__busy{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(242,238,228,.25);border-top-color:var(--cream);opacity:0;transition:opacity .2s}
+.cfg__stage.is-busy .cfg__busy{opacity:1;animation:cfgSpin .8s linear infinite}
+@keyframes cfgSpin{to{transform:rotate(360deg)}}
+.cfg__panel{display:grid;gap:8px}
+.cfg__grp{border:0;margin:0;padding:18px 0;border-top:1px solid var(--line-d);min-width:0}
+.cfg__grp:first-child{border-top:0;padding-top:0}
+.cfg__grp legend{display:flex;align-items:baseline;gap:.7em;width:100%;padding:0;margin-bottom:14px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:rgba(214,207,184,.7)}
+.cfg__grp legend b{color:var(--brass);font-weight:600}
+.cfg__grp legend span{margin-left:auto;color:var(--cream);letter-spacing:.02em;text-transform:none;font-size:.92rem;font-weight:500}
+.cfg__sw{display:flex;flex-wrap:wrap;gap:12px}
+.cfg__sw label{position:relative;cursor:pointer;line-height:0}
+.cfg__sw input,.cfg__seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.cfg__sw i{display:block;width:52px;height:52px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 0 var(--sand);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.cfg__sw i.w{background:repeating-linear-gradient(96deg,var(--c) 0 5px,var(--c2) 5px 8px,var(--c) 8px 14px)}
+.cfg__sw i.m{background:linear-gradient(118deg,transparent 42%,var(--c2) 43% 45%,transparent 46%),linear-gradient(64deg,transparent 60%,var(--c2) 61% 62%,transparent 63%),var(--c)}
+.cfg__sw label:hover i{transform:scale(1.06)}
+.cfg__sw input:checked+i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 3px var(--g900),0 0 0 5px var(--sand)}
+.cfg__sw input:focus-visible+i,.cfg__seg input:focus-visible+span{outline:2px solid var(--cream);outline-offset:6px}
+.cfg__seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cfg__seg label{position:relative;cursor:pointer}
+.cfg__seg span{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 10px;border-radius:14px;border:1px solid var(--line-d);color:var(--sand2);font-weight:600;font-size:.92rem;transition:background .3s,color .3s,border-color .3s}
+.cfg__seg svg{width:34px;height:24px;fill:currentColor;opacity:.85}
+.cfg__seg input:checked+span{background:var(--sand);color:var(--g900);border-color:var(--sand)}
+.cfg__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:22px;border-top:1px solid var(--line-d)}
+.cfg__cta .btn{flex:1 1 auto;justify-content:center}
+.cfg__note{margin:6px 0 0;font-size:.8rem;line-height:1.5;color:rgba(214,207,184,.55)}
+@media (max-width:900px){
+  .cfg__grid{grid-template-columns:1fr;gap:20px}
+  .cfg__stage{top:66px;z-index:5;aspect-ratio:4/3;max-height:42svh;width:100%;border-radius:16px;box-shadow:0 0 0 10px #02281F,0 26px 40px -18px rgba(0,0,0,.85)}
+  .cfg__stage figcaption{left:10px;bottom:10px;font-size:.62rem;padding:6px 10px;max-width:calc(100% - 20px)}
+  .cfg__sw i{width:48px;height:48px}
+  .cfg__grp{padding:16px 0}
+  .cfg{padding-bottom:90px}
+}

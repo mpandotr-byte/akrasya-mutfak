@@ -562,7 +562,92 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Mobil: teklif formu ekrandayken alttaki sabit butonlar formun üstüne binmesin */
 (function quoteInView() {
-  const q = document.getElementById('teklif');
-  if (!q || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(es => document.body.classList.toggle('in-quote', es[0].isIntersecting), { rootMargin: '-15% 0px -15% 0px' }).observe(q);
+  if (!('IntersectionObserver' in window)) return;
+  const on = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => (e.isIntersecting ? on.add(e.target) : on.delete(e.target)));
+    document.body.classList.toggle('in-quote', on.size > 0);
+  }, { rootMargin: '-15% 0px -15% 0px' });
+  ['teklif', 'tasarla'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
+/* ============ KENDİ MUTFAĞINI TASARLA ============ */
+(function configurator() {
+  const form = document.getElementById('cfgForm');
+  if (!form) return;
+  const stage = document.getElementById('cfgStage');
+  const imgs = [document.getElementById('cfgA'), document.getElementById('cfgB')];
+  const cap = document.getElementById('cfgCap');
+  const GROUPS = ['front', 'wood', 'top', 'isl'];
+  const LBL = { front: 'cfgLblFront', wood: 'cfgLblWood', top: 'cfgLblTop', isl: 'cfgLblIsl' };
+  const picked = n => form.querySelector(`input[name="${n}"]:checked`);
+  const all = n => [...form.querySelectorAll(`input[name="${n}"]`)];
+  const state = () => Object.fromEntries(GROUPS.map(n => [n, picked(n).value]));
+  const url = s => `assets/cfg/${s.front}-${s.wood}-${s.top}-${s.isl}.webp`;
+  const cache = new Map();
+  const load = src => {
+    if (!cache.has(src)) cache.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(src); i.onerror = no; i.src = src; }));
+    return cache.get(src);
+  };
+  let front = 0, token = 0, seen = false;
+
+  function labels() {
+    GROUPS.forEach(n => (document.getElementById(LBL[n]).textContent = picked(n).dataset.label));
+    cap.textContent = ['front', 'wood', 'top', 'isl'].map(n => picked(n).dataset.label.replace(' (tek duvar)', '')).join(' · ');
+  }
+  function warm() { // bir tık uzaktaki seçenekleri önden indir
+    const s = state();
+    GROUPS.forEach(n => all(n).forEach(i => { if (i.value !== s[n]) load(url({ ...s, [n]: i.value })).catch(() => {}); }));
+  }
+  function render() {
+    labels();
+    const src = url(state()), my = ++token;
+    stage.classList.add('is-busy');
+    load(src).then(() => {
+      if (my !== token) return;
+      const next = imgs[1 - front];
+      next.src = src;
+      (next.decode ? next.decode().catch(() => {}) : Promise.resolve()).then(() => {
+        if (my !== token) return;
+        next.classList.add('is-on'); imgs[front].classList.remove('is-on');
+        front = 1 - front; stage.classList.remove('is-busy');
+        if (seen) (window.requestIdleCallback || setTimeout)(warm);
+      });
+    }).catch(() => stage.classList.remove('is-busy'));
+  }
+  form.addEventListener('change', render);
+
+  document.getElementById('cfgShuffle').addEventListener('click', () => {
+    const before = url(state());
+    for (let k = 0; k < 6 && url(state()) === before; k++)
+      ['front', 'wood', 'top'].forEach(n => { const o = all(n); o[Math.floor(Math.random() * o.length)].checked = true; });
+    render();
+  });
+
+  // seçimi teklif formuna taşı
+  document.getElementById('cfgQuote').addEventListener('click', e => {
+    const q = document.getElementById('quoteForm');
+    if (!q) return;
+    e.preventDefault();
+    const s = state();
+    const set = (name, value) => { const i = [...q.querySelectorAll(`[name="${name}"]`)].find(x => x.value === value); if (i) i.checked = true; };
+    set('urun', 'Mutfak Dolabı');
+    set('yerlesim', s.isl === 'ada' ? 'Adalı' : 'Düz (tek duvar)');
+    set('kapak', 'Mat lake');
+    set('tezgah', s.top === 'siyah' ? 'Doğal mermer / granit' : 'Kuvars');
+    const note = q.querySelector('[name="not"]');
+    if (note) {
+      const line = `Tasarım aracındaki seçimim: Kapak ${picked('front').dataset.label} (mat lake) · Ahşap ${picked('wood').dataset.label} · Tezgah ${picked('top').dataset.label} · Yerleşim ${picked('isl').dataset.label}`;
+      note.value = [note.value.split('\n').filter(l => !l.startsWith('Tasarım aracındaki seçimim:')).join('\n').trim(), line].filter(Boolean).join('\n');
+    }
+    q.dispatchEvent(new Event('change', { bubbles: true }));
+    q.dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById('teklif').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen = true; warm(); io.disconnect(); } }, { rootMargin: '200px' });
+    io.observe(stage);
+  } else seen = true;
+  labels();
 })();

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -53,6 +53,7 @@
   <nav class="nav__links" aria-label="Ana menü">
     <a href="#hizmetler">Hizmetler</a>
     <a href="#malzemeler">Malzemeler</a>
+    <a href="#tasarla">Tasarla</a>
     <a href="#surec">Süreç</a>
     <a href="#referanslar">Referanslar</a>
     <a href="#sss">SSS</a>
@@ -69,6 +70,7 @@
   <nav>
     <a href="#hizmetler">Hizmetler</a>
     <a href="#malzemeler">Malzemeler</a>
+    <a href="#tasarla">Tasarla</a>
     <a href="#surec">Süreç</a>
     <a href="#referanslar">Referanslar</a>
     <a href="#teklif">Fiyat Teklifi</a>
@@ -289,6 +291,67 @@
     <div class="mcard reveal"><h3>Kapak</h3><p>Ahşap kaplama, mat / parlak lake, akrilik, membran ve laminat; kulplu ya da kulpsuz (gola) çizgi.</p></div>
     <div class="mcard reveal"><h3>Tezgah</h3><p>Kuvars, doğal mermer ve granit, porselen ve kompakt laminat yüzeyler.</p></div>
     <div class="mcard reveal"><h3>Donanım</h3><p>Frenli menteşe ve çekmece sistemleri, iç düzenleyiciler, çöp ve kiler sistemleri, LED aydınlatma.</p></div>
+  </div>
+</section>
+
+<!-- ============ KENDİ MUTFAĞINI TASARLA ============ -->
+<section class="cfg dark" id="tasarla">
+  <div class="wrap">
+    <div class="cfg__head">
+      <p class="eyebrow reveal"><span>—</span> Tasarım aracı</p>
+      <h2 class="display reveal">Kendi mutfağınızı<br><em>siz tasarlayın.</em></h2>
+      <p class="sub reveal">Kapak rengini, ahşabı, tezgahı ve yerleşimi seçin; mutfağınız anında karşınızda. Beğendiğiniz kombinasyonu tek dokunuşla teklif formuna taşıyın.</p>
+    </div>
+
+    <div class="cfg__grid">
+      <figure class="cfg__stage" id="cfgStage">
+        <img id="cfgA" class="is-on" src="assets/cfg/yesil-ceviz-beyaz-ada.webp" alt="Seçtiğiniz malzemelerle mutfak görseli" width="1600" height="900" loading="lazy" decoding="async">
+        <img id="cfgB" src="" alt="" aria-hidden="true" width="1600" height="900" decoding="async">
+        <span class="cfg__busy" aria-hidden="true"></span>
+        <figcaption id="cfgCap" aria-live="polite">Orman Yeşili · Ceviz · Calacatta Beyaz · Adalı</figcaption>
+      </figure>
+
+      <form class="cfg__panel" id="cfgForm" aria-label="Mutfak tasarım seçenekleri">
+        <fieldset class="cfg__grp">
+          <legend><b>01</b> Yerleşim <span id="cfgLblIsl">Adalı</span></legend>
+          <div class="cfg__seg">
+            <label><input type="radio" name="isl" value="ada" data-label="Adalı" checked><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 4h32v6H4zM12 16h16v8H12z"/></svg>Adalı</span></label>
+            <label><input type="radio" name="isl" value="duz" data-label="Düz (tek duvar)"><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 6h32v6H4z"/></svg>Düz</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="cfg__grp">
+          <legend><b>02</b> Kapak rengi · mat lake <span id="cfgLblFront">Orman Yeşili</span></legend>
+          <div class="cfg__sw">
+            <label title="Orman Yeşili"><input type="radio" name="front" value="yesil" data-label="Orman Yeşili" checked><i style="--c:#11433A"></i></label>
+            <label title="Antrasit"><input type="radio" name="front" value="antrasit" data-label="Antrasit"><i style="--c:#2D3136"></i></label>
+            <label title="Gece Mavisi"><input type="radio" name="front" value="mavi" data-label="Gece Mavisi"><i style="--c:#1B304D"></i></label>
+            <label title="Kum Beji"><input type="radio" name="front" value="kum" data-label="Kum Beji"><i style="--c:#C2AE96"></i></label>
+            <label title="Kırık Beyaz"><input type="radio" name="front" value="beyaz" data-label="Kırık Beyaz"><i style="--c:#E9E5DC"></i></label>
+          </div>
+        </fieldset>
+        <fieldset class="cfg__grp">
+          <legend><b>03</b> Ahşap kaplama <span id="cfgLblWood">Ceviz</span></legend>
+          <div class="cfg__sw">
+            <label title="Ceviz"><input type="radio" name="wood" value="ceviz" data-label="Ceviz" checked><i class="w" style="--c:#6E4527;--c2:#8C5D38"></i></label>
+            <label title="Doğal Meşe"><input type="radio" name="wood" value="mese" data-label="Doğal Meşe"><i class="w" style="--c:#B08A5C;--c2:#D2AE80"></i></label>
+            <label title="Füme Meşe"><input type="radio" name="wood" value="fume" data-label="Füme Meşe"><i class="w" style="--c:#2B241E;--c2:#473B32"></i></label>
+          </div>
+        </fieldset>
+        <fieldset class="cfg__grp">
+          <legend><b>04</b> Tezgah <span id="cfgLblTop">Calacatta Beyaz</span></legend>
+          <div class="cfg__sw">
+            <label title="Calacatta Beyaz"><input type="radio" name="top" value="beyaz" data-label="Calacatta Beyaz" checked><i class="m" style="--c:#F1EEE8;--c2:#A9A397"></i></label>
+            <label title="Siyah Mermer"><input type="radio" name="top" value="siyah" data-label="Siyah Mermer"><i class="m" style="--c:#101011;--c2:#BDB8AE"></i></label>
+            <label title="Krem Kuvars"><input type="radio" name="top" value="krem" data-label="Krem Kuvars"><i class="m" style="--c:#DCCDB3;--c2:#9A8163"></i></label>
+          </div>
+        </fieldset>
+        <div class="cfg__cta">
+          <a href="#teklif" class="btn btn--sand" id="cfgQuote">Bu tasarım için teklif al <span class="arr">↗</span></a>
+          <button type="button" class="btn btn--ghost" id="cfgShuffle">Bana fikir ver ↻</button>
+        </div>
+        <p class="cfg__note">90 farklı kombinasyon. Görseller temsilidir; ölçü, yerleşim ve tüm detaylar sizin mekânınıza göre projelendirilir.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -636,7 +699,7 @@
 </a>
 <div class="mbar"><a href="#teklif" class="btn btn--sand">Fiyat Teklifi Al</a></div>
 
-<script src="js/seq-player.js?v=5" defer></script>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/seq-player.js?v=6" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </body>
 </html>
