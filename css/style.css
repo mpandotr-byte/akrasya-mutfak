@@ -1,6 +1,6 @@
 /* =========================================================
    AKRASYA MUTFAK — stil dosyası
-   Renkler logodan alındı: #01261F (orman yeşili) + #B9B4A0 (kum)
+   Renkler logodan alındı: #01261F (orman yeşili) + #BFAF9B (kum)
    ========================================================= */
 
 :root{
@@ -8,7 +8,7 @@
   --g850:#032C24;
   --g800:#06352B;
   --g700:#0E4134;
-  --sand:#B9B4A0;   /* logo yazısı */
+  --sand:#BFAF9B;   /* logo yazısı */
   --sand2:#D6CFB8;
   --cream:#F2EEE4;
   --paper:#F8F5EE;
@@ -86,21 +86,20 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;ba
 /* ---------- Yükleyici ---------- */
 .loader{position:fixed;inset:0;z-index:300;background:var(--g900);display:grid;place-items:center;transition:opacity .8s var(--ease) .2s,visibility .8s .2s}
 body:not(.is-loading) .loader{opacity:0;visibility:hidden}
-.loader__logo{font-family:var(--f-logo);color:var(--sand);text-align:center;line-height:1}
-.loader__word{display:block;font-size:clamp(3rem,9vw,6rem);font-weight:500;letter-spacing:.02em;animation:lw 1.2s var(--ease) both}
-.loader__row{display:flex;align-items:center;gap:14px;justify-content:flex-end;margin-top:12px}
-.loader__line{display:block;height:3px;background:var(--sand);border-radius:3px;width:0;animation:ll 1s var(--ease) .5s forwards}
-.loader__sub{font-size:clamp(1.3rem,3.4vw,2.3rem);font-weight:500;opacity:0;animation:lf .8s var(--ease) .9s forwards}
+/* Logo: assets/logo*.svg maske olarak — renk/gradyan CSS'ten gelir */
+.logo{display:block;background:currentColor;-webkit-mask:url(../assets/logo.svg) center/contain no-repeat;mask:url(../assets/logo.svg) center/contain no-repeat;aspect-ratio:1131/163.5}
+.logo--full{-webkit-mask-image:url(../assets/logo-full.svg);mask-image:url(../assets/logo-full.svg);aspect-ratio:1131/164}
+.loader__logo{color:var(--sand)}
+.loader__mark{width:min(78vw,620px);clip-path:inset(0 100% 0 0);animation:logoIn 1.3s var(--ease) .15s forwards}
+@keyframes logoIn{to{clip-path:inset(0 0 0 0)}}
 .loader__count{position:absolute;bottom:32px;right:36px;font-size:.8rem;letter-spacing:.2em;color:rgba(185,180,160,.6)}
 @keyframes lw{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes ll{to{width:clamp(110px,22vw,240px)}}
 @keyframes lf{to{opacity:1}}
 
 /* ---------- Logo (header) ---------- */
-.brand{font-family:var(--f-logo);color:var(--sand);line-height:1;display:inline-flex;flex-direction:column;font-weight:500}
-.brand__word{font-size:1.65rem;letter-spacing:.02em}
-.brand__row{display:flex;align-items:center;gap:6px;font-size:.78rem;margin-top:3px}
-.brand__row i{flex:1;height:1.5px;background:currentColor;border-radius:2px}
+.brand{color:var(--sand);display:inline-flex;align-items:center}
+.brand__mark{width:clamp(150px,15vw,210px)}
 
 /* ---------- Menü ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(18px,3vw,40px);transition:background .4s,padding .4s,transform .45s var(--ease),border-color .4s;border-bottom:1px solid transparent}
@@ -412,10 +411,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .footer__cols p{margin:0 0 6px;color:rgba(214,207,184,.8)}
 .footer__cols a:hover{color:var(--cream)}
 .ig{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-d);border-radius:99px;padding:8px 16px}
-.footer__giant{font-family:var(--f-logo);color:var(--sand);text-align:center;line-height:.8;margin-top:clamp(50px,7vw,90px);padding:0 2vw;user-select:none;opacity:.95}
-.g-word{display:block;font-size:clamp(5rem,26vw,24rem);font-weight:500;letter-spacing:-.02em;line-height:1.05;padding-bottom:.08em;background:linear-gradient(180deg,var(--sand) 30%,rgba(185,180,160,.08) 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.g-row{display:flex;align-items:center;justify-content:flex-end;gap:2vw;font-size:clamp(1.5rem,6vw,5.4rem);width:min(100%,1500px);margin:-3vw auto 0;padding-right:3vw;color:rgba(185,180,160,.55)}
-.g-row i{display:block;height:clamp(2px,.4vw,6px);background:currentColor;width:40%;margin-right:auto;margin-left:6vw;border-radius:9px}
+.footer__giant{margin-top:clamp(50px,7vw,90px);padding:0 3vw clamp(20px,3vw,40px);user-select:none}
+.g-mark{width:min(100%,1500px);margin:0 auto;background:linear-gradient(180deg,var(--sand) 35%,rgba(191,175,155,.12) 110%)}
 .footer__bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0 34px;font-size:.8rem;color:rgba(185,180,160,.55);border-top:1px solid var(--line-d);margin-top:24px}
 
 /* ---------- Modal & sabit butonlar ---------- */
