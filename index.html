@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=18">
 
   <script type="application/ld+json">
   {
@@ -132,7 +132,7 @@
         <canvas id="seq" aria-label="Boş odadan bitmiş mutfağa: aşama aşama kurulan fotogerçekçi mutfak" role="img"></canvas>
         <div class="stage__load" id="seqLoad"><span>Render yükleniyor</span><i><b id="seqBar"></b></i></div>
         <figure class="real" aria-hidden="true">
-          <img src="assets/seq/final.webp?v=10" alt="" decoding="async" loading="lazy">
+          <img src="assets/seq/final.webp?v=18" alt="" decoding="async" loading="lazy">
           <figcaption>Bitmiş mutfak</figcaption>
         </figure>
         <div class="scan" aria-hidden="true"><i></i></div>
@@ -300,56 +300,122 @@
     <div class="cfg__head">
       <p class="eyebrow reveal"><span>—</span> Tasarım aracı</p>
       <h2 class="display reveal">Kendi mutfağınızı<br><em>siz tasarlayın.</em></h2>
-      <p class="sub reveal">Kapak rengini, ahşabı, tezgahı ve yerleşimi seçin; mutfağınız anında karşınızda. Beğendiğiniz kombinasyonu tek dokunuşla teklif formuna taşıyın.</p>
+      <p class="sub reveal">Modelinizi seçin, kapak rengini ve tezgahı belirleyin, duvar ölçülerinizi girin. Mutfağınız fotoğraf gerçekliğinde karşınızda, planı ise sizin ölçünüzde çizilsin; tek dokunuşla teklif formuna taşıyın.</p>
     </div>
 
     <div class="cfg__grid">
-      <figure class="cfg__stage" id="cfgStage">
-        <img id="cfgA" class="is-on" src="assets/cfg/yesil-ceviz-beyaz-ada.webp" alt="Seçtiğiniz malzemelerle mutfak görseli" width="1600" height="900" loading="lazy" decoding="async">
-        <img id="cfgB" src="" alt="" aria-hidden="true" width="1600" height="900" decoding="async">
-        <span class="cfg__busy" aria-hidden="true"></span>
-        <figcaption id="cfgCap" aria-live="polite">Orman Yeşili · Ceviz · Calacatta Beyaz · Adalı</figcaption>
-      </figure>
+      <div class="cfg__left">
+        <figure class="cfg__stage" id="cfgStage">
+          <img id="cfgA" class="is-on" src="assets/cfg/modern-yesil-beyaz.webp?v=2" alt="Seçtiğiniz model ve malzemelerle mutfak görseli" width="1600" height="900" loading="lazy" decoding="async">
+          <img id="cfgB" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" aria-hidden="true" width="1600" height="900" decoding="async">
+          <canvas id="cfg3d" class="cfg__gl" aria-label="Ölçülerinize göre kurulan üç boyutlu mutfak. Döndürmek için sürükleyin." hidden></canvas>
+          <span class="cfg__busy" aria-hidden="true"></span>
+          <div class="cfg__view" role="group" aria-label="Görünüm">
+            <button type="button" id="cfgVFoto" class="is-on" aria-pressed="true">Fotoğraf</button>
+            <button type="button" id="cfgV3d" aria-pressed="false">3B · Sizin ölçünüz</button>
+          </div>
+          <div class="cfg__zoom" id="cfgZoom" hidden>
+            <button type="button" data-z="0.87" aria-label="Yakınlaştır">+</button>
+            <button type="button" data-z="1.15" aria-label="Uzaklaştır">−</button>
+            <button type="button" data-z="0" aria-label="Görünümü sıfırla">⟲</button>
+          </div>
+          <span class="cfg__hint" id="cfgHint" hidden>Döndürmek için sürükleyin</span>
+          <figcaption id="cfgCap" aria-live="polite">Modern Ceviz · Orman Yeşili · Beyaz Mermer</figcaption>
+        </figure>
+      </div>
 
-      <form class="cfg__panel" id="cfgForm" aria-label="Mutfak tasarım seçenekleri">
+      <form class="cfg__panel" id="cfgForm" aria-label="Mutfak tasarım seçenekleri" novalidate>
         <fieldset class="cfg__grp">
-          <legend><b>01</b> Yerleşim <span id="cfgLblIsl">Adalı</span></legend>
-          <div class="cfg__seg">
-            <label><input type="radio" name="isl" value="ada" data-label="Adalı" checked><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 4h32v6H4zM12 16h16v8H12z"/></svg>Adalı</span></label>
-            <label><input type="radio" name="isl" value="duz" data-label="Düz (tek duvar)"><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 6h32v6H4z"/></svg>Düz</span></label>
+          <legend><b>01</b> Model <span id="cfgLblModel">Modern Ceviz</span></legend>
+          <div class="cfg__models">
+            <label><input type="radio" name="model" value="modern" data-label="Modern Ceviz" checked><span><img src="assets/cfg/t-modern.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Modern Ceviz</b><small>Kulpsuz · yivli ceviz · şelale ada</small></span></label>
+            <label><input type="radio" name="model" value="japandi" data-label="Japandi Meşe"><span><img src="assets/cfg/t-japandi.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Japandi Meşe</b><small>Açık meşe · sade · ferah</small></span></label>
+            <label><input type="radio" name="model" value="shaker" data-label="Klasik Shaker"><span><img src="assets/cfg/t-shaker.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Klasik Shaker</b><small>Çerçeveli kapak · pirinç kulp</small></span></label>
+            <label><input type="radio" name="model" value="mono" data-label="Monolit"><span><img src="assets/cfg/t-mono.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Monolit</b><small>Boydan kulpsuz · taş niş</small></span></label>
           </div>
         </fieldset>
+
         <fieldset class="cfg__grp">
-          <legend><b>02</b> Kapak rengi · mat lake <span id="cfgLblFront">Orman Yeşili</span></legend>
+          <legend><b>02</b> Kapak rengi <span id="cfgLblFront">Orman Yeşili</span></legend>
           <div class="cfg__sw">
-            <label title="Orman Yeşili"><input type="radio" name="front" value="yesil" data-label="Orman Yeşili" checked><i style="--c:#11433A"></i></label>
-            <label title="Antrasit"><input type="radio" name="front" value="antrasit" data-label="Antrasit"><i style="--c:#2D3136"></i></label>
-            <label title="Gece Mavisi"><input type="radio" name="front" value="mavi" data-label="Gece Mavisi"><i style="--c:#1B304D"></i></label>
-            <label title="Kum Beji"><input type="radio" name="front" value="kum" data-label="Kum Beji"><i style="--c:#C2AE96"></i></label>
-            <label title="Kırık Beyaz"><input type="radio" name="front" value="beyaz" data-label="Kırık Beyaz"><i style="--c:#E9E5DC"></i></label>
+            <label title="Orman Yeşili"><input type="radio" name="front" value="yesil" data-label="Orman Yeşili" data-hex="#1F4A3D" checked><i style="--c:#1F4A3D"></i></label>
+            <label title="Antrasit"><input type="radio" name="front" value="antrasit" data-label="Antrasit" data-hex="#33373C"><i style="--c:#33373C"></i></label>
+            <label title="Gece Mavisi"><input type="radio" name="front" value="mavi" data-label="Gece Mavisi" data-hex="#1E2C45"><i style="--c:#1E2C45"></i></label>
+            <label title="Kum Beji"><input type="radio" name="front" value="kum" data-label="Kum Beji" data-hex="#C4B5A0"><i style="--c:#C4B5A0"></i></label>
+            <label title="Kırık Beyaz"><input type="radio" name="front" value="beyaz" data-label="Kırık Beyaz" data-hex="#EAE6DC"><i style="--c:#EAE6DC"></i></label>
           </div>
         </fieldset>
+
         <fieldset class="cfg__grp">
-          <legend><b>03</b> Ahşap kaplama <span id="cfgLblWood">Ceviz</span></legend>
+          <legend><b>03</b> Tezgah <span id="cfgLblTop">Beyaz Mermer</span></legend>
           <div class="cfg__sw">
-            <label title="Ceviz"><input type="radio" name="wood" value="ceviz" data-label="Ceviz" checked><i class="w" style="--c:#6E4527;--c2:#8C5D38"></i></label>
-            <label title="Doğal Meşe"><input type="radio" name="wood" value="mese" data-label="Doğal Meşe"><i class="w" style="--c:#B08A5C;--c2:#D2AE80"></i></label>
-            <label title="Füme Meşe"><input type="radio" name="wood" value="fume" data-label="Füme Meşe"><i class="w" style="--c:#2B241E;--c2:#473B32"></i></label>
+            <label title="Beyaz Mermer"><input type="radio" name="top" value="beyaz" data-label="Beyaz Mermer" data-hex="#EFEBE4" checked><i class="m" style="--c:#F1EEE8;--c2:#A9A397"></i></label>
+            <label title="Siyah Mermer"><input type="radio" name="top" value="siyah" data-label="Siyah Mermer" data-hex="#1B1B1D"><i class="m" style="--c:#101011;--c2:#BDB8AE"></i></label>
+            <label title="Krem Traverten"><input type="radio" name="top" value="krem" data-label="Krem Traverten" data-hex="#D9C9AE"><i class="m" style="--c:#DCCDB3;--c2:#9A8163"></i></label>
           </div>
         </fieldset>
+
         <fieldset class="cfg__grp">
-          <legend><b>04</b> Tezgah <span id="cfgLblTop">Calacatta Beyaz</span></legend>
-          <div class="cfg__sw">
-            <label title="Calacatta Beyaz"><input type="radio" name="top" value="beyaz" data-label="Calacatta Beyaz" checked><i class="m" style="--c:#F1EEE8;--c2:#A9A397"></i></label>
-            <label title="Siyah Mermer"><input type="radio" name="top" value="siyah" data-label="Siyah Mermer"><i class="m" style="--c:#101011;--c2:#BDB8AE"></i></label>
-            <label title="Krem Kuvars"><input type="radio" name="top" value="krem" data-label="Krem Kuvars"><i class="m" style="--c:#DCCDB3;--c2:#9A8163"></i></label>
+          <legend><b>04</b> Yerleşim ve ölçüler <span id="cfgLblLay">Düz</span></legend>
+          <div class="cfg__seg cfg__seg--4">
+            <label><input type="radio" name="lay" value="duz" data-label="Düz" checked><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 6h32v6H4z"/></svg>Düz</span></label>
+            <label><input type="radio" name="lay" value="l" data-label="L"><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 4h32v6H10v14H4z"/></svg>L</span></label>
+            <label><input type="radio" name="lay" value="u" data-label="U"><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 4h32v20h-6V10H10v14H4z"/></svg>U</span></label>
+            <label><input type="radio" name="lay" value="par" data-label="Paralel"><span><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 4h32v6H4zM4 18h32v6H4z"/></svg>Paralel</span></label>
+          </div>
+          <label class="cfg__chk"><input type="checkbox" name="ada" id="cfgAda" checked><span>Ada eklensin</span></label>
+
+          <div class="cfg__dims" id="cfgDims">
+            <label data-dim="a"><span>A duvarı</span><span class="cfg__num"><input type="number" name="a" inputmode="numeric" min="120" max="900" step="5" value="420" aria-describedby="cfgMsg"><i>cm</i></span></label>
+            <label data-dim="b"><span id="cfgBName">B duvarı</span><span class="cfg__num"><input type="number" name="b" inputmode="numeric" min="120" max="900" step="5" value="300" aria-describedby="cfgMsg"><i>cm</i></span></label>
+            <label data-dim="c"><span>C duvarı</span><span class="cfg__num"><input type="number" name="c" inputmode="numeric" min="120" max="900" step="5" value="300" aria-describedby="cfgMsg"><i>cm</i></span></label>
+            <label data-dim="d"><span>Oda derinliği</span><span class="cfg__num"><input type="number" name="d" inputmode="numeric" min="200" max="1200" step="5" value="420" aria-describedby="cfgMsg"><i>cm</i></span></label>
+            <label data-dim="h"><span>Tavan yüksekliği</span><span class="cfg__num"><input type="number" name="h" inputmode="numeric" min="220" max="400" step="1" value="270" aria-describedby="cfgMsg"><i>cm</i></span></label>
+            <label data-dim="il"><span>Ada uzunluğu</span><span class="cfg__num"><input type="number" name="il" inputmode="numeric" min="120" max="400" step="5" value="240" aria-describedby="cfgMsg"><i>cm</i></span></label>
+            <label data-dim="id"><span>Ada derinliği</span><span class="cfg__num"><input type="number" name="id" inputmode="numeric" min="60" max="140" step="5" value="100" aria-describedby="cfgMsg"><i>cm</i></span></label>
+          </div>
+
+          <figure class="cfg__plan">
+            <svg id="cfgPlan" viewBox="0 0 600 400" role="img" aria-labelledby="cfgPlanT"><title id="cfgPlanT">Girdiğiniz ölçülere göre ölçekli mutfak planı</title></svg>
+            <figcaption>Ölçekli plan · üstten görünüm</figcaption>
+          </figure>
+          <dl class="cfg__sum" id="cfgSum" aria-live="polite"></dl>
+          <p class="cfg__msg" id="cfgMsg" role="status"></p>
+        </fieldset>
+
+        <fieldset class="cfg__grp">
+          <legend><b>05</b> Detaylar <span id="cfgLblDet">3B görünümde</span></legend>
+          <div class="cfg__opt">
+            <p>Kulp</p>
+            <div class="cfg__chips">
+              <label><input type="radio" name="handle" value="yok" data-label="Kulpsuz" checked><span>Kulpsuz</span></label>
+              <label><input type="radio" name="handle" value="cubuk" data-label="Çubuk kulp"><span>Çubuk kulp</span></label>
+              <label><input type="radio" name="handle" value="dugme" data-label="Düğme kulp"><span>Düğme kulp</span></label>
+            </div>
+          </div>
+          <div class="cfg__opt">
+            <p>Üst dolap</p>
+            <div class="cfg__chips">
+              <label><input type="radio" name="upper" value="var" data-label="Standart üst dolap" checked><span>Standart</span></label>
+              <label><input type="radio" name="upper" value="tavan" data-label="Tavana kadar üst dolap"><span>Tavana kadar</span></label>
+              <label><input type="radio" name="upper" value="yok" data-label="Üst dolapsız"><span>Yok</span></label>
+            </div>
+          </div>
+          <div class="cfg__opt">
+            <p>Zemin</p>
+            <div class="cfg__chips">
+              <label><input type="radio" name="floor" value="mese" data-label="Meşe parke" checked><span>Meşe parke</span></label>
+              <label><input type="radio" name="floor" value="koyu" data-label="Koyu ahşap"><span>Koyu ahşap</span></label>
+              <label><input type="radio" name="floor" value="beton" data-label="Beton / seramik"><span>Beton / seramik</span></label>
+            </div>
           </div>
         </fieldset>
+
         <div class="cfg__cta">
-          <a href="#teklif" class="btn btn--sand" id="cfgQuote">Bu tasarım için teklif al <span class="arr">↗</span></a>
+          <a href="#teklif" class="btn btn--sand" id="cfgQuote">Bu tasarım için fiyat teklifi al <span class="arr">↗</span></a>
           <button type="button" class="btn btn--ghost" id="cfgShuffle">Bana fikir ver ↻</button>
         </div>
-        <p class="cfg__note">90 farklı kombinasyon. Görseller temsilidir; ölçü, yerleşim ve tüm detaylar sizin mekânınıza göre projelendirilir.</p>
+        <p class="cfg__note">Fotoğraf, seçtiğiniz modeli ve malzemeleri gösterir; 3B görünüm, plan ve özet sizin ölçülerinize göre kurulur. Tasarımınızın tüm detayları teklif formuna aktarılır; kesin ölçü ücretsiz keşifte yerinde alınır.</p>
       </form>
     </div>
   </div>
@@ -699,7 +765,7 @@
 </a>
 <div class="mbar"><a href="#teklif" class="btn btn--sand">Fiyat Teklifi Al</a></div>
 
-<script src="js/seq-player.js?v=10" defer></script>
-<script src="js/main.js?v=10" defer></script>
+<script src="js/seq-player.js?v=18" defer></script>
+<script src="js/main.js?v=18" defer></script>
 </body>
 </html>

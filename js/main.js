@@ -128,7 +128,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const player = new SeqPlayer(canvas, {
     count: COUNT,
-    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=10',
+    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=18',
     maxDpr: 1.5,
     focus: [0.5, 0.5]
   });
@@ -575,25 +575,34 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function configurator() {
   const form = document.getElementById('cfgForm');
   if (!form) return;
+  const V = '?v=2';
   const stage = document.getElementById('cfgStage');
   const imgs = [document.getElementById('cfgA'), document.getElementById('cfgB')];
   const cap = document.getElementById('cfgCap');
-  const GROUPS = ['front', 'wood', 'top', 'isl'];
-  const LBL = { front: 'cfgLblFront', wood: 'cfgLblWood', top: 'cfgLblTop', isl: 'cfgLblIsl' };
+  const plan = document.getElementById('cfgPlan');
+  const sum = document.getElementById('cfgSum');
+  const msg = document.getElementById('cfgMsg');
+  const GROUPS = ['model', 'front', 'top'];
+  const LBL = { model: 'cfgLblModel', front: 'cfgLblFront', top: 'cfgLblTop', lay: 'cfgLblLay' };
   const picked = n => form.querySelector(`input[name="${n}"]:checked`);
   const all = n => [...form.querySelectorAll(`input[name="${n}"]`)];
   const state = () => Object.fromEntries(GROUPS.map(n => [n, picked(n).value]));
-  const url = s => `assets/cfg/${s.front}-${s.wood}-${s.top}-${s.isl}.webp`;
+  const url = s => `assets/cfg/${s.model}-${s.front}-${s.top}.webp${V}`;
   const cache = new Map();
   const load = src => {
-    if (!cache.has(src)) cache.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(src); i.onerror = no; i.src = src; }));
+    if (!cache.has(src)) {
+      const p = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(src); i.onerror = no; i.src = src; });
+      p.catch(() => cache.delete(src)); // hata kalıcı olmasın, sonraki seçimde yeniden denensin
+      cache.set(src, p);
+    }
     return cache.get(src);
   };
   let front = 0, token = 0, seen = false;
 
+  /* ---------- görsel ---------- */
   function labels() {
-    GROUPS.forEach(n => (document.getElementById(LBL[n]).textContent = picked(n).dataset.label));
-    cap.textContent = ['front', 'wood', 'top', 'isl'].map(n => picked(n).dataset.label.replace(' (tek duvar)', '')).join(' · ');
+    [...GROUPS, 'lay'].forEach(n => (document.getElementById(LBL[n]).textContent = picked(n).dataset.label));
+    if (typeof capText === 'function' && view) capText();
   }
   function warm() { // bir tık uzaktaki seçenekleri önden indir
     const s = state();
@@ -613,15 +622,224 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         front = 1 - front; stage.classList.remove('is-busy');
         if (seen) (window.requestIdleCallback || setTimeout)(warm);
       });
-    }).catch(() => stage.classList.remove('is-busy'));
+    }).catch(() => { if (my === token) stage.classList.remove('is-busy'); });
   }
-  form.addEventListener('change', render);
+
+  /* ---------- ölçüler ve plan ---------- */
+  const DEPTH = 60; // alt dolap derinliği (cm)
+  const NS = 'http://www.w3.org/2000/svg';
+  const field = n => form.elements[n];
+  const NAMES = { a: 'A duvarı', b: 'B duvarı', c: 'C duvarı', d: 'Oda derinliği', h: 'Tavan yüksekliği', il: 'Ada uzunluğu', id: 'Ada derinliği' };
+  const fmt = v => (Math.round(v) / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function visibleDims() {
+    const lay = picked('lay').value, ada = field('ada').checked;
+    const on = new Set(['a', 'h']);
+    if (lay === 'l' || lay === 'u' || lay === 'par') on.add('b');
+    if (lay === 'u') on.add('c');
+    if (lay === 'par' || ada) on.add('d');
+    if (ada) { on.add('il'); on.add('id'); }
+    document.getElementById('cfgBName').textContent = lay === 'par' ? 'Karşı sıra (B)' : 'B duvarı';
+    form.querySelectorAll('[data-dim]').forEach(l => { l.hidden = !on.has(l.dataset.dim); });
+    return on;
+  }
+  // değerleri oku; boş/hatalı girişte null döner ve alan işaretlenir
+  function readDims(on) {
+    const out = {}, bad = [];
+    on.forEach(n => {
+      const el = field(n), v = parseFloat(String(el.value).replace(',', '.'));
+      const lo = +el.min, hi = +el.max;
+      const ok = isFinite(v) && v >= lo && v <= hi;
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (ok) out[n] = v; else bad.push(`${NAMES[n]}: ${lo}–${hi} cm arasında olmalı`);
+    });
+    return { v: out, bad };
+  }
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  function modules(g, x, y, w, h, horiz) { // 60 cm modül çizgileri
+    const len = horiz ? w : h, n = Math.max(1, Math.round(len / 60)), step = len / n;
+    for (let i = 1; i < n; i++) {
+      const p = i * step;
+      g.appendChild(el('line', horiz ? { x1: x + p, y1: y, x2: x + p, y2: y + h } : { x1: x, y1: y + p, x2: x + w, y2: y + p }));
+    }
+  }
+  function drawPlan(d, lay, ada) {
+    while (plan.lastChild && plan.lastChild.tagName !== 'title') plan.removeChild(plan.lastChild);
+    const frontHex = picked('front').dataset.hex, topHex = picked('top').dataset.hex;
+    const W = d.a;
+    let D = Math.max(DEPTH + 150, lay === 'l' || lay === 'u' ? d.b : 0, lay === 'u' ? d.c : 0);
+    if (d.d) D = Math.max(D, d.d);
+    const PAD = Math.max(W, D) * 0.16 + 30;
+    plan.setAttribute('viewBox', `${-PAD} ${-PAD} ${W + PAD * 2} ${D + PAD * 2}`);
+    const u = Math.max(W, D) / 100; // çizgi kalınlığı birimi
+    plan.style.setProperty('--u', u);
+    plan.appendChild(el('rect', { class: 'pl-floor', x: 0, y: 0, width: W, height: D }));
+    // duvarlar
+    const walls = [[0, 0, W, 0]];
+    if (lay === 'l' || lay === 'u') walls.push([0, 0, 0, d.b]);
+    if (lay === 'u') walls.push([W, 0, W, d.c]);
+    if (lay === 'par') walls.push([0, D, W, D]);
+    walls.forEach(w => plan.appendChild(el('line', { class: 'pl-wall', x1: w[0], y1: w[1], x2: w[2], y2: w[3] })));
+    // dolaplar
+    const gC = el('g', { class: 'pl-cab', style: `--top:${topHex}` }), gM = el('g', { class: 'pl-mod' });
+    const runs = [[0, 0, W, DEPTH, true]];
+    if (lay === 'l' || lay === 'u') runs.push([0, DEPTH, DEPTH, d.b - DEPTH, false]);
+    if (lay === 'u') runs.push([W - DEPTH, DEPTH, DEPTH, d.c - DEPTH, false]);
+    let parX = 0;
+    if (lay === 'par') { parX = (W - Math.min(d.b, W)) / 2; runs.push([parX, D - DEPTH, Math.min(d.b, W), DEPTH, true]); }
+    runs.forEach(r => { gC.appendChild(el('rect', { x: r[0], y: r[1], width: r[2], height: r[3] })); modules(gM, r[0], r[1], r[2], r[3], r[4]); });
+    plan.appendChild(gC); plan.appendChild(gM);
+    // ada
+    let pass = null, side = null;
+    if (ada) {
+      const freeL = (lay === 'l' || lay === 'u') ? DEPTH : 0, freeR = lay === 'u' ? DEPTH : 0;
+      const freeW = W - freeL - freeR, il = d.il, idp = d.id;
+      const yEnd = lay === 'par' ? D - DEPTH : D;
+      pass = Math.min(120, (yEnd - DEPTH - idp) / (lay === 'par' ? 2 : 1.6));
+      side = (freeW - il) / 2;
+      const ix = freeL + side, iy = DEPTH + Math.max(pass, 0);
+      const gi = el('g', { class: 'pl-isl', style: `--top:${topHex}` });
+      gi.appendChild(el('rect', { x: ix, y: iy, width: Math.max(il, 1), height: idp }));
+      plan.appendChild(gi);
+      const gm = el('g', { class: 'pl-mod' }); modules(gm, ix, iy, il, idp, true); plan.appendChild(gm);
+      plan.appendChild(el('text', { class: 'pl-t pl-t--in' + (picked('top').value === 'siyah' ? ' is-dark' : ''), x: ix + il / 2, y: iy + idp / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, `Ada ${Math.round(il)}×${Math.round(idp)}`));
+      if (pass > 20) {
+        plan.appendChild(el('line', { class: 'pl-dim', x1: ix + il / 2, y1: DEPTH, x2: ix + il / 2, y2: iy }));
+        plan.appendChild(el('text', { class: 'pl-t pl-t--sm', x: ix + il / 2 + u * 2, y: DEPTH + pass / 2, 'dominant-baseline': 'central' }, `${Math.round(pass)} cm`));
+      }
+    }
+    // kapak rengi şeridi (ön yüz)
+    plan.appendChild(el('line', { class: 'pl-front', style: `stroke:${frontHex}`, x1: (lay === 'l' || lay === 'u') ? DEPTH : 0, y1: DEPTH, x2: lay === 'u' ? W - DEPTH : W, y2: DEPTH }));
+    // ölçü yazıları
+    const off = PAD * 0.45;
+    plan.appendChild(el('text', { class: 'pl-t', x: W / 2, y: -off, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, `A · ${Math.round(d.a)} cm`));
+    if (lay === 'l' || lay === 'u') plan.appendChild(el('text', { class: 'pl-t', x: -off, y: d.b / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', transform: `rotate(-90 ${-off} ${d.b / 2})` }, `B · ${Math.round(d.b)} cm`));
+    if (lay === 'u') plan.appendChild(el('text', { class: 'pl-t', x: W + off, y: d.c / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', transform: `rotate(90 ${W + off} ${d.c / 2})` }, `C · ${Math.round(d.c)} cm`));
+    if (lay === 'par') plan.appendChild(el('text', { class: 'pl-t', x: W / 2, y: D + off, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, `B · ${Math.round(Math.min(d.b, W))} cm`));
+    if (d.d && lay !== 'l' && lay !== 'u') plan.appendChild(el('text', { class: 'pl-t', x: -off, y: D / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', transform: `rotate(-90 ${-off} ${D / 2})` }, `Derinlik · ${Math.round(D)} cm`));
+    return { pass, side, D };
+  }
+  function measure() {
+    const lay = picked('lay').value, ada = field('ada').checked;
+    const on = visibleDims();
+    const { v, bad } = readDims(on);
+    labels();
+    if (bad.length) {
+      msg.className = 'cfg__msg is-err'; msg.textContent = bad[0];
+      sum.innerHTML = ''; plan.classList.add('is-stale');
+      return null;
+    }
+    plan.classList.remove('is-stale');
+    const g = drawPlan(v, lay, ada);
+    let run = v.a;
+    if (lay === 'l') run += v.b - DEPTH;
+    if (lay === 'u') run += v.b + v.c - DEPTH * 2;
+    if (lay === 'par') run += Math.min(v.b, v.a);
+    const total = run + (ada ? v.il : 0);
+    const topArea = (run * DEPTH + (ada ? v.il * v.id : 0)) / 10000;
+    const rows = [
+      ['Dolap uzunluğu', `${fmt(total)} m`],
+      ['Tezgah alanı', `${topArea.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m²`],
+      ['Alt modül (≈60 cm)', `${Math.max(1, Math.round(total / 60))} adet`],
+      ['Boy dolap yüksekliği', `${Math.round(Math.min(v.h, 300) - 2)} cm`]
+    ];
+    sum.innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+    const warn = [];
+    if (lay === 'par' && v.d - DEPTH * 2 < 100) warn.push(`İki sıra arasında ${Math.max(0, Math.round(v.d - DEPTH * 2))} cm kalıyor; en az 100 cm önerilir.`);
+    if (ada && g.side < 0) warn.push('Ada, A duvarına sığmıyor; ada uzunluğunu kısaltın.');
+    else if (ada && g.pass < 90) warn.push(`Ada ile tezgah arası ${Math.max(0, Math.round(g.pass))} cm kalıyor; rahat kullanım için en az 90 cm önerilir. Oda derinliğini artırın ya da adayı küçültün.`);
+    else if (ada && g.side < 80 && lay !== 'duz' && lay !== 'par') warn.push(`Adanın yanında ${Math.round(g.side)} cm geçiş kalıyor; en az 80 cm önerilir.`);
+    if (lay === 'par' && v.b > v.a) warn.push('Karşı sıra A duvarından uzun olamaz; plan A uzunluğuyla çizildi.');
+    if (lay === 'u' && v.a < 240) warn.push('U yerleşim için A duvarı en az 240 cm olmalı.');
+    msg.className = 'cfg__msg' + (warn.length ? ' is-warn' : ' is-ok');
+    msg.textContent = warn[0] || 'Ölçüler uygun görünüyor. Kesin ölçü keşifte yerinde alınır.';
+    return { v, lay, ada, total, warn };
+  }
+
+  /* ---------- 3B görünüm ---------- */
+  const gl = document.getElementById('cfg3d'), vFoto = document.getElementById('cfgVFoto'), v3d = document.getElementById('cfgV3d');
+  const zoomBox = document.getElementById('cfgZoom'), hint = document.getElementById('cfgHint');
+  const WOODKEY = { modern: 'ceviz', japandi: 'mese', shaker: null, mono: null };
+  const DEF_HANDLE = { modern: 'yok', japandi: 'cubuk', shaker: 'dugme', mono: 'yok' };
+  let view = 'foto', api = null, apiP = null, glTimer = 0;
+  const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  if (!hasGL) v3d.hidden = true;
+  function cfg3(m) {
+    const cm = n => (m.v[n] || 0) / 100;
+    return { model: picked('model').value, frontHex: picked('front').dataset.hex, top: picked('top').value, woodKey: WOODKEY[picked('model').value],
+      lay: m.lay, ada: m.ada, a: cm('a'), b: cm('b'), c: cm('c'), d: cm('d'), h: cm('h'), il: cm('il'), id: cm('id'),
+      handle: picked('handle').value, upper: picked('upper').value, floor: picked('floor').value };
+  }
+  function capText() {
+    cap.textContent = view === '3b'
+      ? `3B · ${picked('model').dataset.label} · ${picked('lay').dataset.label}${field('ada').checked ? ' + ada' : ''} · A ${field('a').value} cm`
+      : GROUPS.map(n => picked(n).dataset.label).join(' · ');
+  }
+  function sync3d() {
+    if (view !== '3b' || !api) return;
+    clearTimeout(glTimer);
+    glTimer = setTimeout(() => { const m = measure(); if (m) api.update(cfg3(m)); }, 60);
+  }
+  function setView(v) {
+    if (v === '3b' && !hasGL) return;
+    view = v;
+    stage.classList.toggle('is-3d', v === '3b');
+    vFoto.classList.toggle('is-on', v === 'foto'); v3d.classList.toggle('is-on', v === '3b');
+    vFoto.setAttribute('aria-pressed', v === 'foto'); v3d.setAttribute('aria-pressed', v === '3b');
+    gl.hidden = zoomBox.hidden = hint.hidden = v !== '3b';
+    capText();
+    if (v !== '3b') { if (api) api.stop(); return; }
+    if (api) { api.start(); sync3d(); return; }
+    stage.classList.add('is-busy');
+    apiP = apiP || import(new URL('js/cfg3d.js?v=7', document.baseURI).href).then(mod => (api = mod.create(gl)));
+    apiP.then(() => { stage.classList.remove('is-busy'); if (view === '3b') { api.start(); sync3d(); } })
+      .catch(() => { stage.classList.remove('is-busy'); v3d.hidden = true; apiP = null; setView('foto'); });
+  }
+  vFoto.addEventListener('click', () => setView('foto'));
+  v3d.addEventListener('click', () => setView('3b'));
+  zoomBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !api) return; +b.dataset.z ? api.zoom(+b.dataset.z) : api.reset(); });
+  gl.addEventListener('pointerdown', () => { hint.hidden = true; }, { once: true });
+
+  /* ---------- olaylar ---------- */
+  // yerleşim değişince ada, yanlarında 80 cm geçiş kalacak şekilde kısaltılır (kullanıcı sonra değiştirebilir)
+  function fitIsland() {
+    if (!field('ada').checked) return;
+    const lay = picked('lay').value, a = parseFloat(field('a').value), il = parseFloat(field('il').value);
+    if (!isFinite(a) || !isFinite(il)) return;
+    const free = a - (lay === 'l' ? DEPTH : lay === 'u' ? DEPTH * 2 : 0);
+    const need = (lay === 'l' || lay === 'u') ? 160 : 0;
+    const max = Math.floor((free - need) / 5) * 5;
+    if (il > max && max >= +field('il').min) field('il').value = max;
+  }
+  const ONLY3D = ['handle', 'upper', 'floor', 'lay', 'ada'];
+  form.addEventListener('change', e => {
+    const n = e.target.name;
+    if (n === 'model') { const h = form.querySelector(`input[name="handle"][value="${DEF_HANDLE[e.target.value]}"]`); if (h) h.checked = true; }
+    if (GROUPS.includes(n)) render();
+    if (n === 'lay' || n === 'ada') fitIsland();
+    measure();
+    if (ONLY3D.includes(n) && view !== '3b') setView('3b'); else sync3d();
+    capText();
+  });
+  form.addEventListener('input', e => {
+    if (e.target.type !== 'number') return;
+    if (measure() && view !== '3b') setView('3b'); else sync3d();
+    capText();
+  });
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'number') { e.preventDefault(); e.target.blur(); } });
 
   document.getElementById('cfgShuffle').addEventListener('click', () => {
     const before = url(state());
-    for (let k = 0; k < 6 && url(state()) === before; k++)
-      ['front', 'wood', 'top'].forEach(n => { const o = all(n); o[Math.floor(Math.random() * o.length)].checked = true; });
-    render();
+    for (let k = 0; k < 8 && url(state()) === before; k++)
+      GROUPS.forEach(n => { const o = all(n); o[Math.floor(Math.random() * o.length)].checked = true; });
+    form.querySelector(`input[name="handle"][value="${DEF_HANDLE[picked('model').value]}"]`).checked = true;
+    render(); measure(); sync3d(); capText();
   });
 
   // seçimi teklif formuna taşı
@@ -629,17 +847,28 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const q = document.getElementById('quoteForm');
     if (!q) return;
     e.preventDefault();
+    const m = measure();
+    if (!m) { const badEl = form.querySelector('[aria-invalid="true"]'); if (badEl) badEl.focus(); return; }
     const s = state();
     const set = (name, value) => { const i = [...q.querySelectorAll(`[name="${name}"]`)].find(x => x.value === value); if (i) i.checked = true; };
     set('urun', 'Mutfak Dolabı');
-    set('yerlesim', s.isl === 'ada' ? 'Adalı' : 'Düz (tek duvar)');
+    set('yerlesim', m.ada ? 'Adalı' : { duz: 'Düz (tek duvar)', l: 'L', u: 'U', par: 'Paralel' }[m.lay]);
     set('kapak', 'Mat lake');
-    set('tezgah', s.top === 'siyah' ? 'Doğal mermer / granit' : 'Kuvars');
+    set('tezgah', s.top === 'krem' ? 'Kuvars' : 'Doğal mermer / granit');
     const note = q.querySelector('[name="not"]');
     if (note) {
-      const line = `Tasarım aracındaki seçimim: Kapak ${picked('front').dataset.label} (mat lake) · Ahşap ${picked('wood').dataset.label} · Tezgah ${picked('top').dataset.label} · Yerleşim ${picked('isl').dataset.label}`;
-      note.value = [note.value.split('\n').filter(l => !l.startsWith('Tasarım aracındaki seçimim:')).join('\n').trim(), line].filter(Boolean).join('\n');
+      const TAG = 'Tasarım aracındaki seçimim:';
+      const dims = [`A ${m.v.a} cm`];
+      if (m.v.b) dims.push(`B ${m.v.b} cm`);
+      if (m.v.c) dims.push(`C ${m.v.c} cm`);
+      if (m.v.d) dims.push(`oda derinliği ${m.v.d} cm`);
+      dims.push(`tavan ${m.v.h} cm`);
+      if (m.ada) dims.push(`ada ${m.v.il}×${m.v.id} cm`);
+      const line = `${TAG} Model ${picked('model').dataset.label} · Kapak ${picked('front').dataset.label} · Tezgah ${picked('top').dataset.label} · ${picked('handle').dataset.label} · ${picked('upper').dataset.label} · Zemin ${picked('floor').dataset.label} · Yerleşim ${picked('lay').dataset.label}${m.ada ? ' + ada' : ''} · Ölçüler: ${dims.join(', ')} · Yaklaşık ${fmt(m.total)} m dolap`;
+      note.value = [note.value.split('\n').filter(l => !l.startsWith(TAG)).join('\n').trim(), line].filter(Boolean).join('\n');
     }
+    const len = q.querySelector('#uzunluk');
+    if (len) { len.value = Math.min(+len.max, Math.max(+len.min, Math.round(m.total / 50) / 2)); len.dispatchEvent(new Event('input', { bubbles: true })); }
     q.dispatchEvent(new Event('change', { bubbles: true }));
     q.dispatchEvent(new Event('input', { bubbles: true }));
     document.getElementById('teklif').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -649,5 +878,5 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen = true; warm(); io.disconnect(); } }, { rootMargin: '200px' });
     io.observe(stage);
   } else seen = true;
-  labels();
+  labels(); measure();
 })();
