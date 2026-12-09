@@ -11,7 +11,7 @@
                 talepler ayrıca bu adrese JSON olarak gönderilir.
    --------------------------------------------------------- */
 const CONFIG = {
-  phone: '',
+  phone: '0553 459 14 95',
   whatsapp: '905534591495',
   email: '',
   formEndpoint: ''
@@ -128,7 +128,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const player = new SeqPlayer(canvas, {
     count: COUNT,
-    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=24',
+    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=25',
     maxDpr: 1.5,
     focus: [0.5, 0.5]
   });
