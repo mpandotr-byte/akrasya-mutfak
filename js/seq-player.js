@@ -12,6 +12,8 @@
       this.ctx = canvas.getContext('2d', { alpha: false });
       this.count = opts.count;
       this.path = opts.path;              // i (1..count) → url
+      this.gate = opts.gate || null;      // ince kareler bu söz çözülünce yüklenir (ör. ilk kaydırma)
+      this.minStep = opts.minStep || 1;   // veri tasarrufunda 3: her 3 kareden biri
       this.maxDpr = opts.maxDpr || 1.5;
       this.focus = opts.focus || [0.5, 0.5];
       this.imgs = new Array(this.count + 1);
@@ -30,7 +32,7 @@
 
     order() {
       const seen = new Uint8Array(this.count + 1), out = [];
-      for (const step of [24, 12, 6, 3, 1]) {
+      for (const step of [24, 12, 6, 3, 1].filter(st => st >= this.minStep)) {
         for (let i = 1; i <= this.count; i += step) if (!seen[i]) { seen[i] = 1; out.push(i); }
         if (!seen[this.count]) { seen[this.count] = 1; out.push(this.count); }
       }
@@ -42,11 +44,17 @@
       const q = this.order();
       const firstN = q.findIndex(i => i !== 1 && (i - 1) % 24 !== 0 && i !== this.count);
       const need = firstN > 0 ? firstN : 12;
+      // kaba geçiş (24/12/6 adımlı kareler) hemen; ince kareler kapı açılınca
+      let coarse = 0;
+      { const seen = new Uint8Array(this.count + 1); for (const st of [24, 12, 6]) { for (let i = 1; i <= this.count; i += st) if (!seen[i]) { seen[i] = 1; coarse++; } if (!seen[this.count]) { seen[this.count] = 1; coarse++; } } }
+      let open = !this.gate;
+      let pump = () => {};
+      if (this.gate) this.gate.then(() => { open = true; pump(); });
       let done = 0, idx = 0, active = 0;
       return new Promise(resolveFirst => {
         let resolved = false;
         const next = () => {
-          while (active < 6 && idx < q.length) {
+          while (active < 6 && idx < q.length && (open || idx < coarse)) {
             const i = q[idx++]; active++;
             const im = new Image(); im.decoding = 'async';
             im.onload = () => {
@@ -59,10 +67,11 @@
         };
         const end = () => {
           active--; done++;
-          if (onProgress) onProgress(Math.min(1, done / need), done / q.length);
+          if (onProgress) onProgress(Math.min(1, done / need), Math.min(1, done / (open ? q.length : coarse)));
           if (!resolved && done >= need) { resolved = true; resolveFirst(this); }
           next();
         };
+        pump = next;
         next();
       });
     }

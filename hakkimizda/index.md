@@ -53,6 +53,6 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 
 ## İlgili sayfalar
 
-- [İletişim](https://akrasyamutfak.com/iletisim/index.md)
-- [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
+- [Foça mutfak dolabı](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md)
 - [Toplu konut ve müteahhit projelerine mutfak dolabı](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md)
+- [İletişim](https://akrasyamutfak.com/iletisim/index.md)

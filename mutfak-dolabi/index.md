@@ -77,6 +77,7 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 
 ## İlgili sayfalar
 
-- [Mutfak yerleşim planları: düz, L, U, paralel ve adalı](https://akrasyamutfak.com/rehber/mutfak-yerlesim-planlari/index.md)
+- [Mutfak dolabı ölçüleri: alt, üst ve boy dolap](https://akrasyamutfak.com/rehber/mutfak-dolabi-olculeri/index.md)
+- [Mutfak kapağı karşılaştırması: lake, akrilik, membran, laminat ve ahşap kaplama](https://akrasyamutfak.com/rehber/mutfak-kapagi-lake-akrilik-membran-laminat/index.md)
+- [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md)
 - [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md)
-- [Mutfak dolabı malzemeleri: kapak, gövde ve tezgah](https://akrasyamutfak.com/rehber/mutfak-dolabi-malzemeleri/index.md)

@@ -80,6 +80,6 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 
 ## İlgili sayfalar
 
+- [Mutfak dolabı ölçüleri: alt, üst ve boy dolap](https://akrasyamutfak.com/rehber/mutfak-dolabi-olculeri/index.md)
+- [Küçük mutfak dolabı fikirleri](https://akrasyamutfak.com/rehber/kucuk-mutfak-dolabi-fikirleri/index.md)
 - [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md)
-- [Mutfak ölçüsü nasıl alınır?](https://akrasyamutfak.com/rehber/mutfak-olcusu-nasil-alinir/index.md)
-- [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)

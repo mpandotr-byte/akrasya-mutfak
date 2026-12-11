@@ -45,6 +45,6 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 
 ## İlgili sayfalar
 
+- [Gardırop iç düzeni ve ölçüleri](https://akrasyamutfak.com/rehber/gardirop-ic-duzeni-olculeri/index.md)
 - [Ölçüye özel vestiyer ve antre dolabı](https://akrasyamutfak.com/vestiyer/index.md)
-- [Ölçüye özel TV ve salon ünitesi](https://akrasyamutfak.com/tv-unitesi/index.md)
-- [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
+- [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md)

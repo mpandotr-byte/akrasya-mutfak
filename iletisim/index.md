@@ -39,6 +39,6 @@ Foça merkezliyiz; bireysel projelerde İzmir ve çevresinde, toplu konut ve mü
 
 ## İlgili sayfalar
 
-- [Akrasya Mutfak hakkında](https://akrasyamutfak.com/hakkimizda/index.md)
+- [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md)
+- [Foça mutfak dolabı](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md)
 - [Sık sorulan sorular](https://akrasyamutfak.com/sss/index.md)
-- [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md)

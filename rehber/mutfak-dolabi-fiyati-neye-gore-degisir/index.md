@@ -53,6 +53,6 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 
 ## İlgili sayfalar
 
-- [Mutfak dolabı malzemeleri: kapak, gövde ve tezgah](https://akrasyamutfak.com/rehber/mutfak-dolabi-malzemeleri/index.md)
+- [Hazır mutfak mı, ölçüye özel mutfak dolabı mı?](https://akrasyamutfak.com/rehber/hazir-mutfak-mi-olcuye-ozel-mi/index.md)
+- [Mutfak kapağı karşılaştırması: lake, akrilik, membran, laminat ve ahşap kaplama](https://akrasyamutfak.com/rehber/mutfak-kapagi-lake-akrilik-membran-laminat/index.md)
 - [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md)
-- [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)

@@ -128,9 +128,17 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const player = new SeqPlayer(canvas, {
     count: COUNT,
-    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=27',
+    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=28',
     maxDpr: 1.5,
-    focus: [0.5, 0.5]
+    focus: [0.5, 0.5],
+    // ince kareler: ziyaretçi sayfayla etkileşince (ilk açılışı hafifletir)
+    gate: new Promise(res => {
+      const evs = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const go = () => { evs.forEach(e => removeEventListener(e, go, { passive: true })); res(); };
+      evs.forEach(e => addEventListener(e, go, { passive: true, once: true }));
+      if (scrollY > 0) go();
+    }),
+    minStep: (navigator.connection && (navigator.connection.saveData || /(^|-)2g$|^3g$/.test(navigator.connection.effectiveType || ''))) ? 3 : 1
   });
 
   let intro = reduceMotion ? 1 : 0;   // açılışta ölçü çizgileri kendiliğinden çizilir
@@ -189,7 +197,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (all >= 1) loadEl.classList.add('is-done');
   }).then(() => { canvas.classList.add('is-ready'); render(current); });
   // yeni kareler geldikçe yeniden çiz
-  const tick = setInterval(() => { render(current); if (player.loadedCount >= COUNT) clearInterval(tick); }, 250);
+  const tick = setInterval(() => { render(current); if (player.loadedCount >= player.order().length) clearInterval(tick); }, 250);
 
   // sayfa yükleyicisi kapanınca ölçü çizgilerini oynat
   if (!reduceMotion) {

@@ -87,7 +87,7 @@ Mutfak dolabı fiyatını etkileyen kalemler için [fiyat rehberine]({ORIGIN}/re
         ('Mutfağımı üretimden önce görebilir miyim?', 'Evet. Online tasarım aracında kendi ölçülerinizle ön tasarım yapabilirsiniz; keşif sonrası yerleşim ve malzeme alternatiflerini 3D görsellerle sunarız ve onayınız olmadan üretime başlamayız.'),
         ('Mutfak dolabı fiyatı nasıl belirleniyor?', 'Fiyat; toplam dolap uzunluğu, kapak ve tezgah malzemesi, donanım ve aksesuarlar, ankastre ve aydınlatma gibi kalemlere göre kalem kalem hesaplanır. Net fiyat keşif ve ölçü sonrası yazılı teklifle verilir.'),
     ],
-    related=['rehber/mutfak-yerlesim-planlari', 'mutfak-tasarim-araci', 'rehber/mutfak-dolabi-malzemeleri'],
+    related=['rehber/mutfak-dolabi-olculeri', 'rehber/mutfak-kapagi-lake-akrilik-membran-laminat', 'izmir-mutfak-dolabi', 'mutfak-tasarim-araci'],
 )
 
 page(
@@ -140,7 +140,7 @@ Kapak ve gövde malzemeleri için [malzeme rehberine]({ORIGIN}/rehber/mutfak-dol
         ('Sürgülü mü, menteşeli gardırop mu seçmeliyim?', 'Yatak ile dolap arasında dar bir geçiş varsa sürgülü kapak alan kazandırır. Geniş odalarda menteşeli kapaklar iç düzene tam erişim sağlar. Keşifte odanıza göre öneri sunuyoruz.'),
         ('Giyinme odası için en az ne kadar alan gerekir?', 'Bu, kullanılacak duvar sayısına ve kapak tipine bağlıdır. Ölçünüzü aldıktan sonra askı, raf ve çekmece düzenini alana göre planlıyoruz.'),
     ],
-    related=['vestiyer', 'tv-unitesi', 'mutfak-dolabi'],
+    related=['rehber/gardirop-ic-duzeni-olculeri', 'vestiyer', 'izmir-mutfak-dolabi'],
 )
 
 page(
@@ -406,7 +406,7 @@ Yerleşimi ve ölçülerinizi [mutfak tasarım aracında]({ORIGIN}/#tasarla) se�
         ('Paralel mutfakta iki sıra arası kaç cm olmalı?', 'Genellikle 100–120 cm önerilir. Bu mesafe, karşılıklı dolap kapaklarının ve bulaşık makinesinin rahat açılmasını sağlar.'),
         ('Tezgah yüksekliği kaç cm olmalı?', 'Standart tezgah yüksekliği genellikle 85–92 cm arasındadır. Kullanıcının boyuna göre baza yüksekliği ile ayarlanabilir.'),
     ],
-    related=['mutfak-tasarim-araci', 'rehber/mutfak-olcusu-nasil-alinir', 'mutfak-dolabi'],
+    related=['rehber/mutfak-dolabi-olculeri', 'rehber/kucuk-mutfak-dolabi-fikirleri', 'mutfak-tasarim-araci'],
 )
 
 page(
@@ -439,7 +439,7 @@ Formdaki bilgiler ve fotoğraflarınızla ön değerlendirme yaparız. Keşif ve
         ('Mutfak dolabı metretül fiyatı ne kadar?', 'Ölçüye özel mutfakta fiyat; kapak, tezgah, donanım ve aksesuar seçimine göre kalem kalem oluştuğu için tek bir metretül fiyatı her projeyi doğru yansıtmaz. Akrasya Mutfak net fiyatı keşif ve ölçü sonrası yazılı teklifle verir; teklif ücretsizdir.'),
         ('Fiyat teklifi ücretli mi?', 'Hayır. Teklif formu, WhatsApp ya da telefonla ücretsiz teklif isteyebilirsiniz.'),
     ],
-    related=['rehber/mutfak-dolabi-malzemeleri', 'mutfak-tasarim-araci', 'mutfak-dolabi'],
+    related=['rehber/hazir-mutfak-mi-olcuye-ozel-mi', 'rehber/mutfak-kapagi-lake-akrilik-membran-laminat', 'mutfak-tasarim-araci'],
 )
 
 page(
@@ -481,7 +481,7 @@ Malzemeleri [tasarım aracında]({ORIGIN}/#tasarla) model, kapak rengi ve tezgah
         ('Mutfak dolabında lake mi akrilik mi daha iyi?', 'İkisi de MDF tabanlı modern kapaklardır. Lake daha fazla renk ve mat seçenek sunar, kulpsuz çizgiye çok uyar; akrilik yüksek parlaklık ve derin renk verir. Kullanım yoğunluğu ve istediğiniz görünüme göre keşifte numunelerle birlikte karar veriyoruz.'),
         ('Kuvars mı mermer mi tezgah seçmeliyim?', 'Yoğun kullanılan mutfaklarda kuvars, gözeneksiz yapısıyla leke ve bakım açısından daha kolaydır. Doğal mermer eşsiz bir görünüm sunar ama asitli maddelere karşı daha hassastır ve koruyucu uygulama ister.'),
     ],
-    related=['rehber/mutfak-dolabi-fiyati-neye-gore-degisir', 'mutfak-dolabi', 'mutfak-tasarim-araci'],
+    related=['rehber/mutfak-kapagi-lake-akrilik-membran-laminat', 'rehber/yazlik-ev-mutfak-dolabi', 'rehber/mutfak-dolabi-fiyati-neye-gore-degisir'],
 )
 
 # ---------- KURUMSAL ----------
@@ -516,7 +516,7 @@ Bir mutfağı yalnızca dolaplar oluşturmaz. Ölçünün doğruluğu, malzemeni
 ## Temel bilgiler
 
 {BUSINESS_FACTS}""",
-    related=['iletisim', 'mutfak-dolabi', 'toplu-konut-mutfak-dolabi'],
+    related=['foca-mutfak-dolabi', 'toplu-konut-mutfak-dolabi', 'iletisim'],
 )
 
 page(
@@ -546,7 +546,7 @@ page(
 
 Foça merkezliyiz; bireysel projelerde İzmir ve çevresinde, toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz.""",
     cta=False,
-    related=['hakkimizda', 'sss', 'mutfak-tasarim-araci'],
+    related=['izmir-mutfak-dolabi', 'foca-mutfak-dolabi', 'sss'],
 )
 
 SSS_FAQS = [
@@ -632,5 +632,23 @@ Aksu Yaşam Merkezi (İSKAR, Sivas): 3 blok, 28.000 m² inşaat alanı, 252 konu
 - [Mutfak yerleşim planları]({ORIGIN}/rehber/mutfak-yerlesim-planlari/index.md)
 - [Mutfak dolabı fiyatı neye göre değişir?]({ORIGIN}/rehber/mutfak-dolabi-fiyati-neye-gore-degisir/index.md)
 - [Mutfak dolabı malzemeleri]({ORIGIN}/rehber/mutfak-dolabi-malzemeleri/index.md)
+- [Mutfak dolabı ölçüleri]({ORIGIN}/rehber/mutfak-dolabi-olculeri/index.md)
+- [Lake, akrilik, membran ve laminat kapak karşılaştırması]({ORIGIN}/rehber/mutfak-kapagi-lake-akrilik-membran-laminat/index.md)
+- [Hazır mutfak mı, ölçüye özel mi?]({ORIGIN}/rehber/hazir-mutfak-mi-olcuye-ozel-mi/index.md)
+- [Yazlık ve sahil evi için mutfak dolabı]({ORIGIN}/rehber/yazlik-ev-mutfak-dolabi/index.md)
+- [Mutfak tadilatı adım adım]({ORIGIN}/rehber/mutfak-tadilati-adim-adim/index.md)
+- [Küçük mutfak dolabı fikirleri]({ORIGIN}/rehber/kucuk-mutfak-dolabi-fikirleri/index.md)
+- [Gardırop iç düzeni ve ölçüleri]({ORIGIN}/rehber/gardirop-ic-duzeni-olculeri/index.md)
 - [Sık sorulan sorular]({ORIGIN}/sss/index.md)
-- [İletişim]({ORIGIN}/iletisim/index.md)"""
+- [İletişim]({ORIGIN}/iletisim/index.md)
+
+## Hizmet bölgeleri
+
+- [İzmir mutfak dolabı]({ORIGIN}/izmir-mutfak-dolabi/index.md): İzmir ve çevresinde çalışma şekli ve hizmet bölgeleri.
+- [Foça mutfak dolabı]({ORIGIN}/foca-mutfak-dolabi/index.md): Atölyenin bulunduğu ilçe; yazlık ve sahil evleri.
+- [Menemen mutfak dolabı]({ORIGIN}/menemen-mutfak-dolabi/index.md): Yeni daire ve tadilat.
+- [Aliağa mutfak dolabı]({ORIGIN}/aliaga-mutfak-dolabi/index.md): Ev, site ve lojman projeleri."""
+
+
+# Ek sayfalar (bölgeler + yeni rehberler)
+import content_more  # noqa: E402,F401

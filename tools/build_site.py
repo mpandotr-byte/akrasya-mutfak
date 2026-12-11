@@ -19,7 +19,7 @@ import site_content as C  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 WORK = os.path.join(ROOT, 'seo-work')
-V = '27'  # css/js sürümü (index.html ile aynı tutulur)
+V = '28'  # css/js sürümü (index.html ile aynı tutulur)
 O = C.ORIGIN
 BY_SLUG = {p['slug']: p for p in C.PAGES}
 
@@ -132,7 +132,7 @@ BUSINESS = {
     'description': 'Foça / İzmir merkezli; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlayıp üreten ve monte eden iç mimari mobilya atölyesi. Toplu konut projelerine seri üretim.',
     'telephone': C.PHONE_E164,
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Foça', 'addressRegion': 'İzmir', 'addressCountry': 'TR'},
-    'areaServed': [{'@type': 'City', 'name': 'Foça'}, {'@type': 'City', 'name': 'İzmir'}, {'@type': 'Country', 'name': 'Türkiye'}],
+    'areaServed': [{'@type': 'City', 'name': 'Foça'}, {'@type': 'City', 'name': 'Menemen'}, {'@type': 'City', 'name': 'Aliağa'}, {'@type': 'City', 'name': 'İzmir'}, {'@type': 'Country', 'name': 'Türkiye'}],
     'sameAs': [C.IG],
     'contactPoint': {'@type': 'ContactPoint', 'telephone': C.PHONE_E164, 'contactType': 'customer service', 'availableLanguage': 'tr', 'areaServed': 'TR'},
     'knowsAbout': ['Ölçüye özel mutfak dolabı', 'Mutfak tasarımı', 'Vestiyer', 'Gardırop', 'Giyinme odası', 'Banyo dolabı', 'TV ünitesi', 'Toplu konut mutfak dolabı'],
@@ -143,6 +143,8 @@ def breadcrumbs(p):
     items = [('Ana sayfa', f'{O}/')]
     if p['slug'].startswith('rehber/'):
         items.append(('Rehber', f'{O}/rehber/'))
+    if p.get('parent'):
+        items.append((BY_SLUG[p['parent']]['h1'], url(p['parent'])))
     items.append((p['h1'], url(p['slug'])))
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}, items
@@ -158,12 +160,13 @@ def jsonld(p):
     g = [BUSINESS, {'@type': 'WebSite', '@id': f'{O}/#site', 'url': f'{O}/', 'name': 'Akrasya Mutfak', 'inLanguage': 'tr-TR', 'publisher': {'@id': BIZ_ID}}, pg, bc]
     if p['kind'] == 'Service':
         g.append({'@type': 'Service', '@id': u + '#hizmet', 'name': p['service'], 'serviceType': p['service'], 'description': p['description'], 'url': u,
-                  'provider': {'@id': BIZ_ID}, 'areaServed': BUSINESS['areaServed'], 'offers': {'@type': 'Offer', 'availability': 'https://schema.org/InStock',
+                  'provider': {'@id': BIZ_ID}, 'areaServed': p.get('area') or BUSINESS['areaServed'], 'offers': {'@type': 'Offer', 'availability': 'https://schema.org/InStock',
                   'priceSpecification': {'@type': 'PriceSpecification', 'priceCurrency': 'TRY', 'description': 'Fiyat keşif ve ölçü sonrası yazılı teklifle verilir; teklif ücretsizdir.'}}})
     if p['kind'] == 'Article':
         g.append({'@type': 'Article', '@id': u + '#makale', 'headline': p['h1'], 'description': p['description'], 'inLanguage': 'tr-TR', 'url': u,
                   'mainEntityOfPage': {'@id': u + '#sayfa'}, 'datePublished': C.UPDATED, 'dateModified': C.UPDATED,
-                  'author': {'@id': BIZ_ID}, 'publisher': {'@id': BIZ_ID}, 'image': f'{O}/assets/og.png'})
+                  'author': {'@id': BIZ_ID}, 'publisher': {'@id': BIZ_ID}, 'image': (O + p['image'][0]) if p.get('image') else f'{O}/assets/og.png',
+                  'isPartOf': {'@id': f'{O}/rehber/#sayfa'}})
     if p['kind'] == 'WebApplication':
         g.append({'@type': 'WebApplication', '@id': f'{O}/#tasarim-araci', 'name': 'Akrasya Mutfak online mutfak tasarım aracı', 'url': f'{O}/#tasarla',
                   'applicationCategory': 'DesignApplication', 'operatingSystem': 'Web tarayıcısı', 'inLanguage': 'tr-TR', 'isAccessibleForFree': True,
@@ -188,7 +191,10 @@ NAV = [('Mutfak dolabı', '/mutfak-dolabi/'), ('Tasarım aracı', '/mutfak-tasar
 def footer_html():
     svc = ''.join(f'<li><a href="/{s}/">{BY_SLUG[s]["h1"].replace("Ölçüye özel ", "").capitalize()}</a></li>' for s in
                   ['mutfak-dolabi', 'vestiyer', 'gardirop', 'banyo-dolabi', 'tv-unitesi', 'toplu-konut-mutfak-dolabi'])
-    reh = ''.join(f'<li><a href="/{p["slug"]}/">{p["h1"]}</a></li>' for p in C.PAGES if p['slug'].startswith('rehber/'))
+    FOOT_REH = ['rehber/mutfak-dolabi-olculeri', 'rehber/mutfak-olcusu-nasil-alinir', 'rehber/mutfak-yerlesim-planlari',
+                'rehber/mutfak-kapagi-lake-akrilik-membran-laminat', 'rehber/mutfak-dolabi-fiyati-neye-gore-degisir']
+    reh = ''.join(f'<li><a href="/{s}/">{BY_SLUG[s]["h1"].split(":")[0]}</a></li>' for s in FOOT_REH) + '<li><a href="/rehber/">Tüm rehberler</a></li>'
+    bolge = ''.join(f'<li><a href="/{p["slug"]}/">{p["h1"].replace(" ölçüye özel", "").replace(" mutfak dolabı", "")}</a></li>' for p in C.PAGES if p['topic'] == 'bolge')
     return f'''<footer class="pf">
   <div class="pw pf__cols">
     <div><a href="/" class="pf__brand" aria-label="Akrasya Mutfak ana sayfa"><span class="logo"></span></a>
@@ -196,7 +202,8 @@ def footer_html():
       <p><a href="tel:{C.PHONE_E164}">{C.PHONE_DISPLAY}</a><br><a href="{C.WA}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{C.IG}" target="_blank" rel="noopener">Instagram</a></p></div>
     <div><h2>Hizmetler</h2><ul>{svc}</ul></div>
     <div><h2>Rehber</h2><ul>{reh}<li><a href="/mutfak-tasarim-araci/">Mutfak tasarım aracı</a></li></ul></div>
-    <div><h2>Akrasya</h2><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/sss/">Sık sorulan sorular</a></li><li><a href="/iletisim/">İletişim</a></li><li><a href="/#teklif">Fiyat teklifi al</a></li></ul></div>
+    <div><h2>Akrasya</h2><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/sss/">Sık sorulan sorular</a></li><li><a href="/iletisim/">İletişim</a></li><li><a href="/#teklif">Fiyat teklifi al</a></li></ul>
+      <h2>Bölgeler</h2><ul>{bolge}</ul></div>
   </div>
   <div class="pw pf__bottom"><span>© 2026 Akrasya Mutfak</span><span>Mutfaktaki sanat.</span></div>
 </footer>'''

@@ -62,6 +62,10 @@ Bu sitedeki bilgileri arıyorsanız önce [içerik haritasını]({O}/sitemap.md)
 - [Makine tarafından okunabilir araç tanımı (JSON)]({O}/araclar/mutfak-tasarim-araci.json): Parametreler, varsayılanlar, formüller ve bağlantı şablonu.
 - Kullanıcıya hazır tasarım bağlantısı vermek için şablon: `{O}/?model=modern&front=yesil&top=beyaz&lay=l&a=380&b=260&ada=0&view=3b#tasarla` (ölçüler cm). `teklif=1` eklenip `#teklif` ile bitirilirse tasarım teklif formuna aktarılır; kullanıcı formu kendisi gönderir.
 
+## Hizmet bölgeleri
+
+""" + '\n'.join(md(p['slug'], p['h1'], p['description']) for p in C.PAGES if p['topic'] == 'bolge') + f"""
+
 ## Rehberler
 
 """ + '\n'.join(md(p['slug'], p['h1'], p['description']) for p in reh) + f"""

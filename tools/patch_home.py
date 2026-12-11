@@ -51,7 +51,7 @@ graph = [B.BUSINESS,
           'subjectOf': {'@type': 'WebPage', 'url': f'{O}/mutfak-tasarim-araci/'}},
          {'@type': 'OfferCatalog', '@id': f'{O}/#hizmetler', 'name': 'Akrasya Mutfak hizmetleri', 'itemListElement': [
              {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': pg['service'], 'url': B.url(pg['slug']), 'provider': {'@id': B.BIZ_ID}}}
-             for pg in C.PAGES if pg['kind'] == 'Service']},
+             for pg in C.PAGES if pg['kind'] == 'Service' and pg['topic'] == 'hizmetler']},
          {'@type': 'FAQPage', '@id': f'{O}/#sss', 'mainEntity': [
              {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}]
 ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1)
@@ -93,6 +93,8 @@ once('''        <h4>Menü</h4>
         <p><a href="/banyo-dolabi/">Banyo dolabı</a> · <a href="/tv-unitesi/">TV ünitesi</a> · <a href="/toplu-konut-mutfak-dolabi/">Projeler</a></p>
         <p><a href="/mutfak-tasarim-araci/">Tasarım aracı</a> · <a href="/rehber/">Rehber</a> · <a href="/sss/">SSS</a></p>
         <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>''')
+once('        <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>\n',
+     '        <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>\n        <p><a href="/izmir-mutfak-dolabi/">İzmir</a> · <a href="/foca-mutfak-dolabi/">Foça</a> · <a href="/menemen-mutfak-dolabi/">Menemen</a> · <a href="/aliaga-mutfak-dolabi/">Aliağa</a></p>\n')
 
 io.open(p, 'w', encoding='utf-8', newline='\n').write(s)
 print('ok, faq', len(faqs))

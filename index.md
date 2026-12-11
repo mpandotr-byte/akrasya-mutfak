@@ -64,5 +64,19 @@ Aksu Yaşam Merkezi (İSKAR, Sivas): 3 blok, 28.000 m² inşaat alanı, 252 konu
 - [Mutfak yerleşim planları](https://akrasyamutfak.com/rehber/mutfak-yerlesim-planlari/index.md)
 - [Mutfak dolabı fiyatı neye göre değişir?](https://akrasyamutfak.com/rehber/mutfak-dolabi-fiyati-neye-gore-degisir/index.md)
 - [Mutfak dolabı malzemeleri](https://akrasyamutfak.com/rehber/mutfak-dolabi-malzemeleri/index.md)
+- [Mutfak dolabı ölçüleri](https://akrasyamutfak.com/rehber/mutfak-dolabi-olculeri/index.md)
+- [Lake, akrilik, membran ve laminat kapak karşılaştırması](https://akrasyamutfak.com/rehber/mutfak-kapagi-lake-akrilik-membran-laminat/index.md)
+- [Hazır mutfak mı, ölçüye özel mi?](https://akrasyamutfak.com/rehber/hazir-mutfak-mi-olcuye-ozel-mi/index.md)
+- [Yazlık ve sahil evi için mutfak dolabı](https://akrasyamutfak.com/rehber/yazlik-ev-mutfak-dolabi/index.md)
+- [Mutfak tadilatı adım adım](https://akrasyamutfak.com/rehber/mutfak-tadilati-adim-adim/index.md)
+- [Küçük mutfak dolabı fikirleri](https://akrasyamutfak.com/rehber/kucuk-mutfak-dolabi-fikirleri/index.md)
+- [Gardırop iç düzeni ve ölçüleri](https://akrasyamutfak.com/rehber/gardirop-ic-duzeni-olculeri/index.md)
 - [Sık sorulan sorular](https://akrasyamutfak.com/sss/index.md)
 - [İletişim](https://akrasyamutfak.com/iletisim/index.md)
+
+## Hizmet bölgeleri
+
+- [İzmir mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md): İzmir ve çevresinde çalışma şekli ve hizmet bölgeleri.
+- [Foça mutfak dolabı](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md): Atölyenin bulunduğu ilçe; yazlık ve sahil evleri.
+- [Menemen mutfak dolabı](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md): Yeni daire ve tadilat.
+- [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md): Ev, site ve lojman projeleri.
