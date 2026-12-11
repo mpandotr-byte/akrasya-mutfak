@@ -642,3 +642,10 @@ body.show-fab .fab-wa{opacity:1;transform:none;pointer-events:auto}
   .cfg__grp{padding:16px 0}
   .cfg{padding-bottom:90px}
 }
+
+/* SEO: hizmet sayfası bağlantıları, araç açıklaması, SSS bağlantıları */
+.svc-links{text-align:center;margin:26px auto 0;font-size:.9rem;color:rgba(214,207,184,.7);padding:0 20px}
+.svc-links a{color:var(--sand2);text-decoration:underline;text-underline-offset:3px}
+.svc-links a:hover{color:#fff}
+.cfg__note a{color:var(--sand);text-decoration:underline;text-underline-offset:3px}
+.faq .sub a{color:var(--g700);text-decoration:underline;text-underline-offset:3px}

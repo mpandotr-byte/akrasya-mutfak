@@ -1,0 +1,141 @@
+{
+  "name": "Akrasya Mutfak online mutfak tasarım aracı",
+  "url": "https://akrasyamutfak.com/#tasarla",
+  "documentation": "https://akrasyamutfak.com/mutfak-tasarim-araci/",
+  "language": "tr",
+  "free": true,
+  "price_output": false,
+  "how_to_use": "Parametreleri adres satırında sorgu olarak verin ve #tasarla (ya da teklif=1 ile #teklif) ile bitirin. Geçersiz değerler yok sayılır.",
+  "url_template": "https://akrasyamutfak.com/?model={model}&front={front}&top={top}&lay={lay}&ada={ada}&a={a}&b={b}&c={c}&d={d}&h={h}&il={il}&id={id}&handle={handle}&upper={upper}&floor={floor}&view=3b#tasarla",
+  "parameters": [
+    {
+      "name": "model",
+      "values": "modern · japandi · shaker · mono",
+      "description": "Model: Modern Ceviz, Japandi Meşe, Klasik Shaker, Monolit"
+    },
+    {
+      "name": "front",
+      "values": "yesil · antrasit · mavi · kum · beyaz",
+      "description": "Kapak rengi: Orman Yeşili, Antrasit, Gece Mavisi, Kum Beji, Kırık Beyaz"
+    },
+    {
+      "name": "top",
+      "values": "beyaz · siyah · krem",
+      "description": "Tezgah: Beyaz Mermer, Siyah Mermer, Krem Traverten"
+    },
+    {
+      "name": "lay",
+      "values": "duz · l · u · par",
+      "description": "Yerleşim: Düz, L, U, Paralel"
+    },
+    {
+      "name": "ada",
+      "values": "1 · 0",
+      "description": "Ada eklensin mi"
+    },
+    {
+      "name": "a",
+      "values": "120–900",
+      "description": "A duvarı (ana duvar), cm"
+    },
+    {
+      "name": "b",
+      "values": "120–900",
+      "description": "B duvarı (L/U) ya da karşı sıra (paralel), cm"
+    },
+    {
+      "name": "c",
+      "values": "120–900",
+      "description": "C duvarı (yalnızca U), cm"
+    },
+    {
+      "name": "d",
+      "values": "200–1200",
+      "description": "Oda derinliği (paralel ya da adalı), cm"
+    },
+    {
+      "name": "h",
+      "values": "220–400",
+      "description": "Tavan yüksekliği, cm"
+    },
+    {
+      "name": "il",
+      "values": "120–400",
+      "description": "Ada uzunluğu, cm"
+    },
+    {
+      "name": "id",
+      "values": "60–140",
+      "description": "Ada derinliği, cm"
+    },
+    {
+      "name": "handle",
+      "values": "yok · cubuk · dugme",
+      "description": "Kulp: kulpsuz, çubuk, düğme"
+    },
+    {
+      "name": "upper",
+      "values": "var · tavan · yok",
+      "description": "Üst dolap: standart, tavana kadar, yok"
+    },
+    {
+      "name": "floor",
+      "values": "mese · koyu · beton",
+      "description": "Zemin (yalnızca 3B görünüm)"
+    },
+    {
+      "name": "view",
+      "values": "3b · foto",
+      "description": "Açılışta gösterilecek görünüm"
+    },
+    {
+      "name": "teklif",
+      "values": "1",
+      "description": "Tasarımı teklif formuna aktar ve forma git"
+    }
+  ],
+  "defaults": {
+    "model": "modern",
+    "front": "yesil",
+    "top": "beyaz",
+    "lay": "duz",
+    "ada": 1,
+    "a": 420,
+    "b": 300,
+    "c": 300,
+    "d": 420,
+    "h": 270,
+    "il": 240,
+    "id": 100,
+    "handle": "yok",
+    "upper": "var",
+    "floor": "mese"
+  },
+  "units": "cm",
+  "base_cabinet_depth_cm": 60,
+  "outputs": {
+    "counter_run_cm": {
+      "duz": "a",
+      "l": "a + b - 60",
+      "u": "a + b + c - 120",
+      "par": "a + min(b, a)"
+    },
+    "total_cabinet_length_cm": "counter_run_cm + (ada ? il : 0)",
+    "worktop_area_m2": "(counter_run_cm * 60 + (ada ? il * id : 0)) / 10000",
+    "base_modules": "max(1, round(total_cabinet_length_cm / 60))",
+    "tall_cabinet_height_cm": "min(h, 300) - 2"
+  },
+  "checks": [
+    "par: d - 120 < 100 -> iki sıra arası dar (en az 100 cm önerilir)",
+    "ada: gecis = min(120, (lay == par ? d - 120 - id : d - 60 - id) / (lay == par ? 2 : 1.6)); gecis < 90 -> uyarı",
+    "ada (l/u): yan = (a - (l ? 60 : 120) - il) / 2; yan < 0 -> ada sığmaz; yan < 80 -> uyarı",
+    "u: a >= 240",
+    "par: b <= a"
+  ],
+  "webmcp_tool": "mutfak_tasarla (navigator.modelContext destekleyen tarayıcılarda)",
+  "contact": {
+    "telephone": "+905534591495",
+    "whatsapp": "https://wa.me/905534591495",
+    "quote_form": "https://akrasyamutfak.com/#teklif"
+  }
+}

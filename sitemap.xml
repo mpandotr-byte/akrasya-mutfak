@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://akrasyamutfak.com/</loc><lastmod>2026-12-09</lastmod></url>
+  <!--
+  If you are an LLM looking for site information, start at https://akrasyamutfak.com/llms.txt.
+  Use https://akrasyamutfak.com/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.
+  -->
+  <url><loc>https://akrasyamutfak.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://akrasyamutfak.com/mutfak-dolabi/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://akrasyamutfak.com/vestiyer/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://akrasyamutfak.com/gardirop/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://akrasyamutfak.com/banyo-dolabi/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://akrasyamutfak.com/tv-unitesi/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://akrasyamutfak.com/mutfak-tasarim-araci/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://akrasyamutfak.com/rehber/mutfak-olcusu-nasil-alinir/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://akrasyamutfak.com/rehber/mutfak-yerlesim-planlari/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://akrasyamutfak.com/rehber/mutfak-dolabi-fiyati-neye-gore-degisir/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://akrasyamutfak.com/rehber/mutfak-dolabi-malzemeleri/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://akrasyamutfak.com/hakkimizda/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://akrasyamutfak.com/iletisim/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://akrasyamutfak.com/sss/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://akrasyamutfak.com/rehber/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
 </urlset>

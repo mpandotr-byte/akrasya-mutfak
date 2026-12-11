@@ -91,7 +91,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(l => l.classList.toggle('is-current', l.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach(l => { const s = $(l.getAttribute('href')); if (s) io.observe(s); });
+  links.forEach(l => { const h = l.getAttribute('href'); const s = /^#[\w-]+$/.test(h) ? $(h) : null; if (s) io.observe(s); });
 })();
 
 /* =========================================================
@@ -128,7 +128,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const player = new SeqPlayer(canvas, {
     count: COUNT,
-    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=25',
+    path: i => 'assets/seq/' + String(i).padStart(4, '0') + '.webp?v=27',
     maxDpr: 1.5,
     focus: [0.5, 0.5]
   });
@@ -865,7 +865,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (m.v.d) dims.push(`oda derinliği ${m.v.d} cm`);
       dims.push(`tavan ${m.v.h} cm`);
       if (m.ada) dims.push(`ada ${m.v.il}×${m.v.id} cm`);
-      const line = `${TAG} Model ${picked('model').dataset.label} · Kapak ${picked('front').dataset.label} · Tezgah ${picked('top').dataset.label} · ${picked('handle').dataset.label} · ${picked('upper').dataset.label} · Zemin ${picked('floor').dataset.label} · Yerleşim ${picked('lay').dataset.label}${m.ada ? ' + ada' : ''} · Ölçüler: ${dims.join(', ')} · Yaklaşık ${fmt(m.total)} m dolap`;
+      const line = `${TAG} Model ${picked('model').dataset.label} · Kapak ${picked('front').dataset.label} · Tezgah ${picked('top').dataset.label} · ${picked('handle').dataset.label} · ${picked('upper').dataset.label} · Zemin ${picked('floor').dataset.label} · Yerleşim ${picked('lay').dataset.label}${m.ada ? ' + ada' : ''} · Ölçüler: ${dims.join(', ')} · Yaklaşık ${fmt(m.total)} m dolap · Tasarım bağlantısı: ${shareURL()}`;
       note.value = [note.value.split('\n').filter(l => !l.startsWith(TAG)).join('\n').trim(), line].filter(Boolean).join('\n');
     }
     const len = q.querySelector('#uzunluk');
@@ -879,5 +879,87 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen = true; warm(); io.disconnect(); } }, { rootMargin: '200px' });
     io.observe(stage);
   } else seen = true;
-  labels(); measure();
+  /* ---------- bağlantı ile tasarım: ?model=..&lay=..&a=..#tasarla (paylaşım ve yapay zekâ asistanları için) ---------- */
+  const RADIO = ['model', 'front', 'top', 'lay', 'handle', 'upper', 'floor'];
+  const NUM = ['a', 'b', 'c', 'd', 'h', 'il', 'id'];
+  function apply(p) { // geçersiz ya da aralık dışı değerler yok sayılır
+    const ok = [];
+    RADIO.forEach(n => {
+      if (p[n] == null) return;
+      const i = form.querySelector(`input[name="${n}"][value="${String(p[n]).toLowerCase().replace(/[^a-z]/g, '')}"]`);
+      if (i) { i.checked = true; ok.push(n); }
+    });
+    if (ok.includes('model') && !ok.includes('handle')) { const h = form.querySelector(`input[name="handle"][value="${DEF_HANDLE[picked('model').value]}"]`); if (h) h.checked = true; }
+    if (p.ada != null) { field('ada').checked = /^(1|true|evet|var)$/i.test(String(p.ada)); ok.push('ada'); }
+    NUM.forEach(n => {
+      if (p[n] == null) return;
+      const v = parseFloat(String(p[n]).replace(',', '.')), e = field(n);
+      if (isFinite(v) && v >= +e.min && v <= +e.max) { e.value = Math.round(v); ok.push(n); }
+    });
+    if (ok.length) { if (!ok.includes('il')) fitIsland(); render(); }
+    return ok;
+  }
+  function shareURL() {
+    const q = new URLSearchParams(), on = visibleDims();
+    RADIO.forEach(n => q.set(n, picked(n).value));
+    q.set('ada', field('ada').checked ? '1' : '0');
+    NUM.forEach(n => { if (on.has(n)) q.set(n, field(n).value); });
+    return `${location.origin}/?${q}#tasarla`;
+  }
+  const shareBtn = document.getElementById('cfgShare');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    const u = shareURL();
+    let txt = 'Bağlantı kopyalandı ✓';
+    try {
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ title: 'Mutfak tasarımım · Akrasya Mutfak', url: u }); return; }
+      await navigator.clipboard.writeText(u);
+    } catch (e) { if (e && e.name === 'AbortError') return; txt = 'Kopyalanamadı'; }
+    shareBtn.textContent = txt;
+    setTimeout(() => { shareBtn.textContent = 'Bağlantıyı kopyala'; }, 2400);
+  });
+
+  const qp = Object.fromEntries(new URLSearchParams(location.search));
+  const fromLink = apply(qp);
+  labels(); const first = measure();
+  if (fromLink.length || qp.view) {
+    // yükleme ekranı kalkınca ilgili bölüme git (yüklenirken sayfa kaydırılamıyor)
+    const whenReady = fn => {
+      if (!document.body.classList.contains('is-loading')) return setTimeout(fn, 60);
+      const mo = new MutationObserver(() => { if (!document.body.classList.contains('is-loading')) { mo.disconnect(); setTimeout(fn, 120); } });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    };
+    if (qp.view === '3b' || (qp.view !== 'foto' && fromLink.some(n => ONLY3D.includes(n) || NUM.includes(n)))) setView('3b');
+    if (/^(1|true|evet)$/i.test(qp.teklif || '') && first) whenReady(() => document.getElementById('cfgQuote').click());
+    else whenReady(() => document.getElementById('tasarla').scrollIntoView({ behavior: 'auto' }));
+  }
+
+  /* ---------- tarayıcı içi yapay zekâ ajanları (WebMCP, destekleyen tarayıcılarda) ---------- */
+  try {
+    const mc = navigator.modelContext;
+    if (mc && (mc.registerTool || mc.provideContext)) {
+      const en = n => [...form.querySelectorAll(`input[name="${n}"]`)].map(i => i.value);
+      const props = {};
+      RADIO.forEach(n => { props[n] = { type: 'string', enum: en(n) }; });
+      NUM.forEach(n => { const e = field(n); props[n] = { type: 'number', minimum: +e.min, maximum: +e.max, description: `${NAMES[n]} (cm)` }; });
+      props.ada = { type: 'boolean', description: 'Ada eklensin mi' };
+      props.view = { type: 'string', enum: ['3b', 'foto'] };
+      props.teklif = { type: 'boolean', description: 'Tasarımı teklif formuna aktar (form kullanıcı tarafından gönderilir)' };
+      const tool = {
+        name: 'mutfak_tasarla',
+        description: 'Akrasya Mutfak tasarım aracında mutfağı verilen seçim ve ölçülerle (cm) kurar; toplam dolap uzunluğu, tezgah alanı, modül sayısı, uyarılar ve paylaşılabilir bağlantıyı döndürür. Fiyat hesaplamaz, kişisel veri göndermez.',
+        inputSchema: { type: 'object', properties: props },
+        async execute(input) {
+          const inp = input || {};
+          apply(inp); const m = measure();
+          setView(inp.view === 'foto' ? 'foto' : '3b'); capText();
+          const res = m
+            ? { ozet: Object.fromEntries([...sum.querySelectorAll('div')].map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent])), uyarilar: m.warn, durum: msg.textContent, baglanti: shareURL() }
+            : { hata: msg.textContent };
+          if (inp.teklif && m) document.getElementById('cfgQuote').click();
+          return { content: [{ type: 'text', text: JSON.stringify(res) }] };
+        }
+      };
+      if (mc.registerTool) mc.registerTool(tool); else mc.provideContext({ tools: [tool] });
+    }
+  } catch (e) { /* desteklenmiyor */ }
 })();

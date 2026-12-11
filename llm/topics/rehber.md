@@ -1,0 +1,9 @@
+# rehber
+
+[Site content map](https://akrasyamutfak.com/sitemap.md)
+
+- [Mutfak ölçüsü nasıl alınır?](https://akrasyamutfak.com/rehber/mutfak-olcusu-nasil-alinir/index.md): Mutfak dolabı için ölçü alırken duvar boyları, tavan yüksekliği, pencere, kapı, kolon ve tesisat noktaları nasıl ölçülür? Adım adım rehber ve kontrol listesi. (tr-TR); [canonical page](https://akrasyamutfak.com/rehber/mutfak-olcusu-nasil-alinir/).
+- [Mutfak yerleşim planları: düz, L, U, paralel ve adalı](https://akrasyamutfak.com/rehber/mutfak-yerlesim-planlari/index.md): Düz, L, U, paralel ve adalı mutfak yerleşimleri hangi mekâna uygun? Tezgah yüksekliği, üst dolap mesafesi, ada çevresi ve iki sıra arası geçiş ölçüleri. (tr-TR); [canonical page](https://akrasyamutfak.com/rehber/mutfak-yerlesim-planlari/).
+- [Mutfak dolabı fiyatı neye göre değişir?](https://akrasyamutfak.com/rehber/mutfak-dolabi-fiyati-neye-gore-degisir/index.md): Ölçüye özel mutfak dolabı fiyatını etkileyen kalemler: dolap uzunluğu, kapak ve tezgah malzemesi, donanım, aksesuar, ankastre, aydınlatma ve montaj koşulları. (tr-TR); [canonical page](https://akrasyamutfak.com/rehber/mutfak-dolabi-fiyati-neye-gore-degisir/).
+- [Mutfak dolabı malzemeleri: kapak, gövde ve tezgah](https://akrasyamutfak.com/rehber/mutfak-dolabi-malzemeleri/index.md): Lake, akrilik, ahşap kaplama, membran ve laminat kapak; kuvars, mermer, granit, porselen ve kompakt tezgah. Mutfak dolabı malzemelerinin farkları ve kullanım önerileri. (tr-TR); [canonical page](https://akrasyamutfak.com/rehber/mutfak-dolabi-malzemeleri/).
+- [Mutfak rehberi](https://akrasyamutfak.com/rehber/index.md): Mutfak ölçüsü alma, yerleşim planları, dolap ve tezgah malzemeleri ile mutfak dolabı fiyatını etkileyen kalemler üzerine Akrasya Mutfak rehberleri. (tr-TR); [canonical page](https://akrasyamutfak.com/rehber/).

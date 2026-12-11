@@ -1,0 +1,105 @@
+/* Akrasya Mutfak — alt sayfalar (hizmet, rehber, SSS, iletişim) */
+:root{--g900:#01261F;--g800:#06352B;--g700:#0E4134;--sand:#BFAF9B;--sand2:#D6CFB8;--cream:#F2EEE4;--paper:#F8F5EE;--ink:#10201B;--ink2:#43524C;--line:rgba(16,32,27,.12);
+  --f-sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--f-serif:'Instrument Serif',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-sans);font-size:17px;line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--g700);text-underline-offset:3px}
+a:hover{color:var(--g900)}
+:focus-visible{outline:2px solid var(--g700);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--sand);color:var(--g900);padding:8px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:12px}
+.pw{width:min(1120px,100% - 40px);margin-inline:auto}
+.logo{display:block;background:currentColor;-webkit-mask:url(../assets/logo.svg) center/contain no-repeat;mask:url(../assets/logo.svg) center/contain no-repeat;aspect-ratio:1131/163.5}
+
+/* üst bar */
+.ph{background:var(--g900);color:var(--sand);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(191,175,155,.15)}
+.ph__in{display:flex;align-items:center;gap:24px;min-height:68px}
+.ph__brand{color:var(--sand);flex:none}.ph__brand .logo{width:150px}
+.ph__nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.ph__nav::-webkit-scrollbar{display:none}
+.ph__nav a{color:var(--sand2);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent}
+.ph__nav a:hover,.ph__nav a[aria-current]{color:#fff;border-color:var(--sand)}
+.pb{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid var(--g700);color:var(--g900);text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;transition:background .2s,color .2s}
+.pb:hover{background:var(--g900);color:var(--sand)}
+.pb--sand{background:var(--sand);border-color:var(--sand);color:var(--g900)}
+.pb--sand:hover{background:#d3c5b2;color:var(--g900)}
+.pb--sm{padding:9px 16px;font-size:14px;flex:none}
+
+/* sayfa başı */
+.pg__head{padding:44px 0 8px}
+.pg__crumbs{font-size:14px;color:var(--ink2);margin-bottom:18px}
+.pg__crumbs a{color:var(--ink2)}
+.pg h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.01em;margin:0 0 18px;color:var(--g900);max-width:18ch}
+.pg__lead{font-size:clamp(18px,2.1vw,21px);line-height:1.6;color:var(--ink2);max-width:62ch;margin:0 0 10px}
+.pg__meta{font-size:13.5px;color:#6b7772;margin:0}
+
+/* gövde */
+.pg__body{padding:20px 0 70px}
+.pg__fig{margin:18px 0 30px}
+.pg__fig img{border-radius:18px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.pg__fig figcaption{font-size:13px;color:#6b7772;margin-top:8px}
+.pg__md{max-width:760px}
+.pg__md h2,.pg__faq h2,.pg__cta h2,.pg__rel h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.15;color:var(--g900);margin:46px 0 14px}
+.pg__md h3{font-size:19px;margin:28px 0 6px;color:var(--g900)}
+.pg__md p{margin:0 0 16px}
+.pg__md ul,.pg__md ol{padding-left:22px;margin:0 0 18px}
+.pg__md li{margin:0 0 8px}
+.pg__md code{font-size:.88em;background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-word}
+.tbl{overflow-x:auto;margin:6px 0 22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--cream);font-weight:600;color:var(--g900)}
+tr:last-child td{border-bottom:0}
+
+/* sss */
+.pg__faq{max-width:760px}
+.pg__faq details{border-top:1px solid var(--line);padding:14px 0}
+.pg__faq details:last-child{border-bottom:1px solid var(--line)}
+.pg__faq summary{cursor:pointer;list-style:none}
+.pg__faq summary::-webkit-details-marker{display:none}
+.pg__faq summary h3{display:inline;font-size:18px;font-weight:600;color:var(--g900)}
+.pg__faq details p{margin:8px 0 0;color:var(--ink2)}
+
+/* cta */
+.pg__cta{max-width:760px;margin-top:46px;background:var(--g900);color:var(--sand2);border-radius:22px;padding:30px clamp(22px,4vw,40px)}
+.pg__cta h2{color:#fff;margin-top:0}
+.pg__cta a{color:var(--sand)}
+.pg__btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.pg__cta .pb{border-color:rgba(191,175,155,.5);color:var(--sand)}
+.pg__cta .pb:hover{background:var(--g700)}
+.pg__cta .pb--sand{color:var(--g900)}
+
+/* ilgili */
+.pg__rel ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pg__rel a{display:block;height:100%;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.pg__rel a:hover{border-color:var(--g700);transform:translateY(-2px)}
+.pg__rel strong{display:block;color:var(--g900);margin-bottom:4px}
+.pg__rel span{font-size:14.5px;color:var(--ink2);line-height:1.5}
+
+/* alt bilgi */
+.pf{background:var(--g900);color:var(--sand2);padding:56px 0 26px;font-size:15px}
+.pf a{color:var(--sand2);text-decoration:none}
+.pf a:hover{color:#fff;text-decoration:underline}
+.pf__cols{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:34px}
+.pf__brand{color:var(--sand);display:inline-block}.pf__brand .logo{width:170px;margin-bottom:14px}
+.pf h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin:0 0 14px;font-weight:600}
+.pf ul{list-style:none;padding:0;margin:0}.pf li{margin:0 0 8px}
+.pf p{margin:0 0 12px}
+.pf__bottom{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(191,175,155,.15);margin-top:36px;padding-top:20px;font-size:13.5px;color:#9aa39d}
+
+@media (max-width:900px){
+  .ph__in{gap:14px;flex-wrap:wrap;padding:10px 0}
+  .ph__brand .logo{width:120px}
+  .ph__nav{order:3;width:100%;margin:0;gap:18px;padding-bottom:4px}
+  .ph .pb--sm{margin-left:auto}
+  .pf__cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .pf__cols{grid-template-columns:1fr}
+  .pf__bottom{flex-direction:column}
+  th,td{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
