@@ -2,3 +2,7 @@ blender/
 BILGILER-VE-EKSIKLER.md
 *.bak.html
 seo-work/
+node_modules/
+tools/studio/.env
+studio-test.html
+tools/studio/ornek/

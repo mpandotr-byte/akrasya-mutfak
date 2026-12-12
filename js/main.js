@@ -592,7 +592,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sum = document.getElementById('cfgSum');
   const msg = document.getElementById('cfgMsg');
   const GROUPS = ['model', 'front', 'top'];
-  const LBL = { model: 'cfgLblModel', front: 'cfgLblFront', top: 'cfgLblTop', lay: 'cfgLblLay' };
+  const LBL = { model: 'cfgLblModel', front: 'cfgLblFront', top: 'cfgLblTop', lay: 'cfgLblLay', up: 'cfgLblUp' };
   const picked = n => form.querySelector(`input[name="${n}"]:checked`);
   const all = n => [...form.querySelectorAll(`input[name="${n}"]`)];
   const state = () => Object.fromEntries(GROUPS.map(n => [n, picked(n).value]));
@@ -610,29 +610,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- görsel ---------- */
   function labels() {
-    [...GROUPS, 'lay'].forEach(n => (document.getElementById(LBL[n]).textContent = picked(n).dataset.label));
-    if (typeof capText === 'function' && view) capText();
+    [...GROUPS, 'lay', 'up'].forEach(n => (document.getElementById(LBL[n]).textContent = picked(n).dataset.label));
+    capText();
   }
-  function warm() { // bir tık uzaktaki seçenekleri önden indir
-    const s = state();
-    GROUPS.forEach(n => all(n).forEach(i => { if (i.value !== s[n]) load(url({ ...s, [n]: i.value })).catch(() => {}); }));
-  }
-  function render() {
-    labels();
-    const src = url(state()), my = ++token;
-    stage.classList.add('is-busy');
-    load(src).then(() => {
-      if (my !== token) return;
-      const next = imgs[1 - front];
-      next.src = src;
-      (next.decode ? next.decode().catch(() => {}) : Promise.resolve()).then(() => {
-        if (my !== token) return;
-        next.classList.add('is-on'); imgs[front].classList.remove('is-on');
-        front = 1 - front; stage.classList.remove('is-busy');
-        if (seen) (window.requestIdleCallback || setTimeout)(warm);
-      });
-    }).catch(() => { if (my === token) stage.classList.remove('is-busy'); });
-  }
+  function render() { labels(); }
 
   /* ---------- ölçüler ve plan ---------- */
   const DEPTH = 60; // alt dolap derinliği (cm)
@@ -770,49 +751,169 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return { v, lay, ada, total, warn };
   }
 
-  /* ---------- 3B görünüm ---------- */
-  const gl = document.getElementById('cfg3d'), vFoto = document.getElementById('cfgVFoto'), v3d = document.getElementById('cfgV3d');
-  const zoomBox = document.getElementById('cfgZoom'), hint = document.getElementById('cfgHint');
-  const WOODKEY = { modern: 'ceviz', japandi: 'mese', shaker: null, mono: null };
+  /* ---------- 3B stüdyo ---------- */
+  const gl = document.getElementById('cfg3d'), zoomBox = document.getElementById('cfgZoom'), hint = document.getElementById('cfgHint'), qBadge = document.getElementById('cfgQ');
+  const STUDIO_V = '42';
   const DEF_HANDLE = { modern: 'yok', japandi: 'cubuk', shaker: 'dugme', mono: 'yok' };
-  let view = 'foto', api = null, apiP = null, glTimer = 0;
-  const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-  if (!hasGL) v3d.hidden = true;
+  const PRESET = {
+    modern: { up: 'ceviz', door: 'duz', handle: 'yok', metal: 'siyah', upper: 'var' },
+    japandi: { up: 'mese', door: 'duz', handle: 'cubuk', metal: 'siyah', upper: 'var' },
+    shaker: { up: 'ayni', door: 'shaker', handle: 'dugme', metal: 'pirinc', upper: 'var' },
+    mono: { up: 'ayni', door: 'duz', handle: 'yok', metal: 'siyah', upper: 'tavan' }
+  };
+  // stil seçilince ona yakışan detaylar gelir; kullanıcı (ya da bağlantı) ayrıca belirttiyse dokunulmaz
+  function preset(model, skip) {
+    const p = PRESET[model]; if (!p) return;
+    Object.keys(p).forEach(n => { if (skip && skip.includes(n)) return; const i = form.querySelector(`input[name="${n}"][value="${p[n]}"]`); if (i) i.checked = true; });
+  }
+  let view = '3b', api = null, apiP = null, glTimer = 0, light = 'gunduz', onScreen = false;
+  const hasGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
   function cfg3(m) {
-    const cm = n => (m.v[n] || 0) / 100;
-    return { model: picked('model').value, frontHex: picked('front').dataset.hex, top: picked('top').value, woodKey: WOODKEY[picked('model').value],
-      lay: m.lay, ada: m.ada, a: cm('a'), b: cm('b'), c: cm('c'), d: cm('d'), h: cm('h'), il: cm('il'), id: cm('id'),
-      handle: picked('handle').value, upper: picked('upper').value, floor: picked('floor').value };
+    const cm = n => (m.v[n] || 0) / 100, f = picked('front'), u = picked('up');
+    const low = f.dataset.wood ? { wood: f.dataset.wood, hex: f.dataset.hex } : { hex: f.dataset.hex };
+    const up = u.value === 'ayni' ? low : u.dataset.wood ? { wood: u.dataset.wood } : { hex: u.dataset.hex };
+    return { model: picked('model').value, low, up, door: picked('door').value, finish: picked('finish').value,
+      top: picked('top').value, splash: picked('splash').value, handle: picked('handle').value, metal: picked('metal').value,
+      upper: picked('upper').value, floor: picked('floor').value, wallHex: picked('wall').dataset.hex,
+      fridge: picked('fridge').value, oven: field('oven').checked, light,
+      lay: m.lay, ada: m.ada, a: cm('a'), b: cm('b'), c: cm('c'), d: cm('d'), h: cm('h'), il: cm('il'), id: cm('id') };
   }
   function capText() {
-    cap.textContent = view === '3b'
-      ? `3B · ${picked('model').dataset.label} · ${picked('lay').dataset.label}${field('ada').checked ? ' + ada' : ''} · A ${field('a').value} cm`
-      : GROUPS.map(n => picked(n).dataset.label).join(' · ');
+    cap.textContent = `${picked('model').dataset.label} · ${picked('front').dataset.label} · ${picked('top').dataset.label} · ${picked('lay').dataset.label}${field('ada').checked ? ' + ada' : ''}`;
   }
   function sync3d() {
-    if (view !== '3b' || !api) return;
+    if (!api) return;
     clearTimeout(glTimer);
     glTimer = setTimeout(() => { const m = measure(); if (m) api.update(cfg3(m)); }, 60);
   }
-  function setView(v) {
-    if (v === '3b' && !hasGL) return;
-    view = v;
-    stage.classList.toggle('is-3d', v === '3b');
-    vFoto.classList.toggle('is-on', v === 'foto'); v3d.classList.toggle('is-on', v === '3b');
-    vFoto.setAttribute('aria-pressed', v === 'foto'); v3d.setAttribute('aria-pressed', v === '3b');
-    gl.hidden = zoomBox.hidden = hint.hidden = v !== '3b';
-    capText();
-    if (v !== '3b') { if (api) api.stop(); return; }
-    if (api) { api.start(); sync3d(); return; }
-    stage.classList.add('is-busy');
-    apiP = apiP || import(new URL('js/cfg3d.js?v=11', document.baseURI).href).then(mod => (api = mod.create(gl)));
-    apiP.then(() => { stage.classList.remove('is-busy'); if (view === '3b') { api.start(); sync3d(); } })
-      .catch(() => { stage.classList.remove('is-busy'); v3d.hidden = true; apiP = null; setView('foto'); });
+  function progress(p) {
+    if (p.samples >= 1 && !stage.classList.contains('is-3d')) { stage.classList.add('is-3d'); stage.classList.remove('is-busy'); }
+    qBadge.hidden = false; qBadge.classList.toggle('is-done', p.ratio >= 1);
+    qBadge.querySelector('i').style.setProperty('--p', p.ratio.toFixed(3));
+    qBadge.querySelector('b').textContent = p.ratio >= 1 ? 'Render tamam' : 'Render %' + Math.round(p.ratio * 100);
   }
-  vFoto.addEventListener('click', () => setView('foto'));
-  v3d.addEventListener('click', () => setView('3b'));
-  zoomBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !api) return; +b.dataset.z ? api.zoom(+b.dataset.z) : api.reset(); });
+  function start3d() {
+    if (!hasGL) return Promise.reject(new Error('webgl'));
+    if (apiP) return apiP;
+    stage.classList.add('is-busy');
+    apiP = import(new URL('js/studio.js?v=' + STUDIO_V, document.baseURI).href).then(mod => {
+      gl.hidden = false; api = mod.create(gl); api.onProgress(progress);
+      zoomBox.hidden = hint.hidden = false;
+      const m = measure();
+      return (m ? api.update(cfg3(m)) : Promise.resolve()).then(() => { if (onScreen) api.start(); return api; });
+    });
+    apiP.catch(() => { stage.classList.remove('is-busy'); gl.hidden = true; apiP = null; });
+    return apiP;
+  }
+  function setView() { start3d().catch(() => {}); } // eski bağlantılar ve asistan aracı için
+  zoomBox.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !api) return;
+    if (b.id === 'cfgShot') return shot();
+    +b.dataset.z ? api.zoom(+b.dataset.z) : api.reset();
+  });
   gl.addEventListener('pointerdown', () => { hint.hidden = true; }, { once: true });
+  stage.querySelectorAll('[data-light]').forEach(b => b.addEventListener('click', () => {
+    light = b.dataset.light;
+    stage.querySelectorAll('[data-light]').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+    sync3d();
+  }));
+
+  /* ---------- görsel: küçük imza ve indirme ---------- */
+  const logo = new Image(); logo.src = 'assets/mpando-logo.png?v=1';
+  function branded(src) { // görselin sol altına küçük MPANDO imzası işler
+    return new Promise((ok, no) => {
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+        const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+        const u = Math.max(10, Math.round(c.width / 90)), lh = u * 1.5, lw = logo.naturalWidth ? lh * logo.naturalWidth / logo.naturalHeight : 0;
+        if (lw) {
+          g.fillStyle = 'rgba(2,24,19,.62)'; const x = u, y = c.height - u - lh - u * 0.8, w = lw + u * 1.2, h = lh + u * 0.8;
+          g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, u * 0.5); else g.rect(x, y, w, h); g.fill();
+          g.drawImage(logo, x + u * 0.6, y + u * 0.4, lw, lh);
+        }
+        g.font = `600 ${Math.round(u * 1.05)}px Manrope, system-ui, sans-serif`; g.textAlign = 'right'; g.textBaseline = 'bottom';
+        g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = u * 0.6; g.fillStyle = 'rgba(255,255,255,.92)';
+        g.fillText('akrasyamutfak.com', c.width - u, c.height - u);
+        ok(c.toDataURL('image/jpeg', 0.93));
+      };
+      im.onerror = no; im.src = src;
+    });
+  }
+  function download(href, name) { const a = document.createElement('a'); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  function shot() { if (!api) return; api.snapshotAsync('image/jpeg', 0.95).then(d => d && branded(d).then(u => download(u, 'akrasya-mutfak-tasarimim.jpg'))).catch(() => {}); }
+
+  /* ---------- mutfağınızda görün: fotoğraf + tasarım -> yapay zekâ görseli ---------- */
+  (function inRoom() {
+    const file = document.getElementById('cfgArFile'), box = document.getElementById('cfgArStage'), cmp = document.getElementById('cfgCmp');
+    if (!file || !box) return;
+    const before = document.getElementById('cfgArBefore'), after = document.getElementById('cfgArAfter'), range = document.getElementById('cfgArRange');
+    const go = document.getElementById('cfgArGo'), save = document.getElementById('cfgArSave'), clear = document.getElementById('cfgArClear');
+    const note = document.getElementById('cfgArMsg'), brand = document.getElementById('cfgArBrand'), tagL = cmp.querySelector('.cfg__cmp-tag--l');
+    let photo = null, busy = false, mode = 'room';
+    const tagR = document.getElementById('cfgArTagR'), hd = document.getElementById('cfgHd');
+    // yapay zekâ servisi bu sunucuda hazır değilse bölüm hiç gösterilmez (çalışmayan düğme sunulmaz)
+    (function () {
+      const sec = document.getElementById('cfgAr'), note = document.getElementById('cfgArNote');
+      const off = () => { if (sec) sec.hidden = true; if (note) note.hidden = true; };
+      fetch('/api/durum').then(r => (r.ok ? r.json() : null)).then(j => { if (!j || !j.hazir) off(); }).catch(off);
+    })();
+    const setMode = k => { mode = k; tagR.textContent = k === 'render' ? '3B model' : 'Şimdiki hali'; go.textContent = k === 'render' ? 'Fotoğraf kalitesinde render al' : 'Tasarımımı bu mutfağa yerleştir'; clear.textContent = k === 'render' ? 'Kapat' : 'Fotoğrafı kaldır'; };
+    const say = (t, k) => { note.textContent = t || ''; note.className = 'cfg__ar-msg' + (k ? ' is-' + k : ''); };
+    const scaled = (im, max, q) => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); };
+    function resetAfter() { after.removeAttribute('src'); cmp.classList.remove('has-after'); range.hidden = brand.hidden = tagL.hidden = save.hidden = true; cmp.style.setProperty('--x', '50%'); range.value = 50; }
+    file.addEventListener('change', () => {
+      const f = file.files && file.files[0]; file.value = '';
+      if (!f) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return say('Lütfen JPG, PNG ya da WebP biçiminde bir fotoğraf seçin.', 'err');
+      if (f.size > 15 * 1024 * 1024) return say('Fotoğraf 15 MB sınırını aşıyor; daha küçük bir fotoğraf seçin.', 'err');
+      const u = URL.createObjectURL(f), im = new Image();
+      im.onload = () => {
+        URL.revokeObjectURL(u);
+        if (Math.min(im.naturalWidth, im.naturalHeight) < 480) return say('Fotoğraf çok küçük; en az 480 piksel genişlikte bir fotoğraf yükleyin.', 'err');
+        photo = scaled(im, 1600, 0.9); before.src = photo; resetAfter(); box.hidden = false; setMode('room');
+        say('Fotoğraf hazır. Tasarımınızı yukarıdan dilediğiniz gibi değiştirin, sonra yerleştirin.', 'ok');
+        box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+      };
+      im.onerror = () => { URL.revokeObjectURL(u); say('Fotoğraf okunamadı; başka bir dosya deneyin.', 'err'); };
+      im.src = u;
+    });
+    clear.addEventListener('click', () => { photo = null; before.removeAttribute('src'); resetAfter(); box.hidden = true; say(''); });
+    range.addEventListener('input', () => cmp.style.setProperty('--x', range.value + '%'));
+    if (hd) hd.addEventListener('click', async () => {                 // 3B görüntüyü yapay zekâ ile fotoğraf kalitesine taşır
+      if (busy) return;
+      const m = measure(); if (!m) return say('Önce ölçüleri düzeltin: ' + msg.textContent, 'err');
+      try { const a = await start3d(); await a.update(cfg3(m)); photo = await a.snapshotAsync('image/jpeg', 0.92); } catch (e) { return say('3B görünüm bu cihazda açılamadı.', 'err'); }
+      before.src = photo; resetAfter(); box.hidden = false; setMode('render'); go.click();
+    });
+    go.addEventListener('click', async () => {
+      if (busy || !photo) return;
+      const m = measure();
+      if (!m) return say('Önce ölçüleri düzeltin: ' + msg.textContent, 'err');
+      busy = true; go.disabled = true; cmp.classList.add('is-busy'); say(mode === 'render' ? 'Fotoğraf kalitesinde görsel hazırlanıyor; bu işlem 20–60 saniye sürebilir.' : 'Tasarımınız mutfağınıza yerleştiriliyor; bu işlem 20–60 saniye sürebilir.');
+      try {
+        const a = await start3d(); await a.update(cfg3(m));
+        const design = mode === 'render' ? photo : await a.snapshotAsync('image/jpeg', 0.9);
+        const sel = {}; RADIO.forEach(n => { sel[n] = picked(n).value; }); sel.ada = m.ada; sel.oven = field('oven').checked;
+        const r = await fetch('/api/mutfagimda-gor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ mode, design, sel, ar: before.naturalWidth / before.naturalHeight || 1.5 }, mode === 'render' ? {} : { photo })) });
+        let j = null; try { j = await r.json(); } catch (e) { /* JSON değil */ }
+        if (!r.ok || !j || !j.image) {
+          const t = r.status === 503 ? 'Yapay zekâ görsel servisi henüz etkinleştirilmedi. Tasarımınızı teklif formuyla bize iletebilirsiniz; görseli biz hazırlayıp gönderelim.'
+            : r.status === 429 ? 'Bugünkü görsel hakkınız doldu. Yarın yeniden deneyebilir ya da tasarımınızı teklif formuyla bize iletebilirsiniz.'
+            : r.status === 413 ? 'Fotoğraf çok büyük; daha küçük bir fotoğraf deneyin.'
+            : r.status === 404 || r.status === 405 || r.status === 501 ? 'Yapay zekâ görsel servisi bu sunucuda kurulu değil.'
+            : j && j.code === 'quota' ? 'Yapay zekâ görsel servisi şu an kullanılamıyor (hesap bakiyesi ya da kotası dolmuş). Tasarımınızı teklif formuyla bize iletebilirsiniz.'
+            : (j && j.error) || 'Görsel üretilemedi. Lütfen biraz sonra yeniden deneyin.';
+          throw new Error(t);
+        }
+        const out = await branded(j.image);
+        after.src = out; save.href = out; cmp.classList.add('has-after'); range.hidden = brand.hidden = tagL.hidden = save.hidden = false;
+        say('Hazır. Ortadaki çizgiyi sürükleyerek önceki ve sonraki hali karşılaştırın.', 'ok');
+      } catch (e) {
+        say(e && e.message && !/fetch|network|load/i.test(e.message) ? e.message : 'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.', 'err');
+      } finally { busy = false; go.disabled = false; cmp.classList.remove('is-busy'); }
+    });
+  })();
 
   /* ---------- olaylar ---------- */
   // yerleşim değişince ada, yanlarında 80 cm geçiş kalacak şekilde kısaltılır (kullanıcı sonra değiştirebilir)
@@ -825,30 +926,27 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const max = Math.floor((free - need) / 5) * 5;
     if (il > max && max >= +field('il').min) field('il').value = max;
   }
-  const ONLY3D = ['handle', 'upper', 'floor', 'lay', 'ada'];
   form.addEventListener('change', e => {
     const n = e.target.name;
-    if (n === 'model') { const h = form.querySelector(`input[name="handle"][value="${DEF_HANDLE[e.target.value]}"]`); if (h) h.checked = true; }
-    if (GROUPS.includes(n)) render();
+    if (n === 'model') preset(e.target.value);
     if (n === 'lay' || n === 'ada' || n === 'a') fitIsland();
-    measure();
-    if (ONLY3D.includes(n) && view !== '3b') setView('3b'); else sync3d();
-    capText();
+    labels(); measure(); sync3d();
   });
   form.addEventListener('input', e => {
     if (e.target.type !== 'number') return;
-    if (measure() && view !== '3b') setView('3b'); else sync3d();
-    capText();
+    measure(); sync3d(); capText();
   });
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'number') { e.preventDefault(); e.target.blur(); } });
 
   document.getElementById('cfgShuffle').addEventListener('click', () => {
-    const before = url(state());
-    for (let k = 0; k < 8 && url(state()) === before; k++)
-      GROUPS.forEach(n => { const o = all(n); o[Math.floor(Math.random() * o.length)].checked = true; });
-    form.querySelector(`input[name="handle"][value="${DEF_HANDLE[picked('model').value]}"]`).checked = true;
-    render(); measure(); sync3d(); capText();
+    const rand = n => { const o = all(n); o[Math.floor(Math.random() * o.length)].checked = true; };
+    const before = GROUPS.map(n => picked(n).value).join();
+    for (let k = 0; k < 8 && GROUPS.map(n => picked(n).value).join() === before; k++) GROUPS.forEach(rand);
+    preset(picked('model').value);
+    if (Math.random() > 0.5) rand('up');
+    ['splash', 'floor'].forEach(rand);
+    labels(); measure(); sync3d();
   });
 
   // seçimi teklif formuna taşı
@@ -862,8 +960,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const set = (name, value) => { const i = [...q.querySelectorAll(`[name="${name}"]`)].find(x => x.value === value); if (i) i.checked = true; };
     set('urun', 'Mutfak Dolabı');
     set('yerlesim', m.ada ? 'Adalı' : { duz: 'Düz (tek duvar)', l: 'L', u: 'U', par: 'Paralel' }[m.lay]);
-    set('kapak', 'Mat lake');
-    set('tezgah', s.top === 'krem' ? 'Kuvars' : 'Doğal mermer / granit');
+    set('kapak', picked('front').dataset.wood ? 'Ahşap kaplama' : picked('finish').value === 'parlak' ? 'Parlak lake' : 'Mat lake');
+    set('tezgah', s.top === 'krem' || s.top === 'kuvars' || s.top === 'gri' ? 'Kuvars' : 'Doğal mermer / granit');
     const note = q.querySelector('[name="not"]');
     if (note) {
       const TAG = 'Tasarım aracındaki seçimim:';
@@ -873,7 +971,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (m.v.d) dims.push(`oda derinliği ${m.v.d} cm`);
       dims.push(`tavan ${m.v.h} cm`);
       if (m.ada) dims.push(`ada ${m.v.il}×${m.v.id} cm`);
-      const line = `${TAG} Model ${picked('model').dataset.label} · Kapak ${picked('front').dataset.label} · Tezgah ${picked('top').dataset.label} · ${picked('handle').dataset.label} · ${picked('upper').dataset.label} · Zemin ${picked('floor').dataset.label} · Yerleşim ${picked('lay').dataset.label}${m.ada ? ' + ada' : ''} · Ölçüler: ${dims.join(', ')} · Yaklaşık ${fmt(m.total)} m dolap · Tasarım bağlantısı: ${shareURL()}`;
+      const line = `${TAG} Stil ${picked('model').dataset.label} · Alt dolap ${picked('front').dataset.label} · Üst dolap ${picked('up').dataset.label} · ${picked('door').dataset.label} · ${picked('finish').dataset.label} · Tezgah ${picked('top').dataset.label} · Tezgah arası ${picked('splash').dataset.label} · ${picked('handle').dataset.label} (${picked('metal').dataset.label}) · ${picked('upper').dataset.label} · ${picked('fridge').dataset.label}${field('oven').checked ? ' · ankastre fırın' : ''} · Zemin ${picked('floor').dataset.label} · Yerleşim ${picked('lay').dataset.label}${m.ada ? ' + ada' : ''} · ${dims.join(', ')} · Toplam dolap ${fmt(m.total)} m · Tasarım bağlantısı: ${shareURL()}`;
       note.value = [note.value.split('\n').filter(l => !l.startsWith(TAG)).join('\n').trim(), line].filter(Boolean).join('\n');
     }
     const len = q.querySelector('#uzunluk');
@@ -884,21 +982,26 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen = true; warm(); io.disconnect(); } }, { rootMargin: '200px' });
-    io.observe(stage);
-  } else seen = true;
+    new IntersectionObserver(es => {
+      onScreen = es[0].isIntersecting;
+      if (onScreen) { if (api) api.start(); else start3d().catch(() => {}); } else if (api) api.stop();
+    }, { rootMargin: '300px' }).observe(stage);
+  } else { onScreen = true; start3d().catch(() => {}); }
   /* ---------- bağlantı ile tasarım: ?model=..&lay=..&a=..#tasarla (paylaşım ve yapay zekâ asistanları için) ---------- */
-  const RADIO = ['model', 'front', 'top', 'lay', 'handle', 'upper', 'floor'];
+  const RADIO = ['model', 'front', 'up', 'door', 'finish', 'top', 'splash', 'lay', 'handle', 'metal', 'upper', 'fridge', 'floor', 'wall'];
+  const ALIAS = { floor: { mese: 'balik' } }; // eski bağlantılar
   const NUM = ['a', 'b', 'c', 'd', 'h', 'il', 'id'];
   function apply(p) { // geçersiz ya da aralık dışı değerler yok sayılır
     const ok = [];
     RADIO.forEach(n => {
       if (p[n] == null) return;
-      const i = form.querySelector(`input[name="${n}"][value="${String(p[n]).toLowerCase().replace(/[^a-z]/g, '')}"]`);
+      let val = String(p[n]).toLowerCase().replace(/[^a-z]/g, ''); if (ALIAS[n] && ALIAS[n][val]) val = ALIAS[n][val];
+      const i = form.querySelector(`input[name="${n}"][value="${val}"]`);
       if (i) { i.checked = true; ok.push(n); }
     });
-    if (ok.includes('model') && !ok.includes('handle')) { const h = form.querySelector(`input[name="handle"][value="${DEF_HANDLE[picked('model').value]}"]`); if (h) h.checked = true; }
+    if (ok.includes('model')) preset(picked('model').value, ok);
     if (p.ada != null) { field('ada').checked = /^(1|true|evet|var)$/i.test(String(p.ada)); ok.push('ada'); }
+    if (p.oven != null) { field('oven').checked = /^(1|true|evet|var)$/i.test(String(p.oven)); ok.push('oven'); }
     NUM.forEach(n => {
       if (p[n] == null) return;
       const v = parseFloat(String(p[n]).replace(',', '.')), e = field(n);
@@ -910,7 +1013,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function shareURL() {
     const q = new URLSearchParams(), on = visibleDims();
     RADIO.forEach(n => q.set(n, picked(n).value));
-    q.set('ada', field('ada').checked ? '1' : '0');
+    q.set('ada', field('ada').checked ? '1' : '0'); q.set('oven', field('oven').checked ? '1' : '0');
     NUM.forEach(n => { if (on.has(n)) q.set(n, field(n).value); });
     return `${location.origin}/?${q}#tasarla`;
   }
@@ -936,7 +1039,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const mo = new MutationObserver(() => { if (!document.body.classList.contains('is-loading')) { mo.disconnect(); setTimeout(fn, 120); } });
       mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     };
-    if (qp.view === '3b' || (qp.view !== 'foto' && fromLink.some(n => ONLY3D.includes(n) || NUM.includes(n)))) setView('3b');
     if (/^(1|true|evet)$/i.test(qp.teklif || '') && first) whenReady(() => document.getElementById('cfgQuote').click());
     else whenReady(() => document.getElementById('tasarla').scrollIntoView({ behavior: 'auto' }));
   }
@@ -950,6 +1052,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       RADIO.forEach(n => { props[n] = { type: 'string', enum: en(n) }; });
       NUM.forEach(n => { const e = field(n); props[n] = { type: 'number', minimum: +e.min, maximum: +e.max, description: `${NAMES[n]} (cm)` }; });
       props.ada = { type: 'boolean', description: 'Ada eklensin mi' };
+      props.oven = { type: 'boolean', description: 'Ankastre fırın' };
       props.view = { type: 'string', enum: ['3b', 'foto'] };
       props.teklif = { type: 'boolean', description: 'Tasarımı teklif formuna aktar (form kullanıcı tarafından gönderilir)' };
       const tool = {
@@ -959,7 +1062,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         async execute(input) {
           const inp = input || {};
           apply(inp); const m = measure();
-          setView(inp.view === 'foto' ? 'foto' : '3b'); capText();
+          sync3d(); capText();
           const res = m
             ? { ozet: Object.fromEntries([...sum.querySelectorAll('div')].map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent])), uyarilar: m.warn, durum: msg.textContent, baglanti: shareURL() }
             : { hata: msg.textContent };

@@ -1,0 +1,1 @@
+{"name":"akrasya-studio","private":true,"type":"module","scripts":{"build":"esbuild src/studio.js --bundle --format=esm --minify --target=es2020 --outfile=../../js/studio.js"},"dependencies":{"esbuild":"^0.28.2","three":"^0.170.0","three-gpu-pathtracer":"^0.0.23","three-mesh-bvh":"^0.8.3"}}
