@@ -1,6 +1,6 @@
 # Akrasya Mutfak — tüm içerik
 
-Kaynak: https://akrasyamutfak.com/llms.txt · Güncelleme: 2026-12-11
+Kaynak: https://akrasyamutfak.com/llms.txt · Güncelleme: 2026-12-12
 
 ---
 
@@ -12,24 +12,25 @@ Locale: tr-TR
 
 Purpose: İşletme özeti, hizmetler, tasarım aracı ve iletişim
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
 [Topic map](https://akrasyamutfak.com/llm/topics/firma.md) · [Complete scoped map](https://akrasyamutfak.com/sitemap.md)
 
-Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir ve monte eder; toplu konut projelerine seri üretim yapar. Sloganı: "Mutfaktaki sanat."
+Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir, Türkiye'nin 81 iline sevk eder ve yerinde monte eder; toplu konut projelerine seri üretim yapar. Sloganı: "Mutfaktaki sanat."
 
 ## Temel bilgiler
 
 - **İşletme:** Akrasya Mutfak — ölçüye özel mutfak dolabı ve mobilya tasarım, üretim ve montajı.
 - **Konum:** Foça / İzmir, Türkiye (atölye).
-- **Hizmet bölgesi:** Bireysel projelerde Foça, İzmir ve çevresi; toplu konut ve müteahhit projelerinde Türkiye geneli.
+- **Hizmet bölgesi:** Türkiye'nin 81 ili. Bireysel ev mutfakları da toplu konut ve müteahhit projeleri de Foça'da üretilir, ile sevk edilir ve yerinde monte edilir. Diğer illerde şube yoktur. Liste: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/)
 - **Telefon / WhatsApp:** [0553 459 14 95](tel:+905534591495) · [WhatsApp](https://wa.me/905534591495)
 - **Instagram:** [Instagram profilimiz](https://www.instagram.com/akrasyayapi/)
 - **Teklif:** [Online teklif formu](https://akrasyamutfak.com/#teklif) · [Mutfak tasarım aracı](https://akrasyamutfak.com/#tasarla)
+- **Kendin tasarla:** Ücretsiz, üyeliksiz online mutfak tasarım aracı; kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar, ölçü özetini alır ve tasarımı teklif formuna aktarır.
 
 ## Hizmetler
 
@@ -42,7 +43,7 @@ Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Öl
 
 ## Online mutfak tasarım aracı
 
-Sitedeki ücretsiz araçta ([akrasyamutfak.com/#tasarla](https://akrasyamutfak.com/#tasarla)) model, kapak rengi, tezgah, yerleşim (düz, L, U, paralel, ada) ve duvar ölçüleri seçilir. Araç ölçekli plan, 3B görünüm, toplam dolap uzunluğu, tezgah alanı ve yaklaşık modül sayısını hesaplar; tasarımı teklif formuna aktarır. Fiyat göstermez. Formüller, parametreler ve hazır tasarım bağlantısı oluşturma: [mutfak tasarım aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md).
+Sitedeki ücretsiz, üyeliksiz "kendin tasarla" aracında ([akrasyamutfak.com/#tasarla](https://akrasyamutfak.com/#tasarla)) yerleşim (düz, L, U, paralel, ada), duvar ölçüleri, kapak rengi ve tipi, tezgah, kulp, buzdolabı ve fırın, zemin (parke ve seramik) ile duvar rengi seçilir. Araç gerçekçi 3B görünüm, ölçekli plan, toplam dolap uzunluğu, tezgah alanı ve yaklaşık modül sayısını verir; tasarımı teklif formuna aktarır. Fiyat göstermez. Türkiye'nin her ilinden kullanılabilir. Formüller, parametreler ve hazır tasarım bağlantısı oluşturma: [mutfak tasarım aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md).
 
 ## Malzemeler
 
@@ -82,7 +83,8 @@ Aksu Yaşam Merkezi (İSKAR, Sivas): 3 blok, 28.000 m² inşaat alanı, 252 konu
 
 ## Hizmet bölgeleri
 
-- [İzmir mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md): İzmir ve çevresinde çalışma şekli ve hizmet bölgeleri.
+- [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md): Türkiye geneli çalışma şekli ve il il sayfalar.
+- [İzmir mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md): İzmir'de çalışma şekli ve ilçeler.
 - [Foça mutfak dolabı](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md): Atölyenin bulunduğu ilçe; yazlık ve sahil evleri.
 - [Menemen mutfak dolabı](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md): Yeni daire ve tadilat.
 - [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md): Ev, site ve lojman projeleri.
@@ -97,9 +99,9 @@ Locale: tr-TR
 
 Purpose: Foça / İzmir merkezli Akrasya Mutfak; düz, L, U, paralel ve adalı ölçüye özel mutfak dolabını tasarlar, üretir ve monte eder. Online tasarım aracı ve ücretsiz teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -152,7 +154,7 @@ Hazır mutfaklar sabit modül ölçüleriyle gelir; ölçüye özel mutfakta her
 
 ### Mutfak dolabı için hangi bölgelerde hizmet veriyorsunuz?
 
-Foça merkezliyiz; bireysel mutfak projelerinde İzmir ve çevresinde, toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz.
+Atölyemiz Foça / İzmir'dedir; bireysel mutfakları da toplu konut ve müteahhit projelerini de Türkiye'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz.
 
 ### Mutfağımı üretimden önce görebilir miyim?
 
@@ -164,7 +166,7 @@ Fiyat; toplam dolap uzunluğu, kapak ve tezgah malzemesi, donanım ve aksesuarla
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -183,9 +185,9 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak; ayakkabılık, askılık, aynalı boy dolap ve oturma bankını tek tasarımda birleştiren ölçüye özel vestiyer üretir. Foça / İzmir, ücretsiz teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -221,7 +223,7 @@ Evet. Kapak ve gövde seçenekleri mutfakla aynıdır; evin genelinde bütünlü
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -239,9 +241,9 @@ Locale: tr-TR
 
 Purpose: Sürgülü ya da menteşeli kapaklı, iç aydınlatmalı, çekmece ve aksesuar düzenli ölçüye özel gardırop ve giyinme odası. Akrasya Mutfak, Foça / İzmir.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -274,7 +276,7 @@ Bu, kullanılacak duvar sayısına ve kapak tipine bağlıdır. Ölçünüzü al
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -292,9 +294,9 @@ Locale: tr-TR
 
 Purpose: Neme dayanıklı gövde, lavabo tezgahı ve boy dolaplarla ölçüye özel banyo dolabı. Akrasya Mutfak, Foça / İzmir; ücretsiz teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -321,7 +323,7 @@ Doğru malzeme ve kenar bandıyla üretilen gövde neme karşı dayanıklıdır.
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -338,9 +340,9 @@ Locale: tr-TR
 
 Purpose: Kablo yönetimi düşünülmüş, gizli depolamalı ve aydınlatmalı ölçüye özel TV ve salon duvar ünitesi. Akrasya Mutfak, Foça / İzmir.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -359,7 +361,7 @@ Televizyonun ekran ölçüsü, duvara asılacak mı yoksa ünite üstünde mi du
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -377,9 +379,9 @@ Locale: tr-TR
 
 Purpose: Müteahhit ve geliştiricilere seri üretim mutfak dolabı ve vestiyer: tip bazlı fiyat, şantiye takvimine uygun üretim ve montaj. Referans: Aksu Yaşam Merkezi (Sivas).
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -420,11 +422,11 @@ Evet. Proje çizimleri ve bağımsız bölüm listesi üzerinden tip bazlı fiya
 
 ### İzmir dışındaki projelerde çalışıyor musunuz?
 
-Evet. Toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz; Sivas'taki Aksu Yaşam Merkezi bunun örneğidir.
+Evet. Toplu konut ve müteahhit projelerinde de bireysel mutfaklarda da Türkiye'nin 81 iline çalışıyoruz; Sivas'taki Aksu Yaşam Merkezi bunun örneğidir.
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -440,19 +442,39 @@ Canonical: [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyam
 
 Locale: tr-TR
 
-Purpose: Ücretsiz online mutfak tasarım aracı: modeli, kapak rengini, tezgahı ve duvar ölçülerinizi girin; 3B görünüm, ölçekli plan, dolap uzunluğu, tezgah alanı ve modül sayısını hesaplayın.
+Purpose: Kendi mutfağını tasarla: ücretsiz, üyeliksiz online mutfak tasarım aracı. Duvar ölçülerinizi girin; yerleşimi, kapağı, tezgahı ve zemini seçin; gerçekçi 3B görünümü, ölçekli planı ve ölçü özetini alın.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
 [Topic map](https://akrasyamutfak.com/llm/topics/arac.md) · [Complete scoped map](https://akrasyamutfak.com/sitemap.md)
 
-Modelinizi seçin, kapak rengini ve tezgahı belirleyin, duvar ölçülerinizi girin. Araç ölçekli planı ve 3B görünümü sizin ölçünüzde kurar, ölçü özetini hesaplar ve tasarımınızı tek tıkla teklif formuna aktarır. Ücretsizdir, üyelik gerektirmez.
+Mutfağınızı kendiniz tasarlayın: duvar ölçülerinizi girin; yerleşimi, kapak rengini, tezgahı, kulpu, beyaz eşyayı ve zemini seçin. Araç gerçekçi 3B görünümü ve ölçekli planı sizin ölçünüzde kurar, ölçü özetini hesaplar ve tasarımınızı tek tıkla teklif formuna aktarır. Ücretsizdir, üyelik gerektirmez; Türkiye'nin her ilinden kullanılabilir.
 
 [Aracı açın → akrasyamutfak.com/#tasarla](https://akrasyamutfak.com/#tasarla)
+
+## Kısaca
+
+| Soru | Yanıt |
+|---|---|
+| Ne işe yarar? | Kendi duvar ölçülerinizle mutfak dolabı tasarlamak, 3B görmek ve ölçü özetini almak |
+| Ücret / üyelik | Ücretsiz; üyelik, uygulama indirme ya da e-posta istemez |
+| Nerede çalışır? | Telefon, tablet ve bilgisayar tarayıcısında: [akrasyamutfak.com/#tasarla](https://akrasyamutfak.com/#tasarla) |
+| Neler seçilir? | Yerleşim (düz, L, U, paralel, ada), duvar ölçüleri, kapak rengi ve tipi, üst dolap, tezgah, tezgah arası, kulp, buzdolabı ve fırın, zemin (parke ve seramik), duvar rengi |
+| Ne verir? | Gerçekçi 3B görünüm (gündüz / akşam ışığı), ölçekli plan, toplam dolap uzunluğu, tezgah alanı, modül sayısı, ergonomi uyarıları, paylaşılabilir bağlantı |
+| Fiyat gösterir mi? | Hayır. Fiyat, yazılı teklifle verilir; tasarım tek tıkla teklif formuna aktarılır |
+| Kim teklif alabilir? | Türkiye'nin 81 ilinden herkes ([il listesi](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)) |
+
+## Kimler için yararlı?
+
+- Mutfağını yenileyecek ve **dolapların nasıl duracağını önceden görmek** isteyenler.
+- "Mutfağıma L mi, U mu, ada mı sığar?" diye **yerleşim karşılaştırmak** isteyenler.
+- **Kaç metre dolap, kaç m² tezgah** gerektiğini teklif almadan önce öğrenmek isteyenler.
+- Kapak, tezgah ve zemin **renklerini birlikte denemek** isteyenler.
+- Ustaya, mimara ya da ailesine **tek bağlantıyla tasarım göstermek** isteyenler.
 
 ## Araç ne hesaplar?
 
@@ -486,9 +508,13 @@ Aracın tüm seçenekleri adres satırından verilebilir. Böylece bir tasarım 
 
 | Parametre | Değerler | Anlamı |
 |---|---|---|
-| `model` | modern · japandi · shaker · mono | Model: Modern Ceviz, Japandi Meşe, Klasik Shaker, Monolit |
-| `front` | yesil · antrasit · mavi · kum · beyaz | Kapak rengi: Orman Yeşili, Antrasit, Gece Mavisi, Kum Beji, Kırık Beyaz |
-| `top` | beyaz · siyah · krem | Tezgah: Beyaz Mermer, Siyah Mermer, Krem Traverten |
+| `model` | modern · japandi · shaker · mono | Hazır stil: Modern Ceviz, Japandi Meşe, Klasik Shaker, Monolit (diğer seçimleri bu stile göre önceden doldurur) |
+| `front` | yesil · antrasit · mavi · adacayi · kiremit · kum · beyaz · siyah · ceviz · mese · fume | Alt dolap kapağı: Orman Yeşili, Antrasit, Gece Mavisi, Adaçayı, Kiremit, Kum Beji, Kırık Beyaz, Mat Siyah, ceviz / meşe / füme meşe kaplama |
+| `up` | ayni · ceviz · mese · fume · beyaz · kum · antrasit | Üst dolap kapağı: alt dolapla aynı ya da farklı renk / kaplama |
+| `door` | duz · shaker | Kapak tipi: düz ya da çerçeveli (shaker) |
+| `finish` | mat · parlak | Yüzey: mat ya da parlak |
+| `top` | beyaz · siyah · krem · kuvars · gri | Tezgah: Beyaz Mermer, Siyah Mermer, Krem Traverten, Beyaz Kuvars, Gri Beton Görünüm |
+| `splash` | tas · fayans · boya | Tezgah arası: tezgahla aynı taş, metro fayans ya da boyalı duvar |
 | `lay` | duz · l · u · par | Yerleşim: Düz, L, U, Paralel |
 | `ada` | 1 · 0 | Ada eklensin mi |
 | `a` | 120–900 | A duvarı (ana duvar), cm |
@@ -499,8 +525,12 @@ Aracın tüm seçenekleri adres satırından verilebilir. Böylece bir tasarım 
 | `il` | 120–400 | Ada uzunluğu, cm |
 | `id` | 60–140 | Ada derinliği, cm |
 | `handle` | yok · cubuk · dugme | Kulp: kulpsuz, çubuk, düğme |
-| `upper` | var · tavan · yok | Üst dolap: standart, tavana kadar, yok |
-| `floor` | mese · koyu · beton | Zemin (yalnızca 3B görünüm) |
+| `metal` | siyah · pirinc · inox | Kulp ve armatür metali: mat siyah, pirinç, inoks |
+| `upper` | var · tavan · raf · yok | Üst dolap: standart, tavana kadar, açık raf, yok |
+| `fridge` | inox · panel · yok | Boy dolap: inoks buzdolabı, ankastre (kapaklı) buzdolabı, boy dolapsız |
+| `oven` | 1 · 0 | Ankastre fırın |
+| `floor` | balik · parke · koyu · beton · sbej · sgri · santrasit · smermer | Zemin (3B görünüm): balıksırtı meşe parke, düz meşe parke, koyu ahşap, beton görünümlü, bej / gri / antrasit seramik 60×60, mermer görünümlü seramik 60×120 |
+| `wall` | beyaz · kum · gri · yesil | Duvar rengi (3B görünüm): sıcak beyaz, kum, açık gri, adaçayı |
 | `view` | 3b · foto | Açılışta gösterilecek görünüm |
 | `teklif` | 1 | Tasarımı teklif formuna aktar ve forma git |
 
@@ -517,14 +547,22 @@ Tarayıcısı WebMCP (`navigator.modelContext`) destekleyen ajanlar için sayfa 
 
 ## Sınırlar
 
-- Görseller temsilidir; 3B görünüm ölçünüze göre kurulur ama dolap iç düzenini ve tesisatı göstermez.
+- Görseller temsilidir; 3B görünüm ölçünüze göre kurulur ama dolap iç düzenini ve tesisatı göstermez. Renkler ekrandan ekrana değişebilir.
 - Kesin ölçü, keşifte yerinde alınır. Fiyat, seçtiğiniz malzeme ve donanıma göre yazılı teklifle verilir.
 
 ## Sık sorulan sorular
 
+### Mutfağımı online olarak kendim tasarlayabilir miyim?
+
+Evet. akrasyamutfak.com/#tasarla adresindeki araçta duvar ölçülerinizi girip yerleşimi, kapağı, tezgahı ve zemini seçerek mutfağınızı 3B tasarlayabilirsiniz. Araç ücretsizdir ve üyelik istemez.
+
 ### Mutfak tasarım aracı ücretli mi?
 
 Hayır. Araç ücretsizdir, üyelik istemez ve tarayıcıda çalışır.
+
+### Aracı İzmir dışından kullanabilir miyim?
+
+Evet. Araç her yerden kullanılabilir; Akrasya Mutfak Türkiye'nin 81 iline ölçüye özel mutfak dolabı üretip sevk ve monte ettiği için tasarımınızla bulunduğunuz ilden teklif alabilirsiniz.
 
 ### Araç fiyat hesaplıyor mu?
 
@@ -536,13 +574,14 @@ Evet. Araçtaki "Bağlantıyı kopyala" düğmesi tüm seçimlerinizi içeren bi
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
 - [Mutfak ölçüsü nasıl alınır?](https://akrasyamutfak.com/rehber/mutfak-olcusu-nasil-alinir/index.md)
 - [Mutfak yerleşim planları: düz, L, U, paralel ve adalı](https://akrasyamutfak.com/rehber/mutfak-yerlesim-planlari/index.md)
 - [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
+- [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)
 
 ---
 
@@ -554,9 +593,9 @@ Locale: tr-TR
 
 Purpose: Mutfak dolabı için ölçü alırken duvar boyları, tavan yüksekliği, pencere, kapı, kolon ve tesisat noktaları nasıl ölçülür? Adım adım rehber ve kontrol listesi.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -608,7 +647,7 @@ Duvarlar ve köşeler her zaman tam düz ya da gönyesinde değildir. Üç yüks
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -626,9 +665,9 @@ Locale: tr-TR
 
 Purpose: Düz, L, U, paralel ve adalı mutfak yerleşimleri hangi mekâna uygun? Tezgah yüksekliği, üst dolap mesafesi, ada çevresi ve iki sıra arası geçiş ölçüleri.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -696,7 +735,7 @@ Standart tezgah yüksekliği genellikle 85–92 cm arasındadır. Kullanıcını
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -714,9 +753,9 @@ Locale: tr-TR
 
 Purpose: Ölçüye özel mutfak dolabı fiyatını etkileyen kalemler: dolap uzunluğu, kapak ve tezgah malzemesi, donanım, aksesuar, ankastre, aydınlatma ve montaj koşulları.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -757,7 +796,7 @@ Hayır. Teklif formu, WhatsApp ya da telefonla ücretsiz teklif isteyebilirsiniz
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -775,9 +814,9 @@ Locale: tr-TR
 
 Purpose: Lake, akrilik, ahşap kaplama, membran ve laminat kapak; kuvars, mermer, granit, porselen ve kompakt tezgah. Mutfak dolabı malzemelerinin farkları ve kullanım önerileri.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -827,7 +866,7 @@ Yoğun kullanılan mutfaklarda kuvars, gözeneksiz yapısıyla leke ve bakım a�
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -845,9 +884,9 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak; Foça / İzmir merkezli, ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlayıp üreten iç mimari mobilya atölyesidir.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -881,14 +920,15 @@ Bir mutfağı yalnızca dolaplar oluşturmaz. Ölçünün doğruluğu, malzemeni
 
 - **İşletme:** Akrasya Mutfak — ölçüye özel mutfak dolabı ve mobilya tasarım, üretim ve montajı.
 - **Konum:** Foça / İzmir, Türkiye (atölye).
-- **Hizmet bölgesi:** Bireysel projelerde Foça, İzmir ve çevresi; toplu konut ve müteahhit projelerinde Türkiye geneli.
+- **Hizmet bölgesi:** Türkiye'nin 81 ili. Bireysel ev mutfakları da toplu konut ve müteahhit projeleri de Foça'da üretilir, ile sevk edilir ve yerinde monte edilir. Diğer illerde şube yoktur. Liste: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)
 - **Telefon / WhatsApp:** [0553 459 14 95](tel:+905534591495) · [WhatsApp](https://wa.me/905534591495)
 - **Instagram:** [Instagram profilimiz](https://www.instagram.com/akrasyayapi/)
 - **Teklif:** [Online teklif formu](https://akrasyamutfak.com/#teklif) · [Mutfak tasarım aracı](https://akrasyamutfak.com/#tasarla)
+- **Kendin tasarla:** Ücretsiz, üyeliksiz online mutfak tasarım aracı; kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar, ölçü özetini alır ve tasarımı teklif formuna aktarır.
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -906,9 +946,9 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak iletişim: telefon ve WhatsApp 0553 459 14 95, Instagram, Foça / İzmir. Ücretsiz fiyat teklifi ve keşif randevusu.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -935,7 +975,7 @@ Mutfağınızı anlatın, teklifinizi hazırlayalım. Telefon, WhatsApp, Instagr
 
 ## Hizmet bölgesi
 
-Foça merkezliyiz; bireysel projelerde İzmir ve çevresinde, toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz.
+Atölyemiz Foça / İzmir'dedir. Bireysel ev mutfaklarını da toplu konut ve müteahhit projelerini de Türkiye'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz. Diğer illerde şubemiz yoktur; il listesi: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md).
 
 ## İlgili sayfalar
 
@@ -953,9 +993,9 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak hakkında sık sorulan sorular: fiyat teklifi, keşif, hizmet bölgesi, üretim süresi, malzemeler, online tasarım aracı ve toplu konut projeleri.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -975,7 +1015,7 @@ Fiyat teklifi ücretsizdir; kesin ölçü keşifte yerinde alınır. Keşif rand
 
 ### Hangi bölgelerde hizmet veriyorsunuz?
 
-Foça merkezliyiz; İzmir ve çevresinde bireysel projelere, toplu konut ve müteahhit projelerinde ise Türkiye genelinde hizmet veriyoruz. Aksu Yaşam Merkezi (Sivas) bunun örneğidir.
+Atölyemiz Foça / İzmir'dedir. Bireysel ev mutfaklarını da toplu konut ve müteahhit projelerini de Türkiye'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz. Toplu konutta Aksu Yaşam Merkezi (Sivas) bunun örneğidir.
 
 ### Hangi ürünleri üretiyorsunuz?
 
@@ -1015,7 +1055,7 @@ Telefon ve WhatsApp: 0553 459 14 95. Instagram üzerinden de mesaj gönderebilir
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1033,9 +1073,9 @@ Locale: tr-TR
 
 Purpose: Mutfak ölçüsü alma, yerleşim planları, dolap ve tezgah malzemeleri ile mutfak dolabı fiyatını etkileyen kalemler üzerine Akrasya Mutfak rehberleri.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1057,7 +1097,7 @@ Mutfak yaptırmadan önce bilmeniz gerekenleri sade ve ölçülü bir dille anla
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1072,17 +1112,17 @@ Canonical: [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izm
 
 Locale: tr-TR
 
-Purpose: İzmir ve çevresinde ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.
+Purpose: İzmir'de ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
 [Topic map](https://akrasyamutfak.com/llm/topics/bolge.md) · [Complete scoped map](https://akrasyamutfak.com/sitemap.md)
 
-Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye özel mutfak dolabı üretir. Keşif, tasarım, üretim ve montajı tek elden yürütür; İzmir ve çevresindeki bireysel projelere hizmet verir.
+Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye özel mutfak dolabı üretir. Keşif, tasarım, üretim ve montajı tek elden yürütür; İzmir'in tüm ilçelerine ve Türkiye'nin diğer illerine hizmet verir.
 
 ## İzmir'de nasıl çalışıyoruz?
 
@@ -1100,8 +1140,8 @@ Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye ö
 | [Foça](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md) | Atölyemizin bulunduğu ilçe; Eski Foça ve Yeni Foça dahil |
 | [Menemen](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md) | Foça'nın komşu ilçesi; yeni konut projeleri ve tadilat |
 | [Aliağa](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md) | Foça'nın komşu ilçesi; konut, site ve lojman projeleri |
-| İzmir'in diğer ilçeleri | Proje kapsamına göre; ölçü ve fotoğrafla ön değerlendirme yapılır |
-| Türkiye geneli | [Toplu konut ve müteahhit projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md) |
+| İzmir'in diğer ilçeleri | Ölçü ve fotoğrafla ön değerlendirme, ardından keşif |
+| Türkiye geneli | [81 ile bireysel mutfak](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md) ve [toplu konut projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md) |
 
 ## Neler üretiyoruz?
 
@@ -1119,7 +1159,7 @@ Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye ö
 
 ### İzmir'in hangi ilçelerine mutfak dolabı yapıyorsunuz?
 
-Atölyemiz Foça'dadır. Foça, Menemen ve Aliağa başta olmak üzere İzmir ve çevresindeki bireysel projelere hizmet veriyoruz; diğer ilçeler için proje kapsamına göre ölçü ve fotoğrafla ön değerlendirme yapıyoruz.
+Atölyemiz Foça'dadır. Foça, Menemen ve Aliağa başta olmak üzere İzmir'in tüm ilçelerine hizmet veriyoruz; ölçü ve fotoğrafla ön değerlendirme yapıp keşfe geliyoruz. İzmir dışındaki illere de üretim, sevkiyat ve montaj yapıyoruz.
 
 ### İzmir'de mutfak dolabı fiyatı ne kadar?
 
@@ -1131,7 +1171,7 @@ Fiyat teklifi ücretsizdir. Keşif randevusu ve kapsamı için telefon veya What
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1139,6 +1179,7 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 - [Menemen mutfak dolabı](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md)
 - [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md)
 - [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
+- [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)
 
 ---
 
@@ -1150,9 +1191,9 @@ Locale: tr-TR
 
 Purpose: Foça'da ölçüye özel mutfak dolabı, vestiyer ve gardırop: yerel atölyede üretim, yerinde ölçü ve montaj. Yazlık ve sahil evleri için neme dayanıklı çözümler. Ücretsiz teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1203,7 +1244,7 @@ Evet. Foça merkez, Eski Foça, Yeni Foça ve çevresindeki ev ve yazlıklar iç
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1222,9 +1263,9 @@ Locale: tr-TR
 
 Purpose: Menemen'de yeni daire ve tadilat için ölçüye özel mutfak dolabı, vestiyer ve gardırop. Komşu ilçe Foça'daki atölyede üretim, yerinde ölçü ve montaj. Ücretsiz teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1264,7 +1305,7 @@ Evet. Mutfak, vestiyer, gardırop ve banyo dolabını aynı malzeme ve renk dili
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1283,9 +1324,9 @@ Locale: tr-TR
 
 Purpose: Aliağa'da ev, site ve lojman projeleri için ölçüye özel mutfak dolabı, vestiyer ve gardırop. Komşu ilçe Foça'daki atölyede üretim ve montaj. Ücretsiz teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1323,7 +1364,7 @@ Evet. Aliağa'daki tek daireler için de keşif, ölçüye özel üretim ve mont
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1342,9 +1383,9 @@ Locale: tr-TR
 
 Purpose: Standart mutfak dolabı ölçüleri: tezgah yüksekliği, alt dolap derinliği, üst dolap yüksekliği ve derinliği, tezgah ile üst dolap arası mesafe, boy dolap ve ankastre nişleri.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1406,7 +1447,7 @@ Sık kullanılan modül genişlikleri 30, 40, 45, 50, 60, 80 ve 90 cm'dir. Ölç
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1424,9 +1465,9 @@ Locale: tr-TR
 
 Purpose: Lake, akrilik, membran, laminat ve ahşap kaplama mutfak kapaklarının farkları: görünüm, çizilme ve darbe dayanımı, ısı ve neme karşı davranış, temizlik ve onarım.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1475,7 +1516,7 @@ Kullanılabilir, ancak fırın ve bulaşık makinesi yanında ısı ve buhar ned
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1493,9 +1534,9 @@ Locale: tr-TR
 
 Purpose: Hazır (modüler) mutfak dolabı ile ölçüye özel üretim arasındaki farklar: ölçü uyumu, depolama, malzeme seçimi, montaj ve hangi durumda hangisinin mantıklı olduğu.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1542,7 +1583,7 @@ Sınırlı ölçüde. Modüller genellikle sabit genişliktedir; aradaki boşluk
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1560,9 +1601,9 @@ Locale: tr-TR
 
 Purpose: Deniz kenarındaki ve uzun süre kapalı kalan yazlık evlerde mutfak dolabı nasıl seçilir? Neme dayanıklı gövde, kenar bandı, donanım, havalandırma ve bakım önerileri.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1608,7 +1649,7 @@ Genellikle açık kalan kenarlardan nem girmesi, lavabo altındaki küçük sız
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1626,9 +1667,9 @@ Locale: tr-TR
 
 Purpose: Mutfak tadilatı hangi sırayla yapılır? Keşif, söküm, tesisat, duvar ve zemin, dolap montajı, tezgah ölçüsü, tezgah montajı, ankastre ve son kontroller.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1672,7 +1713,7 @@ Dolap planı netleştikten sonra, duvar ve zemin işlerinden önce. Doğalgaz te
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1690,9 +1731,9 @@ Locale: tr-TR
 
 Purpose: Küçük ve dar mutfaklarda daha fazla depolama ve ferahlık için dolap fikirleri: tavana kadar üst dolap, köşe sistemleri, dar ankastre cihazlar, açık renk ve kulpsuz kapak.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1732,7 +1773,7 @@ Depolama ihtiyacı varsa evet. Tavana kadar üst dolap ek alan sağlar ve dolap 
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -1750,9 +1791,9 @@ Locale: tr-TR
 
 Purpose: Gardırop ve giyinme odası için sık kullanılan ölçüler: gardırop derinliği, uzun ve kısa askı yüksekliği, raf aralığı, çekmece, sürgülü kapak ve giyinme odası geçişi.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -1796,10 +1837,100 @@ Elbise ve palto için uzun askı bölmesi genellikle 150–170 cm, gömlek ve ce
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
 - [Ölçüye özel gardırop ve giyinme odası](https://akrasyamutfak.com/gardirop/index.md)
 - [Ölçüye özel vestiyer ve antre dolabı](https://akrasyamutfak.com/vestiyer/index.md)
 - [Mutfak rehberi](https://akrasyamutfak.com/rehber/index.md)
+
+---
+
+# 81 ilde ölçüye özel mutfak dolabı
+
+Canonical: [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/)
+
+Locale: tr-TR
+
+Purpose: Akrasya Mutfak, Türkiye'nin 81 iline ölçüye özel mutfak dolabı üretir, sevk eder ve yerinde monte eder. Mutfağınızı ücretsiz online tasarım aracında çizin, bulunduğunuz ilden teklif alın.
+
+Content updated: 2026-12-12
+
+Source revision: site-2026-12-12
+
+Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
+
+[Topic map](https://akrasyamutfak.com/llm/topics/iller.md) · [Complete scoped map](https://akrasyamutfak.com/sitemap.md)
+
+Akrasya Mutfak, Foça / İzmir'deki atölyesinde ürettiği ölçüye özel mutfak dolaplarını Türkiye'nin 81 iline sevk eder ve yerinde monte eder. Hangi ilde olursanız olun süreç aynı yerden başlar: [ücretsiz online mutfak tasarım aracı](https://akrasyamutfak.com/#tasarla).
+
+## Nasıl çalışıyoruz?
+
+Atölyemiz tek bir yerdedir: Foça / İzmir. Diğer illerde şubemiz ya da mağazamız yoktur. Bireysel ev mutfaklarını ve toplu konut projelerini Foça'da üretir, bulunduğunuz ile sevk eder ve yerinde monte ederiz.
+
+1. **Tasarım:** [Mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) yerleşimi, duvar ölçülerinizi, kapak rengini, tezgahı ve zemini seçin. Araç ücretsizdir, üyelik istemez; 3B görünümü ve ölçü özetini çıkarır.
+2. **Teklif:** Tasarımı teklif formuna aktarın ya da [WhatsApp](https://wa.me/905534591495) ile fotoğraf ve ölçülerinizi gönderin. Yazılı teklifte malzeme, donanım, sevkiyat ve montaj koşulları kalem kalem yer alır.
+3. **Kesin ölçü ve üretim:** Üretimden önce kesin ölçü netleştirilir; yöntemi ilinize göre teklif aşamasında planlanır.
+4. **Sevkiyat ve montaj:** Dolaplar ilinize sevk edilir ve mutfağınızda monte edilir.
+
+Sitede sabit metre fiyatı yoktur; fiyat her mutfak için ölçü, malzeme ve donanıma göre yazılı teklifle verilir.
+
+## İl il mutfak dolabı
+
+### Marmara Bölgesi
+
+[Balıkesir](https://akrasyamutfak.com/balikesir-mutfak-dolabi/index.md) · [Bilecik](https://akrasyamutfak.com/bilecik-mutfak-dolabi/index.md) · [Bursa](https://akrasyamutfak.com/bursa-mutfak-dolabi/index.md) · [Çanakkale](https://akrasyamutfak.com/canakkale-mutfak-dolabi/index.md) · [Edirne](https://akrasyamutfak.com/edirne-mutfak-dolabi/index.md) · [İstanbul](https://akrasyamutfak.com/istanbul-mutfak-dolabi/index.md) · [Kırklareli](https://akrasyamutfak.com/kirklareli-mutfak-dolabi/index.md) · [Kocaeli](https://akrasyamutfak.com/kocaeli-mutfak-dolabi/index.md) · [Sakarya](https://akrasyamutfak.com/sakarya-mutfak-dolabi/index.md) · [Tekirdağ](https://akrasyamutfak.com/tekirdag-mutfak-dolabi/index.md) · [Yalova](https://akrasyamutfak.com/yalova-mutfak-dolabi/index.md)
+
+### Ege Bölgesi
+
+[Afyonkarahisar](https://akrasyamutfak.com/afyonkarahisar-mutfak-dolabi/index.md) · [Aydın](https://akrasyamutfak.com/aydin-mutfak-dolabi/index.md) · [Denizli](https://akrasyamutfak.com/denizli-mutfak-dolabi/index.md) · [İzmir](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md) · [Kütahya](https://akrasyamutfak.com/kutahya-mutfak-dolabi/index.md) · [Manisa](https://akrasyamutfak.com/manisa-mutfak-dolabi/index.md) · [Muğla](https://akrasyamutfak.com/mugla-mutfak-dolabi/index.md) · [Uşak](https://akrasyamutfak.com/usak-mutfak-dolabi/index.md)
+
+### Akdeniz Bölgesi
+
+[Adana](https://akrasyamutfak.com/adana-mutfak-dolabi/index.md) · [Antalya](https://akrasyamutfak.com/antalya-mutfak-dolabi/index.md) · [Burdur](https://akrasyamutfak.com/burdur-mutfak-dolabi/index.md) · [Hatay](https://akrasyamutfak.com/hatay-mutfak-dolabi/index.md) · [Isparta](https://akrasyamutfak.com/isparta-mutfak-dolabi/index.md) · [Kahramanmaraş](https://akrasyamutfak.com/kahramanmaras-mutfak-dolabi/index.md) · [Mersin](https://akrasyamutfak.com/mersin-mutfak-dolabi/index.md) · [Osmaniye](https://akrasyamutfak.com/osmaniye-mutfak-dolabi/index.md)
+
+### İç Anadolu Bölgesi
+
+[Aksaray](https://akrasyamutfak.com/aksaray-mutfak-dolabi/index.md) · [Ankara](https://akrasyamutfak.com/ankara-mutfak-dolabi/index.md) · [Çankırı](https://akrasyamutfak.com/cankiri-mutfak-dolabi/index.md) · [Eskişehir](https://akrasyamutfak.com/eskisehir-mutfak-dolabi/index.md) · [Karaman](https://akrasyamutfak.com/karaman-mutfak-dolabi/index.md) · [Kayseri](https://akrasyamutfak.com/kayseri-mutfak-dolabi/index.md) · [Kırıkkale](https://akrasyamutfak.com/kirikkale-mutfak-dolabi/index.md) · [Kırşehir](https://akrasyamutfak.com/kirsehir-mutfak-dolabi/index.md) · [Konya](https://akrasyamutfak.com/konya-mutfak-dolabi/index.md) · [Nevşehir](https://akrasyamutfak.com/nevsehir-mutfak-dolabi/index.md) · [Niğde](https://akrasyamutfak.com/nigde-mutfak-dolabi/index.md) · [Sivas](https://akrasyamutfak.com/sivas-mutfak-dolabi/index.md) · [Yozgat](https://akrasyamutfak.com/yozgat-mutfak-dolabi/index.md)
+
+### Karadeniz Bölgesi
+
+[Amasya](https://akrasyamutfak.com/amasya-mutfak-dolabi/index.md) · [Artvin](https://akrasyamutfak.com/artvin-mutfak-dolabi/index.md) · [Bartın](https://akrasyamutfak.com/bartin-mutfak-dolabi/index.md) · [Bayburt](https://akrasyamutfak.com/bayburt-mutfak-dolabi/index.md) · [Bolu](https://akrasyamutfak.com/bolu-mutfak-dolabi/index.md) · [Çorum](https://akrasyamutfak.com/corum-mutfak-dolabi/index.md) · [Düzce](https://akrasyamutfak.com/duzce-mutfak-dolabi/index.md) · [Giresun](https://akrasyamutfak.com/giresun-mutfak-dolabi/index.md) · [Gümüşhane](https://akrasyamutfak.com/gumushane-mutfak-dolabi/index.md) · [Karabük](https://akrasyamutfak.com/karabuk-mutfak-dolabi/index.md) · [Kastamonu](https://akrasyamutfak.com/kastamonu-mutfak-dolabi/index.md) · [Ordu](https://akrasyamutfak.com/ordu-mutfak-dolabi/index.md) · [Rize](https://akrasyamutfak.com/rize-mutfak-dolabi/index.md) · [Samsun](https://akrasyamutfak.com/samsun-mutfak-dolabi/index.md) · [Sinop](https://akrasyamutfak.com/sinop-mutfak-dolabi/index.md) · [Tokat](https://akrasyamutfak.com/tokat-mutfak-dolabi/index.md) · [Trabzon](https://akrasyamutfak.com/trabzon-mutfak-dolabi/index.md) · [Zonguldak](https://akrasyamutfak.com/zonguldak-mutfak-dolabi/index.md)
+
+### Doğu Anadolu Bölgesi
+
+[Ağrı](https://akrasyamutfak.com/agri-mutfak-dolabi/index.md) · [Ardahan](https://akrasyamutfak.com/ardahan-mutfak-dolabi/index.md) · [Bingöl](https://akrasyamutfak.com/bingol-mutfak-dolabi/index.md) · [Bitlis](https://akrasyamutfak.com/bitlis-mutfak-dolabi/index.md) · [Elazığ](https://akrasyamutfak.com/elazig-mutfak-dolabi/index.md) · [Erzincan](https://akrasyamutfak.com/erzincan-mutfak-dolabi/index.md) · [Erzurum](https://akrasyamutfak.com/erzurum-mutfak-dolabi/index.md) · [Hakkâri](https://akrasyamutfak.com/hakkari-mutfak-dolabi/index.md) · [Iğdır](https://akrasyamutfak.com/igdir-mutfak-dolabi/index.md) · [Kars](https://akrasyamutfak.com/kars-mutfak-dolabi/index.md) · [Malatya](https://akrasyamutfak.com/malatya-mutfak-dolabi/index.md) · [Muş](https://akrasyamutfak.com/mus-mutfak-dolabi/index.md) · [Tunceli](https://akrasyamutfak.com/tunceli-mutfak-dolabi/index.md) · [Van](https://akrasyamutfak.com/van-mutfak-dolabi/index.md)
+
+### Güneydoğu Anadolu Bölgesi
+
+[Adıyaman](https://akrasyamutfak.com/adiyaman-mutfak-dolabi/index.md) · [Batman](https://akrasyamutfak.com/batman-mutfak-dolabi/index.md) · [Diyarbakır](https://akrasyamutfak.com/diyarbakir-mutfak-dolabi/index.md) · [Gaziantep](https://akrasyamutfak.com/gaziantep-mutfak-dolabi/index.md) · [Kilis](https://akrasyamutfak.com/kilis-mutfak-dolabi/index.md) · [Mardin](https://akrasyamutfak.com/mardin-mutfak-dolabi/index.md) · [Siirt](https://akrasyamutfak.com/siirt-mutfak-dolabi/index.md) · [Şanlıurfa](https://akrasyamutfak.com/sanliurfa-mutfak-dolabi/index.md) · [Şırnak](https://akrasyamutfak.com/sirnak-mutfak-dolabi/index.md)
+
+## Toplu konut ve müteahhit projeleri
+
+Çok daireli projelerde tip bazlı fiyatlandırma, seri üretim ve blok blok montaj yapıyoruz. Örnek: Sivas'taki Aksu Yaşam Merkezi (252 konut). Ayrıntı: [toplu konut mutfak dolabı](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md).
+
+## Sık sorulan sorular
+
+### İzmir dışına bireysel mutfak dolabı yapıyor musunuz?
+
+Evet. Akrasya Mutfak bireysel ev mutfaklarını da Türkiye'nin 81 iline üretir, sevk eder ve yerinde monte eder. Atölye Foça / İzmir'dedir; diğer illerde şube yoktur.
+
+### Başka bir ildeyim, mutfağımı nasıl tasarlatırım?
+
+akrasyamutfak.com adresindeki ücretsiz mutfak tasarım aracında kendi duvar ölçülerinizle mutfağınızı tasarlayıp 3B görebilir, tasarımı teklif formuna aktarabilir ya da WhatsApp ile gönderebilirsiniz.
+
+### Şehir dışı siparişlerde fiyat nasıl belirlenir?
+
+Sabit metre fiyatı yoktur. Fiyat; ölçü, kapak ve tezgah malzemesi, donanım ile ilinize sevkiyat ve montaj koşullarına göre yazılı teklifle verilir. Teklif ücretsizdir.
+
+## Fiyat teklifi ve keşif
+
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
+
+## İlgili sayfalar
+
+- [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md)
+- [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
+- [Toplu konut ve müteahhit projelerine mutfak dolabı](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md)
+- [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md)

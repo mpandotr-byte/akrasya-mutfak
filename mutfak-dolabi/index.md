@@ -6,9 +6,9 @@ Locale: tr-TR
 
 Purpose: Foça / İzmir merkezli Akrasya Mutfak; düz, L, U, paralel ve adalı ölçüye özel mutfak dolabını tasarlar, üretir ve monte eder. Online tasarım aracı ve ücretsiz teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -61,7 +61,7 @@ Hazır mutfaklar sabit modül ölçüleriyle gelir; ölçüye özel mutfakta her
 
 ### Mutfak dolabı için hangi bölgelerde hizmet veriyorsunuz?
 
-Foça merkezliyiz; bireysel mutfak projelerinde İzmir ve çevresinde, toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz.
+Atölyemiz Foça / İzmir'dedir; bireysel mutfakları da toplu konut ve müteahhit projelerini de Türkiye'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz.
 
 ### Mutfağımı üretimden önce görebilir miyim?
 
@@ -73,7 +73,7 @@ Fiyat; toplam dolap uzunluğu, kapak ve tezgah malzemesi, donanım ve aksesuarla
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 

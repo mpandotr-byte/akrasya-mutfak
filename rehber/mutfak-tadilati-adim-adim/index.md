@@ -6,9 +6,9 @@ Locale: tr-TR
 
 Purpose: Mutfak tadilatı hangi sırayla yapılır? Keşif, söküm, tesisat, duvar ve zemin, dolap montajı, tezgah ölçüsü, tezgah montajı, ankastre ve son kontroller.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -52,7 +52,7 @@ Dolap planı netleştikten sonra, duvar ve zemin işlerinden önce. Doğalgaz te
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 

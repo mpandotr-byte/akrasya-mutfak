@@ -6,9 +6,9 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak hakkında sık sorulan sorular: fiyat teklifi, keşif, hizmet bölgesi, üretim süresi, malzemeler, online tasarım aracı ve toplu konut projeleri.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -28,7 +28,7 @@ Fiyat teklifi ücretsizdir; kesin ölçü keşifte yerinde alınır. Keşif rand
 
 ### Hangi bölgelerde hizmet veriyorsunuz?
 
-Foça merkezliyiz; İzmir ve çevresinde bireysel projelere, toplu konut ve müteahhit projelerinde ise Türkiye genelinde hizmet veriyoruz. Aksu Yaşam Merkezi (Sivas) bunun örneğidir.
+Atölyemiz Foça / İzmir'dedir. Bireysel ev mutfaklarını da toplu konut ve müteahhit projelerini de Türkiye'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz. Toplu konutta Aksu Yaşam Merkezi (Sivas) bunun örneğidir.
 
 ### Hangi ürünleri üretiyorsunuz?
 
@@ -68,7 +68,7 @@ Telefon ve WhatsApp: 0553 459 14 95. Instagram üzerinden de mesaj gönderebilir
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 

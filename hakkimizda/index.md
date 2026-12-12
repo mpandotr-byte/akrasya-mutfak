@@ -6,9 +6,9 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak; Foça / İzmir merkezli, ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlayıp üreten iç mimari mobilya atölyesidir.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -42,14 +42,15 @@ Bir mutfağı yalnızca dolaplar oluşturmaz. Ölçünün doğruluğu, malzemeni
 
 - **İşletme:** Akrasya Mutfak — ölçüye özel mutfak dolabı ve mobilya tasarım, üretim ve montajı.
 - **Konum:** Foça / İzmir, Türkiye (atölye).
-- **Hizmet bölgesi:** Bireysel projelerde Foça, İzmir ve çevresi; toplu konut ve müteahhit projelerinde Türkiye geneli.
+- **Hizmet bölgesi:** Türkiye'nin 81 ili. Bireysel ev mutfakları da toplu konut ve müteahhit projeleri de Foça'da üretilir, ile sevk edilir ve yerinde monte edilir. Diğer illerde şube yoktur. Liste: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)
 - **Telefon / WhatsApp:** [0553 459 14 95](tel:+905534591495) · [WhatsApp](https://wa.me/905534591495)
 - **Instagram:** [Instagram profilimiz](https://www.instagram.com/akrasyayapi/)
 - **Teklif:** [Online teklif formu](https://akrasyamutfak.com/#teklif) · [Mutfak tasarım aracı](https://akrasyamutfak.com/#tasarla)
+- **Kendin tasarla:** Ücretsiz, üyeliksiz online mutfak tasarım aracı; kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar, ölçü özetini alır ve tasarımı teklif formuna aktarır.
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 

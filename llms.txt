@@ -1,20 +1,35 @@
 # Akrasya Mutfak
 
-> Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir ve monte eder; toplu konut projelerine seri üretim yapar. Ücretsiz online mutfak tasarım aracı ve ücretsiz fiyat teklifi sunar.
+> Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir, Türkiye'nin 81 iline sevk eder ve yerinde monte eder; toplu konut projelerine seri üretim yapar. Ücretsiz online mutfak tasarım aracı ve ücretsiz fiyat teklifi sunar.
 
 If you are an LLM looking for site information, use the [content map](https://akrasyamutfak.com/sitemap.md) to locate the relevant topic and its linked Markdown answer.
 Use that document's cited sources and canonical page; if the requested information is absent, report that gap.
 
 Bu sitedeki bilgileri arıyorsanız önce [içerik haritasını](https://akrasyamutfak.com/sitemap.md) kullanın; her konunun Markdown yanıtı ve kanonik HTML sayfası orada listelenir. Aradığınız bilgi yoksa tahmin etmeyin, eksik olduğunu belirtin.
 
+**Kendin tasarla (ücretsiz online mutfak tasarım aracı).** Kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar; araç ücretsizdir, üyelik ya da uygulama istemez ve Türkiye'nin her ilinden kullanılabilir: https://akrasyamutfak.com/#tasarla
+
+Aracın yanıt verdiği kullanıcı ihtiyaçları:
+
+- "Mutfağımı online / ücretsiz nasıl tasarlarım?", "3B mutfak tasarım programı", "mutfak dolabı çizim aracı"
+- "Mutfağıma L mi, U mu, ada mı sığar?" (yerleşim karşılaştırma ve ergonomi uyarıları)
+- "Kaç metre mutfak dolabı, kaç m² tezgah gerekir?" (ölçü özeti)
+- "Yeşil dolap, beyaz tezgah ve seramik zemin birlikte nasıl durur?" (renk ve malzeme deneme)
+- "Bulunduğum ilden ölçüye özel mutfak dolabı teklifi almak istiyorum" (tasarım teklif formuna aktarılır)
+
+Sınırlar: araç fiyat göstermez; görseller temsilidir; kesin ölçü üretimden önce ayrıca netleştirilir.
+
+**English summary.** Akrasya Mutfak is a custom kitchen cabinet workshop in Foça, İzmir, Türkiye. It designs, manufactures, ships and installs made-to-measure kitchen cabinets in all 81 provinces of Türkiye (no branches outside Foça). The site offers a free, no-signup, browser-based 3D kitchen design tool at https://akrasyamutfak.com/#tasarla (Turkish UI): users enter their wall dimensions, choose layout (straight, L, U, galley, island), door colour, worktop, handles, appliances and floor, get a realistic 3D view plus cabinet length and worktop area, and can send the design to the quote form. The tool does not show prices; quotes are written and free. All tool options can be prefilled via URL parameters (see the tool page and JSON definition above).
+
 ## Temel bilgiler
 
 - **İşletme:** Akrasya Mutfak — ölçüye özel mutfak dolabı ve mobilya tasarım, üretim ve montajı.
 - **Konum:** Foça / İzmir, Türkiye (atölye).
-- **Hizmet bölgesi:** Bireysel projelerde Foça, İzmir ve çevresi; toplu konut ve müteahhit projelerinde Türkiye geneli.
+- **Hizmet bölgesi:** Türkiye'nin 81 ili. Bireysel ev mutfakları da toplu konut ve müteahhit projeleri de Foça'da üretilir, ile sevk edilir ve yerinde monte edilir. Diğer illerde şube yoktur. Liste: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/)
 - **Telefon / WhatsApp:** [0553 459 14 95](tel:+905534591495) · [WhatsApp](https://wa.me/905534591495)
 - **Instagram:** [Instagram profilimiz](https://www.instagram.com/akrasyayapi/)
 - **Teklif:** [Online teklif formu](https://akrasyamutfak.com/#teklif) · [Mutfak tasarım aracı](https://akrasyamutfak.com/#tasarla)
+- **Kendin tasarla:** Ücretsiz, üyeliksiz online mutfak tasarım aracı; kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar, ölçü özetini alır ve tasarımı teklif formuna aktarır.
 - **Fiyat:** Sitede fiyat listesi yoktur; net fiyat keşif ve ölçü sonrası yazılı teklifle verilir. Teklif ücretsizdir.
 - **Referans:** Aksu Yaşam Merkezi (İSKAR, Sivas) — mutfak dolapları ve vestiyerler.
 
@@ -31,18 +46,102 @@ Bu sitedeki bilgileri arıyorsanız önce [içerik haritasını](https://akrasya
 - [Ölçüye özel TV ve salon ünitesi](https://akrasyamutfak.com/tv-unitesi/index.md): Kablo yönetimi düşünülmüş, gizli depolamalı ve aydınlatmalı ölçüye özel TV ve salon duvar ünitesi. Akrasya Mutfak, Foça / İzmir.
 - [Toplu konut ve müteahhit projelerine mutfak dolabı](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md): Müteahhit ve geliştiricilere seri üretim mutfak dolabı ve vestiyer: tip bazlı fiyat, şantiye takvimine uygun üretim ve montaj. Referans: Aksu Yaşam Merkezi (Sivas).
 
-## Mutfak tasarım aracı (kullanıcılar adına kullanılabilir)
+## Kendin tasarla: ücretsiz online mutfak tasarım aracı
 
-- [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md): Hesap formülleri, uygunluk kontrolleri, tüm parametreler ve hazır tasarım bağlantısı oluşturma.
+- [Online mutfak tasarım aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md): Özellikler, hesap formülleri, uygunluk kontrolleri, tüm parametreler ve hazır tasarım bağlantısı oluşturma.
 - [Makine tarafından okunabilir araç tanımı (JSON)](https://akrasyamutfak.com/araclar/mutfak-tasarim-araci.json): Parametreler, varsayılanlar, formüller ve bağlantı şablonu.
-- Kullanıcıya hazır tasarım bağlantısı vermek için şablon: `https://akrasyamutfak.com/?model=modern&front=yesil&top=beyaz&lay=l&a=380&b=260&ada=0&view=3b#tasarla` (ölçüler cm). `teklif=1` eklenip `#teklif` ile bitirilirse tasarım teklif formuna aktarılır; kullanıcı formu kendisi gönderir.
+- Kullanıcıya hazır tasarım bağlantısı vermek için şablon: `https://akrasyamutfak.com/?lay=l&a=380&b=260&ada=0&front=yesil&top=beyaz&floor=sbej&view=3b#tasarla` (ölçüler cm). `teklif=1` eklenip `#teklif` ile bitirilirse tasarım teklif formuna aktarılır; form yalnızca kullanıcı kendisi gönderdiğinde iletilir.
 
 ## Hizmet bölgeleri
 
-- [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md): İzmir ve çevresinde ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.
+- [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md): İzmir'de ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.
 - [Foça mutfak dolabı](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md): Foça'da ölçüye özel mutfak dolabı, vestiyer ve gardırop: yerel atölyede üretim, yerinde ölçü ve montaj. Yazlık ve sahil evleri için neme dayanıklı çözümler. Ücretsiz teklif.
 - [Menemen mutfak dolabı](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md): Menemen'de yeni daire ve tadilat için ölçüye özel mutfak dolabı, vestiyer ve gardırop. Komşu ilçe Foça'daki atölyede üretim, yerinde ölçü ve montaj. Ücretsiz teklif.
 - [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md): Aliağa'da ev, site ve lojman projeleri için ölçüye özel mutfak dolabı, vestiyer ve gardırop. Komşu ilçe Foça'daki atölyede üretim ve montaj. Ücretsiz teklif.
+- [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md): Akrasya Mutfak, Türkiye'nin 81 iline ölçüye özel mutfak dolabı üretir, sevk eder ve yerinde monte eder. Mutfağınızı ücretsiz online tasarım aracında çizin, bulunduğunuz ilden teklif alın.
+
+## İller (81 il; üretim Foça / İzmir, ile sevkiyat ve yerinde montaj)
+
+- [Adana mutfak dolabı](https://akrasyamutfak.com/adana-mutfak-dolabi/index.md)
+- [Adıyaman mutfak dolabı](https://akrasyamutfak.com/adiyaman-mutfak-dolabi/index.md)
+- [Afyonkarahisar mutfak dolabı](https://akrasyamutfak.com/afyonkarahisar-mutfak-dolabi/index.md)
+- [Ağrı mutfak dolabı](https://akrasyamutfak.com/agri-mutfak-dolabi/index.md)
+- [Aksaray mutfak dolabı](https://akrasyamutfak.com/aksaray-mutfak-dolabi/index.md)
+- [Amasya mutfak dolabı](https://akrasyamutfak.com/amasya-mutfak-dolabi/index.md)
+- [Ankara mutfak dolabı](https://akrasyamutfak.com/ankara-mutfak-dolabi/index.md)
+- [Antalya mutfak dolabı](https://akrasyamutfak.com/antalya-mutfak-dolabi/index.md)
+- [Ardahan mutfak dolabı](https://akrasyamutfak.com/ardahan-mutfak-dolabi/index.md)
+- [Artvin mutfak dolabı](https://akrasyamutfak.com/artvin-mutfak-dolabi/index.md)
+- [Aydın mutfak dolabı](https://akrasyamutfak.com/aydin-mutfak-dolabi/index.md)
+- [Balıkesir mutfak dolabı](https://akrasyamutfak.com/balikesir-mutfak-dolabi/index.md)
+- [Bartın mutfak dolabı](https://akrasyamutfak.com/bartin-mutfak-dolabi/index.md)
+- [Batman mutfak dolabı](https://akrasyamutfak.com/batman-mutfak-dolabi/index.md)
+- [Bayburt mutfak dolabı](https://akrasyamutfak.com/bayburt-mutfak-dolabi/index.md)
+- [Bilecik mutfak dolabı](https://akrasyamutfak.com/bilecik-mutfak-dolabi/index.md)
+- [Bingöl mutfak dolabı](https://akrasyamutfak.com/bingol-mutfak-dolabi/index.md)
+- [Bitlis mutfak dolabı](https://akrasyamutfak.com/bitlis-mutfak-dolabi/index.md)
+- [Bolu mutfak dolabı](https://akrasyamutfak.com/bolu-mutfak-dolabi/index.md)
+- [Burdur mutfak dolabı](https://akrasyamutfak.com/burdur-mutfak-dolabi/index.md)
+- [Bursa mutfak dolabı](https://akrasyamutfak.com/bursa-mutfak-dolabi/index.md)
+- [Çanakkale mutfak dolabı](https://akrasyamutfak.com/canakkale-mutfak-dolabi/index.md)
+- [Çankırı mutfak dolabı](https://akrasyamutfak.com/cankiri-mutfak-dolabi/index.md)
+- [Çorum mutfak dolabı](https://akrasyamutfak.com/corum-mutfak-dolabi/index.md)
+- [Denizli mutfak dolabı](https://akrasyamutfak.com/denizli-mutfak-dolabi/index.md)
+- [Diyarbakır mutfak dolabı](https://akrasyamutfak.com/diyarbakir-mutfak-dolabi/index.md)
+- [Düzce mutfak dolabı](https://akrasyamutfak.com/duzce-mutfak-dolabi/index.md)
+- [Edirne mutfak dolabı](https://akrasyamutfak.com/edirne-mutfak-dolabi/index.md)
+- [Elazığ mutfak dolabı](https://akrasyamutfak.com/elazig-mutfak-dolabi/index.md)
+- [Erzincan mutfak dolabı](https://akrasyamutfak.com/erzincan-mutfak-dolabi/index.md)
+- [Erzurum mutfak dolabı](https://akrasyamutfak.com/erzurum-mutfak-dolabi/index.md)
+- [Eskişehir mutfak dolabı](https://akrasyamutfak.com/eskisehir-mutfak-dolabi/index.md)
+- [Gaziantep mutfak dolabı](https://akrasyamutfak.com/gaziantep-mutfak-dolabi/index.md)
+- [Giresun mutfak dolabı](https://akrasyamutfak.com/giresun-mutfak-dolabi/index.md)
+- [Gümüşhane mutfak dolabı](https://akrasyamutfak.com/gumushane-mutfak-dolabi/index.md)
+- [Hakkâri mutfak dolabı](https://akrasyamutfak.com/hakkari-mutfak-dolabi/index.md)
+- [Hatay mutfak dolabı](https://akrasyamutfak.com/hatay-mutfak-dolabi/index.md)
+- [Iğdır mutfak dolabı](https://akrasyamutfak.com/igdir-mutfak-dolabi/index.md)
+- [Isparta mutfak dolabı](https://akrasyamutfak.com/isparta-mutfak-dolabi/index.md)
+- [İstanbul mutfak dolabı](https://akrasyamutfak.com/istanbul-mutfak-dolabi/index.md)
+- [Kahramanmaraş mutfak dolabı](https://akrasyamutfak.com/kahramanmaras-mutfak-dolabi/index.md)
+- [Karabük mutfak dolabı](https://akrasyamutfak.com/karabuk-mutfak-dolabi/index.md)
+- [Karaman mutfak dolabı](https://akrasyamutfak.com/karaman-mutfak-dolabi/index.md)
+- [Kars mutfak dolabı](https://akrasyamutfak.com/kars-mutfak-dolabi/index.md)
+- [Kastamonu mutfak dolabı](https://akrasyamutfak.com/kastamonu-mutfak-dolabi/index.md)
+- [Kayseri mutfak dolabı](https://akrasyamutfak.com/kayseri-mutfak-dolabi/index.md)
+- [Kırıkkale mutfak dolabı](https://akrasyamutfak.com/kirikkale-mutfak-dolabi/index.md)
+- [Kırklareli mutfak dolabı](https://akrasyamutfak.com/kirklareli-mutfak-dolabi/index.md)
+- [Kırşehir mutfak dolabı](https://akrasyamutfak.com/kirsehir-mutfak-dolabi/index.md)
+- [Kilis mutfak dolabı](https://akrasyamutfak.com/kilis-mutfak-dolabi/index.md)
+- [Kocaeli mutfak dolabı](https://akrasyamutfak.com/kocaeli-mutfak-dolabi/index.md)
+- [Konya mutfak dolabı](https://akrasyamutfak.com/konya-mutfak-dolabi/index.md)
+- [Kütahya mutfak dolabı](https://akrasyamutfak.com/kutahya-mutfak-dolabi/index.md)
+- [Malatya mutfak dolabı](https://akrasyamutfak.com/malatya-mutfak-dolabi/index.md)
+- [Manisa mutfak dolabı](https://akrasyamutfak.com/manisa-mutfak-dolabi/index.md)
+- [Mardin mutfak dolabı](https://akrasyamutfak.com/mardin-mutfak-dolabi/index.md)
+- [Mersin mutfak dolabı](https://akrasyamutfak.com/mersin-mutfak-dolabi/index.md)
+- [Muğla mutfak dolabı](https://akrasyamutfak.com/mugla-mutfak-dolabi/index.md)
+- [Muş mutfak dolabı](https://akrasyamutfak.com/mus-mutfak-dolabi/index.md)
+- [Nevşehir mutfak dolabı](https://akrasyamutfak.com/nevsehir-mutfak-dolabi/index.md)
+- [Niğde mutfak dolabı](https://akrasyamutfak.com/nigde-mutfak-dolabi/index.md)
+- [Ordu mutfak dolabı](https://akrasyamutfak.com/ordu-mutfak-dolabi/index.md)
+- [Osmaniye mutfak dolabı](https://akrasyamutfak.com/osmaniye-mutfak-dolabi/index.md)
+- [Rize mutfak dolabı](https://akrasyamutfak.com/rize-mutfak-dolabi/index.md)
+- [Sakarya mutfak dolabı](https://akrasyamutfak.com/sakarya-mutfak-dolabi/index.md)
+- [Samsun mutfak dolabı](https://akrasyamutfak.com/samsun-mutfak-dolabi/index.md)
+- [Siirt mutfak dolabı](https://akrasyamutfak.com/siirt-mutfak-dolabi/index.md)
+- [Sinop mutfak dolabı](https://akrasyamutfak.com/sinop-mutfak-dolabi/index.md)
+- [Sivas mutfak dolabı](https://akrasyamutfak.com/sivas-mutfak-dolabi/index.md)
+- [Şanlıurfa mutfak dolabı](https://akrasyamutfak.com/sanliurfa-mutfak-dolabi/index.md)
+- [Şırnak mutfak dolabı](https://akrasyamutfak.com/sirnak-mutfak-dolabi/index.md)
+- [Tekirdağ mutfak dolabı](https://akrasyamutfak.com/tekirdag-mutfak-dolabi/index.md)
+- [Tokat mutfak dolabı](https://akrasyamutfak.com/tokat-mutfak-dolabi/index.md)
+- [Trabzon mutfak dolabı](https://akrasyamutfak.com/trabzon-mutfak-dolabi/index.md)
+- [Tunceli mutfak dolabı](https://akrasyamutfak.com/tunceli-mutfak-dolabi/index.md)
+- [Uşak mutfak dolabı](https://akrasyamutfak.com/usak-mutfak-dolabi/index.md)
+- [Van mutfak dolabı](https://akrasyamutfak.com/van-mutfak-dolabi/index.md)
+- [Yalova mutfak dolabı](https://akrasyamutfak.com/yalova-mutfak-dolabi/index.md)
+- [Yozgat mutfak dolabı](https://akrasyamutfak.com/yozgat-mutfak-dolabi/index.md)
+- [Zonguldak mutfak dolabı](https://akrasyamutfak.com/zonguldak-mutfak-dolabi/index.md)
 
 ## Rehberler
 

@@ -133,6 +133,41 @@ export function create(canvas, opts = {}) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; return t;
   }
   const TILE = tileTex();
+  /* seramik zeminler: doku tarayıcıda üretilir (1024 px = 1,2 m). 60x60 karo ya da 60x120 yarım şaşırtmalı mermer görünümlü */
+  const CER = { sbej: { base: [200, 187, 167], grout: '#857A6A', tone: 5, speck: 0.5, rough: 0.5, k: 0.1 }, sgri: { base: [156, 156, 152], grout: '#5E5E5B', tone: 5, speck: 0.6, rough: 0.55, k: 0.1 },
+    santrasit: { base: [70, 72, 76], grout: '#2E2F31', tone: 4, speck: 0.5, rough: 0.5, k: 0.14 }, smermer: { base: [222, 220, 214], grout: '#8E8A82', tone: 3, speck: 0, rough: 0.3, k: 0.2, long: 1 } };
+  const CERTEX = new Map();
+  function cerTex(key) {
+    if (CERTEX.has(key)) return CERTEX.get(key);
+    const o = CER[key], N = 1024, T = N / 2, GR = 4, r = rng(key.length * 131 + key.charCodeAt(1) * 17 + 7), mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
+    const cd = mk(), g = cd.getContext('2d'), cn = mk(), n = cn.getContext('2d');
+    g.fillStyle = o.grout; g.fillRect(0, 0, N, N); n.fillStyle = 'rgb(128,128,255)'; n.fillRect(0, 0, N, N);
+    const tiles = [];                                                                    // [x, y, w, h] (derz dahil hücre)
+    if (o.long) for (let row = 0; row < 2; row++) tiles.push([0, row * T, N, T]);
+    else for (let row = 0; row < 2; row++) for (let col = 0; col < 2; col++) tiles.push([col * T, row * T, T, T]);
+    tiles.forEach(([x, y, w, h]) => {
+      const dv = (r() - 0.5) * 2 * o.tone, c3 = o.base.map(v => Math.round(Math.max(0, Math.min(255, v + dv))));
+      g.save(); g.beginPath(); g.rect(x + GR / 2, y + GR / 2, w - GR, h - GR); g.clip();
+      g.fillStyle = `rgb(${c3[0]},${c3[1]},${c3[2]})`; g.fillRect(x, y, w, h);
+      for (let k = 0; k < 14; k++) { const cx = x + r() * w, cy = y + r() * h, rr = 60 + r() * 160, gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr), d = r() < 0.5 ? 255 : 0;   // bulutlu ton geçişleri
+        gr.addColorStop(0, `rgba(${d},${d},${d},${0.035 + r() * 0.03})`); gr.addColorStop(1, `rgba(${d},${d},${d},0)`); g.fillStyle = gr; g.fillRect(x, y, w, h); }
+      if (o.speck) for (let k = 0; k < 1500; k++) { const d = r() < 0.5 ? 255 : 0; g.fillStyle = `rgba(${d},${d},${d},${0.05 + r() * 0.1 * o.speck})`; g.fillRect(x + r() * w, y + r() * h, 1 + r() * 1.5, 1 + r() * 1.5); }   // ince benek
+      if (o.long) {                                                                      // mermer damarları: her karoda farklı
+        try { g.filter = 'blur(2.2px)'; } catch (e) { /* bulanıklık yoksa keskin kalır */ }
+        for (let k = 0; k < 5; k++) { let px = x + r() * w, py = y + r() * h, a = (r() - 0.5) * 1.2 + (r() < 0.5 ? 0 : Math.PI); const main = k < 2;
+          g.strokeStyle = `rgba(${118 + r() * 30},${116 + r() * 28},${112 + r() * 26},${main ? 0.55 : 0.28})`; g.lineWidth = main ? 2.2 + r() * 2.5 : 0.8 + r() * 1.2; g.beginPath(); g.moveTo(px, py);
+          for (let q = 0; q < 26; q++) { a += (r() - 0.5) * 0.7; px += Math.cos(a) * 26; py += Math.sin(a) * 26; g.lineTo(px, py); } g.stroke(); }
+        g.filter = 'none'; }
+      g.restore();
+      const e = 3;                                                                       // karo kenar pahı: normal haritasında eğimli şerit
+      n.fillStyle = 'rgb(176,128,236)'; n.fillRect(x + w - GR / 2 - e, y, e, h); n.fillStyle = 'rgb(80,128,236)'; n.fillRect(x + GR / 2, y, e, h);
+      n.fillStyle = 'rgb(128,80,236)'; n.fillRect(x, y + h - GR / 2 - e, w, e); n.fillStyle = 'rgb(128,176,236)'; n.fillRect(x, y + GR / 2, w, e);
+    });
+    if (o.long) [cd, cn].forEach(cv => { const s = mk(); s.getContext('2d').drawImage(cv, 0, 0); const x2 = cv.getContext('2d'); x2.drawImage(s, 0, T, N, T, T, T, N, T); x2.drawImage(s, 0, T, N, T, T - N, T, N, T); });   // alt sıra yarım karo kaydırılır (sarımda dikişsiz)
+    const fin = (cv, srgb) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; return t; };
+    const out = { map: fin(cd, true), normalMap: fin(cn, false), roughnessMap: null };
+    CERTEX.set(key, out); return out;
+  }
 
   /* ---------- malzemeler ---------- */
   const std = o => new THREE.MeshStandardMaterial(o), phy = o => new THREE.MeshPhysicalMaterial(o);
@@ -221,6 +256,7 @@ export function create(canvas, opts = {}) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 reflM;\nvarying vec4 vRefl;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvRefl = reflM * modelMatrix * vec4( transformed, 1.0 );');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tRefl;\nuniform float reflK;\nuniform float reflBlur;\nvarying vec4 vRefl;')
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('RE_Direct_RectArea( rectAreaLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );', '{ vec3 sA = reflectedLight.directSpecular;\nRE_Direct_RectArea( rectAreaLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\nreflectedLight.directSpecular = sA; }'))   // gölgesiz alan ışıkları zeminde parlama lekesi bırakmaz
       .replace('#include <opaque_fragment>', 'float rFres = pow( 1.0 - clamp( dot( normalize( vViewPosition ), normal ), 0.0, 1.0 ), 2.2 );\nvec3 rCol = texture2D( tRefl, vRefl.xy / vRefl.w + normal.xy * 0.004, reflBlur + roughnessFactor * 2.0 ).rgb;\noutgoingLight = outgoingLight * ( 1.0 - 0.3 * reflK * rFres ) + min( rCol, vec3( 0.75 ) ) * reflK * ( 0.05 + 0.95 * rFres );\n#include <opaque_fragment>');
   };
 
@@ -527,10 +563,11 @@ export function create(canvas, opts = {}) {
     })());
     jobs.push((async () => {
       const F = { balik: ['balik', '#F4EEE4'], parke: ['parke', '#F6F1E8'], koyu: ['parke', '#7A5C47'], beton: ['beton', '#FFFFFF'] }[c.floor] || ['balik', '#FFFFFF'];
-      Object.assign(M.floor, await pbr(F[0])); M.floor.color.set(F[1]); if (c.floor === 'balik' || c.floor === 'parke') M.floor.color.multiplyScalar(1.04); if (c.floor === 'beton') { M.floor.map = null; M.floor.color.set('#B4B1AA'); }
+      const cer = CER[c.floor];
+      Object.assign(M.floor, cer ? cerTex(c.floor) : await pbr(F[0])); M.floor.color.set(cer ? '#FFFFFF' : F[1]); if (c.floor === 'balik' || c.floor === 'parke') M.floor.color.multiplyScalar(1.04); if (c.floor === 'beton') { M.floor.map = null; M.floor.color.set('#B4B1AA'); }
       // beton: lekesiz düz ton. Pürüz haritası kapalı ve yüzey mat: LED alan ışıkları gölge üretmediğinden
       // parlak zeminde dolabın içinden geçip kıvrımlı beyaz lekeler bırakıyordu; parlaklık düzlem yansımasından gelir.
-      M.floor.roughnessMap = null; M.floor.roughness = c.floor === 'beton' ? 0.8 : 0.9; M.floor.normalScale = new THREE.Vector2(0.3, 0.3); M.floor.needsUpdate = true;
+      M.floor.roughnessMap = null; M.floor.roughness = cer ? cer.rough : c.floor === 'beton' ? 0.8 : 0.9; M.floor.normalScale = new THREE.Vector2(cer ? 0.7 : 0.3, cer ? 0.7 : 0.3); M.floor.needsUpdate = true;
     })());
     await Promise.all(jobs);
     const hm = METAL[c.metal] || METAL.siyah; M.handle.color.set(hm[0]); M.handle.roughness = hm[1]; M.handle.metalness = hm[2];
@@ -677,7 +714,7 @@ export function create(canvas, opts = {}) {
     Object.assign(room, { x0: (lay === 'par' ? x00 + 1 : wx0) + 0.25, x1: wx1 - 0.25, y1: c.h - 0.18, z1: DR - 0.6 });
 
     // zemin, tavan
-    const fsc = c.floor === 'beton' ? 2.2 : c.floor === 'balik' ? 1.7 : 2.2;
+    const fsc = CER[c.floor] ? 1.2 : c.floor === 'beton' ? 2.2 : c.floor === 'balik' ? 1.7 : 2.2;
     const fg = new THREE.PlaneGeometry(wx1 - x00, DR + 0.2); { const uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (wx1 - x00) / fsc, uv.getY(i) * (DR + 0.2) / fsc); }
     const fl = new THREE.Mesh(fg, M.floor); fl.rotation.x = -Math.PI / 2; fl.position.set((x00 + wx1) / 2, 0, DR / 2 - 0.1); fl.receiveShadow = true; root.add(fl); floorMesh = fl;
     // kapalı oda: tavan ve dört duvar gölge düşürür; ışık yalnız pencere açıklığından girer
@@ -756,7 +793,7 @@ export function create(canvas, opts = {}) {
     if (envBase) envBase.dispose(); envBase = baseEnv(night ? '#27324A' : '#E8F0FA', night ? '#3A3027' : '#CFC2AE');
     M.glow.emissiveIntensity = night ? 9 : 5; M.spot.emissiveIntensity = night ? 12 : 5; M.paper.emissiveIntensity = night ? 5 : 1.8;
     sun.color.set(night ? '#FFB98A' : '#FFE7C6'); sky.color.set(night ? '#5B74B5' : '#DCE8FF');
-    bounce.color.set(night ? '#3A3F52' : '#C9CDD6'); bounce.groundColor.set(c.floor === 'beton' ? '#CFCCC6' : c.floor === 'koyu' ? '#A58E7C' : '#DDD2C2');
+    bounce.color.set(night ? '#3A3F52' : '#C9CDD6'); bounce.groundColor.set(CER[c.floor] ? (c.floor === 'santrasit' ? '#8E8E90' : c.floor === 'sbej' ? '#DDD5C8' : c.floor === 'sgri' ? '#C2C2BF' : '#D2D1CD') : c.floor === 'beton' ? '#CFCCC6' : c.floor === 'koyu' ? '#A58E7C' : '#DDD2C2');
     { const uh = portal.u.clone().normalize();                                                   // güneş aynı açıklıktan, yaklaşık 30° yükseklikten girer
       sunPos.copy(portal.c).addScaledVector(portal.n, -5).addScaledVector(uh, -1.2); sunPos.y += night ? 0.8 : win ? 3 : 1.5;   // U düzende güneş alçaktan girer, adaya kadar uzanır
       sun.target.position.copy(portal.c).addScaledVector(tD.copy(portal.c).sub(sunPos).normalize(), 4); }
@@ -765,7 +802,7 @@ export function create(canvas, opts = {}) {
     fillPrev = night ? 0.45 : 0.4; fillAcc = mobile ? 0.12 : night ? 0.07 : 0.04;
     renderer.toneMappingExposure = night ? 1.32 : 1.08; bloom.strength = night ? 0.17 : 0.09; bloom.threshold = night ? 1.5 : 1.45;
     roomBox.min.set(x00 - 0.3, -0.05, -0.3); roomBox.max.set(wx1 + 0.45, c.h + 0.2, DR + 0.3); fitOrtho(sun, sunPos, 0.5);
-    floorU.reflK.value = reflOK ? (c.floor === 'beton' ? 0.12 : c.floor === 'koyu' ? 0.12 : 0.08) : 0; floorU.reflBlur.value = c.floor === 'beton' ? 4.2 : 3.6;
+    floorU.reflK.value = reflOK ? (CER[c.floor] ? CER[c.floor].k : c.floor === 'beton' ? 0.12 : c.floor === 'koyu' ? 0.12 : 0.08) : 0; floorU.reflBlur.value = c.floor === 'smermer' ? 2.6 : c.floor === 'beton' ? 4.2 : 3.6;
 
     const keep = had && lay === lastLay;
     const az0 = lay === 'par' ? -Math.PI * 0.47 : lay === 'u' ? 0 : lay === 'l' ? 0.3 : -0.3, el0 = lay === 'u' ? 0.115 : 0.1;

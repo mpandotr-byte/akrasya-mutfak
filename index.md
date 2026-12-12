@@ -6,24 +6,25 @@ Locale: tr-TR
 
 Purpose: İşletme özeti, hizmetler, tasarım aracı ve iletişim
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
 [Topic map](https://akrasyamutfak.com/llm/topics/firma.md) · [Complete scoped map](https://akrasyamutfak.com/sitemap.md)
 
-Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir ve monte eder; toplu konut projelerine seri üretim yapar. Sloganı: "Mutfaktaki sanat."
+Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir, Türkiye'nin 81 iline sevk eder ve yerinde monte eder; toplu konut projelerine seri üretim yapar. Sloganı: "Mutfaktaki sanat."
 
 ## Temel bilgiler
 
 - **İşletme:** Akrasya Mutfak — ölçüye özel mutfak dolabı ve mobilya tasarım, üretim ve montajı.
 - **Konum:** Foça / İzmir, Türkiye (atölye).
-- **Hizmet bölgesi:** Bireysel projelerde Foça, İzmir ve çevresi; toplu konut ve müteahhit projelerinde Türkiye geneli.
+- **Hizmet bölgesi:** Türkiye'nin 81 ili. Bireysel ev mutfakları da toplu konut ve müteahhit projeleri de Foça'da üretilir, ile sevk edilir ve yerinde monte edilir. Diğer illerde şube yoktur. Liste: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/)
 - **Telefon / WhatsApp:** [0553 459 14 95](tel:+905534591495) · [WhatsApp](https://wa.me/905534591495)
 - **Instagram:** [Instagram profilimiz](https://www.instagram.com/akrasyayapi/)
 - **Teklif:** [Online teklif formu](https://akrasyamutfak.com/#teklif) · [Mutfak tasarım aracı](https://akrasyamutfak.com/#tasarla)
+- **Kendin tasarla:** Ücretsiz, üyeliksiz online mutfak tasarım aracı; kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar, ölçü özetini alır ve tasarımı teklif formuna aktarır.
 
 ## Hizmetler
 
@@ -36,7 +37,7 @@ Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Öl
 
 ## Online mutfak tasarım aracı
 
-Sitedeki ücretsiz araçta ([akrasyamutfak.com/#tasarla](https://akrasyamutfak.com/#tasarla)) model, kapak rengi, tezgah, yerleşim (düz, L, U, paralel, ada) ve duvar ölçüleri seçilir. Araç ölçekli plan, 3B görünüm, toplam dolap uzunluğu, tezgah alanı ve yaklaşık modül sayısını hesaplar; tasarımı teklif formuna aktarır. Fiyat göstermez. Formüller, parametreler ve hazır tasarım bağlantısı oluşturma: [mutfak tasarım aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md).
+Sitedeki ücretsiz, üyeliksiz "kendin tasarla" aracında ([akrasyamutfak.com/#tasarla](https://akrasyamutfak.com/#tasarla)) yerleşim (düz, L, U, paralel, ada), duvar ölçüleri, kapak rengi ve tipi, tezgah, kulp, buzdolabı ve fırın, zemin (parke ve seramik) ile duvar rengi seçilir. Araç gerçekçi 3B görünüm, ölçekli plan, toplam dolap uzunluğu, tezgah alanı ve yaklaşık modül sayısını verir; tasarımı teklif formuna aktarır. Fiyat göstermez. Türkiye'nin her ilinden kullanılabilir. Formüller, parametreler ve hazır tasarım bağlantısı oluşturma: [mutfak tasarım aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md).
 
 ## Malzemeler
 
@@ -76,7 +77,8 @@ Aksu Yaşam Merkezi (İSKAR, Sivas): 3 blok, 28.000 m² inşaat alanı, 252 konu
 
 ## Hizmet bölgeleri
 
-- [İzmir mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md): İzmir ve çevresinde çalışma şekli ve hizmet bölgeleri.
+- [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md): Türkiye geneli çalışma şekli ve il il sayfalar.
+- [İzmir mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md): İzmir'de çalışma şekli ve ilçeler.
 - [Foça mutfak dolabı](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md): Atölyenin bulunduğu ilçe; yazlık ve sahil evleri.
 - [Menemen mutfak dolabı](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md): Yeni daire ve tadilat.
 - [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md): Ev, site ve lojman projeleri.

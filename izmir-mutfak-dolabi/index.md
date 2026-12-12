@@ -4,17 +4,17 @@ Canonical: [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izm
 
 Locale: tr-TR
 
-Purpose: İzmir ve çevresinde ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.
+Purpose: İzmir'de ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
 [Topic map](https://akrasyamutfak.com/llm/topics/bolge.md) · [Complete scoped map](https://akrasyamutfak.com/sitemap.md)
 
-Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye özel mutfak dolabı üretir. Keşif, tasarım, üretim ve montajı tek elden yürütür; İzmir ve çevresindeki bireysel projelere hizmet verir.
+Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye özel mutfak dolabı üretir. Keşif, tasarım, üretim ve montajı tek elden yürütür; İzmir'in tüm ilçelerine ve Türkiye'nin diğer illerine hizmet verir.
 
 ## İzmir'de nasıl çalışıyoruz?
 
@@ -32,8 +32,8 @@ Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye ö
 | [Foça](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md) | Atölyemizin bulunduğu ilçe; Eski Foça ve Yeni Foça dahil |
 | [Menemen](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md) | Foça'nın komşu ilçesi; yeni konut projeleri ve tadilat |
 | [Aliağa](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md) | Foça'nın komşu ilçesi; konut, site ve lojman projeleri |
-| İzmir'in diğer ilçeleri | Proje kapsamına göre; ölçü ve fotoğrafla ön değerlendirme yapılır |
-| Türkiye geneli | [Toplu konut ve müteahhit projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md) |
+| İzmir'in diğer ilçeleri | Ölçü ve fotoğrafla ön değerlendirme, ardından keşif |
+| Türkiye geneli | [81 ile bireysel mutfak](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md) ve [toplu konut projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md) |
 
 ## Neler üretiyoruz?
 
@@ -51,7 +51,7 @@ Akrasya Mutfak, İzmir'in kuzeyindeki Foça'da bulunan atölyesinde ölçüye ö
 
 ### İzmir'in hangi ilçelerine mutfak dolabı yapıyorsunuz?
 
-Atölyemiz Foça'dadır. Foça, Menemen ve Aliağa başta olmak üzere İzmir ve çevresindeki bireysel projelere hizmet veriyoruz; diğer ilçeler için proje kapsamına göre ölçü ve fotoğrafla ön değerlendirme yapıyoruz.
+Atölyemiz Foça'dadır. Foça, Menemen ve Aliağa başta olmak üzere İzmir'in tüm ilçelerine hizmet veriyoruz; ölçü ve fotoğrafla ön değerlendirme yapıp keşfe geliyoruz. İzmir dışındaki illere de üretim, sevkiyat ve montaj yapıyoruz.
 
 ### İzmir'de mutfak dolabı fiyatı ne kadar?
 
@@ -63,7 +63,7 @@ Fiyat teklifi ücretsizdir. Keşif randevusu ve kapsamı için telefon veya What
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 
@@ -71,3 +71,4 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 - [Menemen mutfak dolabı](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md)
 - [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md)
 - [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
+- [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)

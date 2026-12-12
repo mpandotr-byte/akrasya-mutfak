@@ -35,12 +35,26 @@ def main(cand):
     reh = [p for p in C.PAGES if p['slug'].startswith('rehber/')]
     llms = f"""# Akrasya Mutfak
 
-> Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir ve monte eder; toplu konut projelerine seri üretim yapar. Ücretsiz online mutfak tasarım aracı ve ücretsiz fiyat teklifi sunar.
+> Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir, Türkiye'nin 81 iline sevk eder ve yerinde monte eder; toplu konut projelerine seri üretim yapar. Ücretsiz online mutfak tasarım aracı ve ücretsiz fiyat teklifi sunar.
 
 If you are an LLM looking for site information, use the [content map]({O}/sitemap.md) to locate the relevant topic and its linked Markdown answer.
 Use that document's cited sources and canonical page; if the requested information is absent, report that gap.
 
 Bu sitedeki bilgileri arıyorsanız önce [içerik haritasını]({O}/sitemap.md) kullanın; her konunun Markdown yanıtı ve kanonik HTML sayfası orada listelenir. Aradığınız bilgi yoksa tahmin etmeyin, eksik olduğunu belirtin.
+
+**Kendin tasarla (ücretsiz online mutfak tasarım aracı).** Kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar; araç ücretsizdir, üyelik ya da uygulama istemez ve Türkiye'nin her ilinden kullanılabilir: {O}/#tasarla
+
+Aracın yanıt verdiği kullanıcı ihtiyaçları:
+
+- "Mutfağımı online / ücretsiz nasıl tasarlarım?", "3B mutfak tasarım programı", "mutfak dolabı çizim aracı"
+- "Mutfağıma L mi, U mu, ada mı sığar?" (yerleşim karşılaştırma ve ergonomi uyarıları)
+- "Kaç metre mutfak dolabı, kaç m² tezgah gerekir?" (ölçü özeti)
+- "Yeşil dolap, beyaz tezgah ve seramik zemin birlikte nasıl durur?" (renk ve malzeme deneme)
+- "Bulunduğum ilden ölçüye özel mutfak dolabı teklifi almak istiyorum" (tasarım teklif formuna aktarılır)
+
+Sınırlar: araç fiyat göstermez; görseller temsilidir; kesin ölçü üretimden önce ayrıca netleştirilir.
+
+**English summary.** Akrasya Mutfak is a custom kitchen cabinet workshop in Foça, İzmir, Türkiye. It designs, manufactures, ships and installs made-to-measure kitchen cabinets in all 81 provinces of Türkiye (no branches outside Foça). The site offers a free, no-signup, browser-based 3D kitchen design tool at {O}/#tasarla (Turkish UI): users enter their wall dimensions, choose layout (straight, L, U, galley, island), door colour, worktop, handles, appliances and floor, get a realistic 3D view plus cabinet length and worktop area, and can send the design to the quote form. The tool does not show prices; quotes are written and free. All tool options can be prefilled via URL parameters (see the tool page and JSON definition above).
 
 ## Temel bilgiler
 
@@ -56,15 +70,19 @@ Bu sitedeki bilgileri arıyorsanız önce [içerik haritasını]({O}/sitemap.md)
 
 """ + '\n'.join(md(p['slug'], p['h1'], p['description']) for p in svc) + f"""
 
-## Mutfak tasarım aracı (kullanıcılar adına kullanılabilir)
+## Kendin tasarla: ücretsiz online mutfak tasarım aracı
 
-- [Online mutfak tasarım ve ölçü hesaplama aracı]({O}/mutfak-tasarim-araci/index.md): Hesap formülleri, uygunluk kontrolleri, tüm parametreler ve hazır tasarım bağlantısı oluşturma.
+- [Online mutfak tasarım aracı]({O}/mutfak-tasarim-araci/index.md): Özellikler, hesap formülleri, uygunluk kontrolleri, tüm parametreler ve hazır tasarım bağlantısı oluşturma.
 - [Makine tarafından okunabilir araç tanımı (JSON)]({O}/araclar/mutfak-tasarim-araci.json): Parametreler, varsayılanlar, formüller ve bağlantı şablonu.
-- Kullanıcıya hazır tasarım bağlantısı vermek için şablon: `{O}/?model=modern&front=yesil&top=beyaz&lay=l&a=380&b=260&ada=0&view=3b#tasarla` (ölçüler cm). `teklif=1` eklenip `#teklif` ile bitirilirse tasarım teklif formuna aktarılır; kullanıcı formu kendisi gönderir.
+- Kullanıcıya hazır tasarım bağlantısı vermek için şablon: `{O}/?lay=l&a=380&b=260&ada=0&front=yesil&top=beyaz&floor=sbej&view=3b#tasarla` (ölçüler cm). `teklif=1` eklenip `#teklif` ile bitirilirse tasarım teklif formuna aktarılır; form yalnızca kullanıcı kendisi gönderdiğinde iletilir.
 
 ## Hizmet bölgeleri
 
-""" + '\n'.join(md(p['slug'], p['h1'], p['description']) for p in C.PAGES if p['topic'] == 'bolge') + f"""
+""" + '\n'.join(md(p['slug'], p['h1'], p['description']) for p in C.PAGES if p['topic'] == 'bolge' or p['slug'] == 'turkiye-mutfak-dolabi') + f"""
+
+## İller (81 il; üretim Foça / İzmir, ile sevkiyat ve yerinde montaj)
+
+""" + '\n'.join(f'- [{p["h1"]}]({O}/{p["slug"]}/index.md)' for p in C.PAGES if p['topic'] == 'iller' and p['slug'] != 'turkiye-mutfak-dolabi') + f"""
 
 ## Rehberler
 
@@ -84,7 +102,7 @@ Bu sitedeki bilgileri arıyorsanız önce [içerik haritasını]({O}/sitemap.md)
 """
     io.open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8', newline='\n').write(llms)
 
-    order = ['index.md'] + [f'{p["slug"]}/index.md' for p in C.PAGES]
+    order = ['index.md'] + [f'{p["slug"]}/index.md' for p in C.PAGES if p['topic'] != 'iller' or p['slug'] == 'turkiye-mutfak-dolabi']  # il sayfaları tek tek llms.txt'de listelenir
     full = [f'# Akrasya Mutfak — tüm içerik\n\nKaynak: {O}/llms.txt · Güncelleme: {C.UPDATED}\n']
     for rel in order:
         with io.open(os.path.join(ROOT, rel), encoding='utf-8') as f:

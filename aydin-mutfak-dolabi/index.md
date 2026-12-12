@@ -1,0 +1,86 @@
+# Aydın mutfak dolabı
+
+Canonical: [Aydın mutfak dolabı](https://akrasyamutfak.com/aydin-mutfak-dolabi/)
+
+Locale: tr-TR
+
+Purpose: Aydın iline ölçüye özel mutfak dolabı: mutfağınızı ücretsiz online araçla tasarlayın, teklif alın. Üretim Foça / İzmir'de; Aydın iline sevkiyat ve yerinde montaj.
+
+Content updated: 2026-12-12
+
+Source revision: site-2026-12-12
+
+Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
+
+[Topic map](https://akrasyamutfak.com/llm/topics/iller.md) · [Complete scoped map](https://akrasyamutfak.com/sitemap.md)
+
+Akrasya Mutfak, Aydın iline ölçüye özel mutfak dolabı üretir, sevk eder ve yerinde monte eder. Atölyemiz Foça / İzmir'dedir; Aydın ilinde şubemiz ya da mağazamız yoktur. Süreç, mutfağınızı [ücretsiz online tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarlamanızla başlar.
+
+## Aydın iline mutfak dolabı yapıyor musunuz?
+
+Evet. Akrasya Mutfak bireysel ev mutfaklarını da toplu konut projelerini de Türkiye'nin 81 iline üretir; Aydın bunlardan biridir. Aydın ilinin Efeler, Kuşadası, Didim, Nazilli, Söke ilçeleri ve diğer ilçeleri için teklif verebiliyoruz.
+
+| Konu | Aydın için durum |
+|---|---|
+| Üretim yeri | Foça / İzmir atölyesi (Aydın ilinde şube ya da mağaza yok) |
+| Ne yapılıyor? | Ölçüye özel mutfak dolabı; istenirse vestiyer, gardırop, banyo dolabı ve TV ünitesi |
+| Teslim | Aydın iline sevkiyat ve yerinde montaj |
+| Ön tasarım | [Online mutfak tasarım aracı](https://akrasyamutfak.com/#tasarla): ücretsiz, üyeliksiz |
+| Fiyat | Sabit metre fiyatı yoktur; ölçü, malzeme ve donanıma göre yazılı teklif verilir. Teklif ücretsizdir. |
+| İletişim | [0553 459 14 95](tel:+905534591495) · [WhatsApp](https://wa.me/905534591495) · [teklif formu](https://akrasyamutfak.com/#teklif) |
+
+## Aydın ilinden nasıl sipariş verilir?
+
+1. **Mutfağınızı tasarlayın.** [Mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) yerleşimi (düz, L, U, paralel, adalı), duvar ölçülerinizi, kapak rengini, tezgahı ve zemini seçin; araç 3B görünümü ve ölçü özetini çıkarır.
+2. **Tasarımı bize gönderin.** "Teklif formuna aktar" düğmesi seçimlerinizi forma taşır. İsterseniz [WhatsApp](https://wa.me/905534591495) üzerinden mutfağınızın fotoğraflarını ve ölçülerini de iletebilirsiniz. Ölçü almak için [mutfak ölçüsü nasıl alınır?](https://akrasyamutfak.com/rehber/mutfak-olcusu-nasil-alinir/index.md) rehberine bakın.
+3. **Yazılı teklif alın.** Malzeme, donanım, sevkiyat ve montaj koşulları teklifte kalem kalem yazılır.
+4. **Kesin ölçü ve üretim.** Üretimden önce kesin ölçü netleştirilir; ölçünün nasıl alınacağı Aydın için teklif aşamasında sizinle birlikte planlanır. Dolaplar Foça atölyemizde üretilir.
+5. **Sevkiyat ve montaj.** Dolaplar Aydın iline sevk edilir ve mutfağınızda monte edilir.
+
+## Örnek tasarım: bağlantıyı açın, kendi ölçünüzle değiştirin
+
+Aşağıdaki bağlantı tasarım aracını hazır bir örnekle açar: paralel yerleşim; A duvarı 320 cm, karşı sıra 240 cm, oda derinliği 320 cm; Klasik Shaker model, Adaçayı kapak, antrasit seramik zemin.
+
+- Tasarımı aç: `https://akrasyamutfak.com/?model=shaker&front=adacayi&lay=par&a=320&b=240&d=320&ada=0&floor=santrasit&view=3b#tasarla`
+- Aynı tasarımı doğrudan teklif formuna aktar: `https://akrasyamutfak.com/?model=shaker&front=adacayi&lay=par&a=320&b=240&d=320&ada=0&floor=santrasit&view=3b&teklif=1#teklif`
+
+Bu örnek için aracın hesabı: toplam dolap uzunluğu 5,60 m, tezgah alanı 3,4 m², 9 alt modül. Ölçüleri kendi duvarlarınıza göre değiştirdiğinizde sonuçlar anında yenilenir. Araç fiyat göstermez.
+
+## Aydın için malzeme seçerken nelere dikkat edilir?
+
+Aydın, Ege Bölgesi'ndedir ve il genelinde sıcak ve nemli yazların, ılık kışların görüldüğü bir iklim öne çıkar (ilçeye ve yüksekliğe göre değişir). Bu koşullarda genel önerilerimiz:
+
+- **Gövde:** kıyı kesimlerinde nem yüksek olduğu için neme dayanıklı (yeşil) yonga levha ya da MDF gövde ve eksiksiz kenar bandı önemlidir; su alan kenar zamanla kabarır.
+- **Kapak:** doğrudan güneş alan mutfaklarda mat lake, akrilik ve laminat yüzeyler renk kararlılığı açısından güvenli seçimlerdir. Masif ve ahşap kaplamada yüzeyin iyi verniklenmiş olması gerekir.
+- **Baza ve tezgah arkası:** zemine yakın bölümde suya dayanıklı baza ve tezgah–duvar birleşiminde düzgün silikon derz, nemin gövdeye ulaşmasını engeller.
+- **Yazlık ve dönemlik evler:** uzun süre kapalı kalan evlerde havalandırma azdır; dolap içi nemini azaltmak için menfezli baza ve nefes alan arka panel tercih edilebilir.
+
+Ayrıntı için: [mutfak kapağı karşılaştırması](https://akrasyamutfak.com/rehber/mutfak-kapagi-lake-akrilik-membran-laminat/index.md) ve [mutfak dolabı ölçüleri](https://akrasyamutfak.com/rehber/mutfak-dolabi-olculeri/index.md).
+
+## Yakın iller
+
+Aydın ilinin yakınındaki iller için de aynı şekilde çalışıyoruz: [İzmir](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md), [Manisa](https://akrasyamutfak.com/manisa-mutfak-dolabi/index.md), [Denizli](https://akrasyamutfak.com/denizli-mutfak-dolabi/index.md), [Muğla](https://akrasyamutfak.com/mugla-mutfak-dolabi/index.md). Tüm liste: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md).
+
+## Sık sorulan sorular
+
+### Aydın ilinde mağazanız ya da şubeniz var mı?
+
+Hayır. Akrasya Mutfak'ın atölyesi Foça / İzmir'dedir. Aydın iline ölçüye özel üretim yapıp sevk ediyor ve yerinde monte ediyoruz; görüşmeler telefon, WhatsApp ve online tasarım aracı üzerinden yürür.
+
+### Aydın için mutfak dolabı fiyatı ne kadar?
+
+Sitede sabit metre fiyatı yoktur. Fiyat; mutfağın ölçüsüne, kapak ve tezgah malzemesine, donanıma ve Aydın iline sevkiyat ile montaj koşullarına göre yazılı teklifle verilir. Teklif ücretsizdir.
+
+### Aydın ilindeki mutfağımı gelmeden nasıl tasarlayabilirim?
+
+akrasyamutfak.com adresindeki ücretsiz mutfak tasarım aracında duvar ölçülerinizi girip yerleşimi, kapak rengini, tezgahı ve zemini seçebilirsiniz. Araç 3B görünümü ve ölçü özetini çıkarır; tasarımı tek tıkla teklif formuna aktarabilir ya da bağlantısını WhatsApp ile gönderebilirsiniz.
+
+## Fiyat teklifi ve keşif
+
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
+
+## İlgili sayfalar
+
+- [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)
+- [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md)
+- [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)

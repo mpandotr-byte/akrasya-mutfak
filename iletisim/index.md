@@ -6,9 +6,9 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak iletişim: telefon ve WhatsApp 0553 459 14 95, Instagram, Foça / İzmir. Ücretsiz fiyat teklifi ve keşif randevusu.
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -35,7 +35,7 @@ Mutfağınızı anlatın, teklifinizi hazırlayalım. Telefon, WhatsApp, Instagr
 
 ## Hizmet bölgesi
 
-Foça merkezliyiz; bireysel projelerde İzmir ve çevresinde, toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz.
+Atölyemiz Foça / İzmir'dedir. Bireysel ev mutfaklarını da toplu konut ve müteahhit projelerini de Türkiye'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz. Diğer illerde şubemiz yoktur; il listesi: [81 ilde mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md).
 
 ## İlgili sayfalar
 

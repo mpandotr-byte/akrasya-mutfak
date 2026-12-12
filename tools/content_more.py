@@ -15,8 +15,8 @@ page(
     area=[{'@type': 'City', 'name': 'İzmir'}, {'@type': 'City', 'name': 'Foça'}, {'@type': 'City', 'name': 'Menemen'}, {'@type': 'City', 'name': 'Aliağa'}],
     title='İzmir Mutfak Dolabı · Ölçüye Özel Üretim ve Montaj | Akrasya Mutfak',
     h1='İzmir ölçüye özel mutfak dolabı',
-    description='İzmir ve çevresinde ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.',
-    lead='Akrasya Mutfak, İzmir\'in kuzeyindeki Foça\'da bulunan atölyesinde ölçüye özel mutfak dolabı üretir. Keşif, tasarım, üretim ve montajı tek elden yürütür; İzmir ve çevresindeki bireysel projelere hizmet verir.',
+    description='İzmir\'de ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.',
+    lead='Akrasya Mutfak, İzmir\'in kuzeyindeki Foça\'da bulunan atölyesinde ölçüye özel mutfak dolabı üretir. Keşif, tasarım, üretim ve montajı tek elden yürütür; İzmir\'in tüm ilçelerine ve Türkiye\'nin diğer illerine hizmet verir.',
     image=('/assets/cfg/japandi-kum-krem.webp', 'Kum rengi kapaklı, açık meşe detaylı ve krem tezgahlı L mutfak (temsili görsel)'),
     body=f"""## İzmir'de nasıl çalışıyoruz?
 
@@ -34,8 +34,8 @@ page(
 | [Foça]({O}/foca-mutfak-dolabi/) | Atölyemizin bulunduğu ilçe; Eski Foça ve Yeni Foça dahil |
 | [Menemen]({O}/menemen-mutfak-dolabi/) | Foça'nın komşu ilçesi; yeni konut projeleri ve tadilat |
 | [Aliağa]({O}/aliaga-mutfak-dolabi/) | Foça'nın komşu ilçesi; konut, site ve lojman projeleri |
-| İzmir'in diğer ilçeleri | Proje kapsamına göre; ölçü ve fotoğrafla ön değerlendirme yapılır |
-| Türkiye geneli | [Toplu konut ve müteahhit projeleri]({O}/toplu-konut-mutfak-dolabi/) |
+| İzmir'in diğer ilçeleri | Ölçü ve fotoğrafla ön değerlendirme, ardından keşif |
+| Türkiye geneli | [81 ile bireysel mutfak]({O}/turkiye-mutfak-dolabi/) ve [toplu konut projeleri]({O}/toplu-konut-mutfak-dolabi/) |
 
 ## Neler üretiyoruz?
 
@@ -49,11 +49,11 @@ page(
 - **Ölçü:** Duvarları üç yükseklikte ölçüp en küçük değeri kullanın. Ayrıntı: [mutfak ölçüsü nasıl alınır]({O}/rehber/mutfak-olcusu-nasil-alinir/).
 - **Teklif karşılaştırma:** Aynı ölçü, aynı gövde malzemesi, aynı kapak ve aynı donanım markasıyla karşılaştırın. Ayrıntı: [mutfak dolabı fiyatı neye göre değişir]({O}/rehber/mutfak-dolabi-fiyati-neye-gore-degisir/).""",
     faqs=[
-        ('İzmir\'in hangi ilçelerine mutfak dolabı yapıyorsunuz?', 'Atölyemiz Foça\'dadır. Foça, Menemen ve Aliağa başta olmak üzere İzmir ve çevresindeki bireysel projelere hizmet veriyoruz; diğer ilçeler için proje kapsamına göre ölçü ve fotoğrafla ön değerlendirme yapıyoruz.'),
+        ('İzmir\'in hangi ilçelerine mutfak dolabı yapıyorsunuz?', 'Atölyemiz Foça\'dadır. Foça, Menemen ve Aliağa başta olmak üzere İzmir\'in tüm ilçelerine hizmet veriyoruz; ölçü ve fotoğrafla ön değerlendirme yapıp keşfe geliyoruz. İzmir dışındaki illere de üretim, sevkiyat ve montaj yapıyoruz.'),
         ('İzmir\'de mutfak dolabı fiyatı ne kadar?', 'Sabit bir metre fiyatı vermiyoruz; fiyat ölçüye, gövde ve kapak malzemesine, tezgaha ve donanıma göre değişir. Keşif ve ölçü sonrası ücretsiz, kalem kalem yazılı teklif veriyoruz.'),
         ('Keşif ücretli mi?', 'Fiyat teklifi ücretsizdir. Keşif randevusu ve kapsamı için telefon veya WhatsApp üzerinden bilgi alabilirsiniz.'),
     ],
-    related=['foca-mutfak-dolabi', 'menemen-mutfak-dolabi', 'aliaga-mutfak-dolabi', 'mutfak-dolabi'],
+    related=['foca-mutfak-dolabi', 'menemen-mutfak-dolabi', 'aliaga-mutfak-dolabi', 'mutfak-dolabi', 'turkiye-mutfak-dolabi'],
 )
 
 page(

@@ -6,22 +6,42 @@
   "free": true,
   "price_output": false,
   "how_to_use": "Parametreleri adres satırında sorgu olarak verin ve #tasarla (ya da teklif=1 ile #teklif) ile bitirin. Geçersiz değerler yok sayılır.",
-  "url_template": "https://akrasyamutfak.com/?model={model}&front={front}&top={top}&lay={lay}&ada={ada}&a={a}&b={b}&c={c}&d={d}&h={h}&il={il}&id={id}&handle={handle}&upper={upper}&floor={floor}&view=3b#tasarla",
+  "url_template": "https://akrasyamutfak.com/?lay={lay}&a={a}&b={b}&c={c}&d={d}&h={h}&ada={ada}&il={il}&id={id}&front={front}&up={up}&door={door}&finish={finish}&top={top}&splash={splash}&handle={handle}&metal={metal}&upper={upper}&fridge={fridge}&oven={oven}&floor={floor}&wall={wall}&view=3b#tasarla",
   "parameters": [
     {
       "name": "model",
       "values": "modern · japandi · shaker · mono",
-      "description": "Model: Modern Ceviz, Japandi Meşe, Klasik Shaker, Monolit"
+      "description": "Hazır stil: Modern Ceviz, Japandi Meşe, Klasik Shaker, Monolit (diğer seçimleri bu stile göre önceden doldurur)"
     },
     {
       "name": "front",
-      "values": "yesil · antrasit · mavi · kum · beyaz",
-      "description": "Kapak rengi: Orman Yeşili, Antrasit, Gece Mavisi, Kum Beji, Kırık Beyaz"
+      "values": "yesil · antrasit · mavi · adacayi · kiremit · kum · beyaz · siyah · ceviz · mese · fume",
+      "description": "Alt dolap kapağı: Orman Yeşili, Antrasit, Gece Mavisi, Adaçayı, Kiremit, Kum Beji, Kırık Beyaz, Mat Siyah, ceviz / meşe / füme meşe kaplama"
+    },
+    {
+      "name": "up",
+      "values": "ayni · ceviz · mese · fume · beyaz · kum · antrasit",
+      "description": "Üst dolap kapağı: alt dolapla aynı ya da farklı renk / kaplama"
+    },
+    {
+      "name": "door",
+      "values": "duz · shaker",
+      "description": "Kapak tipi: düz ya da çerçeveli (shaker)"
+    },
+    {
+      "name": "finish",
+      "values": "mat · parlak",
+      "description": "Yüzey: mat ya da parlak"
     },
     {
       "name": "top",
-      "values": "beyaz · siyah · krem",
-      "description": "Tezgah: Beyaz Mermer, Siyah Mermer, Krem Traverten"
+      "values": "beyaz · siyah · krem · kuvars · gri",
+      "description": "Tezgah: Beyaz Mermer, Siyah Mermer, Krem Traverten, Beyaz Kuvars, Gri Beton Görünüm"
+    },
+    {
+      "name": "splash",
+      "values": "tas · fayans · boya",
+      "description": "Tezgah arası: tezgahla aynı taş, metro fayans ya da boyalı duvar"
     },
     {
       "name": "lay",
@@ -74,14 +94,34 @@
       "description": "Kulp: kulpsuz, çubuk, düğme"
     },
     {
+      "name": "metal",
+      "values": "siyah · pirinc · inox",
+      "description": "Kulp ve armatür metali: mat siyah, pirinç, inoks"
+    },
+    {
       "name": "upper",
-      "values": "var · tavan · yok",
-      "description": "Üst dolap: standart, tavana kadar, yok"
+      "values": "var · tavan · raf · yok",
+      "description": "Üst dolap: standart, tavana kadar, açık raf, yok"
+    },
+    {
+      "name": "fridge",
+      "values": "inox · panel · yok",
+      "description": "Boy dolap: inoks buzdolabı, ankastre (kapaklı) buzdolabı, boy dolapsız"
+    },
+    {
+      "name": "oven",
+      "values": "1 · 0",
+      "description": "Ankastre fırın"
     },
     {
       "name": "floor",
-      "values": "mese · koyu · beton",
-      "description": "Zemin (yalnızca 3B görünüm)"
+      "values": "balik · parke · koyu · beton · sbej · sgri · santrasit · smermer",
+      "description": "Zemin (3B görünüm): balıksırtı meşe parke, düz meşe parke, koyu ahşap, beton görünümlü, bej / gri / antrasit seramik 60×60, mermer görünümlü seramik 60×120"
+    },
+    {
+      "name": "wall",
+      "values": "beyaz · kum · gri · yesil",
+      "description": "Duvar rengi (3B görünüm): sıcak beyaz, kum, açık gri, adaçayı"
     },
     {
       "name": "view",
@@ -97,7 +137,11 @@
   "defaults": {
     "model": "modern",
     "front": "yesil",
+    "up": "ceviz",
+    "door": "duz",
+    "finish": "mat",
     "top": "beyaz",
+    "splash": "tas",
     "lay": "duz",
     "ada": 1,
     "a": 420,
@@ -108,9 +152,26 @@
     "il": 240,
     "id": 100,
     "handle": "yok",
+    "metal": "siyah",
     "upper": "var",
-    "floor": "mese"
+    "fridge": "inox",
+    "oven": 1,
+    "floor": "balik",
+    "wall": "beyaz"
   },
+  "when_useful": [
+    "Kullanıcı mutfağını kendi ölçüleriyle tasarlamak ya da 3B görmek istiyorsa",
+    "Düz, L, U, paralel ya da adalı yerleşimi karşılaştırmak istiyorsa",
+    "Kaç metre dolap ve kaç m² tezgah gerektiğini öğrenmek istiyorsa",
+    "Kapak, tezgah ve zemin renklerini birlikte denemek istiyorsa",
+    "Türkiye'nin herhangi bir ilinden ölçüye özel mutfak dolabı teklifi almak istiyorsa"
+  ],
+  "limits": [
+    "Fiyat göstermez",
+    "Görseller temsilidir",
+    "Kesin ölçü üretimden önce ayrıca netleştirilir"
+  ],
+  "service_area": "Türkiye (81 il); üretim Foça / İzmir, sevkiyat ve yerinde montaj",
   "units": "cm",
   "base_cabinet_depth_cm": 60,
   "outputs": {

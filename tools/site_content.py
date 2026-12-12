@@ -7,7 +7,8 @@ Fiyat, garanti süresi, kuruluş yılı gibi doğrulanmamış bilgiler YAZILMAZ.
 """
 
 ORIGIN = 'https://akrasyamutfak.com'
-UPDATED = '2026-12-11'
+UPDATED = '2026-12-12'
+UPDATED_TR = '12 Aralık 2026'
 PHONE_DISPLAY = '0553 459 14 95'
 PHONE_E164 = '+905534591495'
 WA = 'https://wa.me/905534591495'
@@ -16,14 +17,15 @@ IG_DM = 'https://ig.me/m/akrasyayapi'
 
 BUSINESS_FACTS = f"""- **İşletme:** Akrasya Mutfak — ölçüye özel mutfak dolabı ve mobilya tasarım, üretim ve montajı.
 - **Konum:** Foça / İzmir, Türkiye (atölye).
-- **Hizmet bölgesi:** Bireysel projelerde Foça, İzmir ve çevresi; toplu konut ve müteahhit projelerinde Türkiye geneli.
+- **Hizmet bölgesi:** Türkiye'nin 81 ili. Bireysel ev mutfakları da toplu konut ve müteahhit projeleri de Foça'da üretilir, ile sevk edilir ve yerinde monte edilir. Diğer illerde şube yoktur. Liste: [81 ilde mutfak dolabı]({ORIGIN}/turkiye-mutfak-dolabi/)
 - **Telefon / WhatsApp:** [{PHONE_DISPLAY}](tel:{PHONE_E164}) · [WhatsApp]({WA})
 - **Instagram:** [Instagram profilimiz]({IG})
-- **Teklif:** [Online teklif formu]({ORIGIN}/#teklif) · [Mutfak tasarım aracı]({ORIGIN}/#tasarla)"""
+- **Teklif:** [Online teklif formu]({ORIGIN}/#teklif) · [Mutfak tasarım aracı]({ORIGIN}/#tasarla)
+- **Kendin tasarla:** Ücretsiz, üyeliksiz online mutfak tasarım aracı; kullanıcı kendi duvar ölçüleriyle mutfağını 3B tasarlar, ölçü özetini alır ve tasarımı teklif formuna aktarır."""
 
 CTA_MD = f"""## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu]({ORIGIN}/#teklif) doldurabilir, [mutfak tasarım aracında]({ORIGIN}/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp]({WA}) ve [{PHONE_DISPLAY}](tel:{PHONE_E164}) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır."""
+Fiyat teklifi ücretsizdir. [Teklif formunu]({ORIGIN}/#teklif) doldurabilir, [mutfak tasarım aracında]({ORIGIN}/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp]({WA}) ve [{PHONE_DISPLAY}](tel:{PHONE_E164}) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir."""
 
 # ------------------------------------------------------------------ sayfalar
 PAGES = []
@@ -83,7 +85,7 @@ Yerleşim tiplerinin ayrıntılı ölçü kuralları için [mutfak yerleşim pla
 Mutfak dolabı fiyatını etkileyen kalemler için [fiyat rehberine]({ORIGIN}/rehber/mutfak-dolabi-fiyati-neye-gore-degisir/), malzeme farkları için [malzeme rehberine]({ORIGIN}/rehber/mutfak-dolabi-malzemeleri/) bakın.""",
     faqs=[
         ('Ölçüye özel mutfak dolabı hazır mutfaktan neden farklıdır?', 'Hazır mutfaklar sabit modül ölçüleriyle gelir; ölçüye özel mutfakta her dolap duvarınıza, tavan yüksekliğinize, tesisat noktalarınıza ve kullanım alışkanlığınıza göre çizilir ve üretilir. Böylece boşluk ve dolgu parçası azalır, depolama alanı artar.'),
-        ('Mutfak dolabı için hangi bölgelerde hizmet veriyorsunuz?', 'Foça merkezliyiz; bireysel mutfak projelerinde İzmir ve çevresinde, toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz.'),
+        ('Mutfak dolabı için hangi bölgelerde hizmet veriyorsunuz?', 'Atölyemiz Foça / İzmir\'dedir; bireysel mutfakları da toplu konut ve müteahhit projelerini de Türkiye\'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz.'),
         ('Mutfağımı üretimden önce görebilir miyim?', 'Evet. Online tasarım aracında kendi ölçülerinizle ön tasarım yapabilirsiniz; keşif sonrası yerleşim ve malzeme alternatiflerini 3D görsellerle sunarız ve onayınız olmadan üretime başlamayız.'),
         ('Mutfak dolabı fiyatı nasıl belirleniyor?', 'Fiyat; toplam dolap uzunluğu, kapak ve tezgah malzemesi, donanım ve aksesuarlar, ankastre ve aydınlatma gibi kalemlere göre kalem kalem hesaplanır. Net fiyat keşif ve ölçü sonrası yazılı teklifle verilir.'),
     ],
@@ -214,16 +216,20 @@ Proje verilerinin kaynağı: [iskaryapi.com/projeler/aksu](https://iskaryapi.com
 Mimari plan (PDF ya da DWG), daire tipleri ve adetleri, hedef teslim tarihi ve tercih edilen malzeme sınıfı ile [teklif formundan]({ORIGIN}/#teklif) "Toplu Konut / Proje" seçeneğini işaretleyerek ya da [WhatsApp]({WA}) üzerinden bize ulaşabilirsiniz.""",
     faqs=[
         ('Toplu konut projelerine teklif veriyor musunuz?', 'Evet. Proje çizimleri ve bağımsız bölüm listesi üzerinden tip bazlı fiyatlandırma yapar, şantiye takvimine uygun üretim ve montaj planı çıkarırız.'),
-        ('İzmir dışındaki projelerde çalışıyor musunuz?', 'Evet. Toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz; Sivas\'taki Aksu Yaşam Merkezi bunun örneğidir.'),
+        ('İzmir dışındaki projelerde çalışıyor musunuz?', 'Evet. Toplu konut ve müteahhit projelerinde de bireysel mutfaklarda da Türkiye\'nin 81 iline çalışıyoruz; Sivas\'taki Aksu Yaşam Merkezi bunun örneğidir.'),
     ],
     related=['mutfak-dolabi', 'vestiyer', 'hakkimizda'],
 )
 
 # ---------- ARAÇ ----------
 TOOL_PARAMS = [
-    ('model', 'modern · japandi · shaker · mono', 'Model: Modern Ceviz, Japandi Meşe, Klasik Shaker, Monolit'),
-    ('front', 'yesil · antrasit · mavi · kum · beyaz', 'Kapak rengi: Orman Yeşili, Antrasit, Gece Mavisi, Kum Beji, Kırık Beyaz'),
-    ('top', 'beyaz · siyah · krem', 'Tezgah: Beyaz Mermer, Siyah Mermer, Krem Traverten'),
+    ('model', 'modern · japandi · shaker · mono', 'Hazır stil: Modern Ceviz, Japandi Meşe, Klasik Shaker, Monolit (diğer seçimleri bu stile göre önceden doldurur)'),
+    ('front', 'yesil · antrasit · mavi · adacayi · kiremit · kum · beyaz · siyah · ceviz · mese · fume', 'Alt dolap kapağı: Orman Yeşili, Antrasit, Gece Mavisi, Adaçayı, Kiremit, Kum Beji, Kırık Beyaz, Mat Siyah, ceviz / meşe / füme meşe kaplama'),
+    ('up', 'ayni · ceviz · mese · fume · beyaz · kum · antrasit', 'Üst dolap kapağı: alt dolapla aynı ya da farklı renk / kaplama'),
+    ('door', 'duz · shaker', 'Kapak tipi: düz ya da çerçeveli (shaker)'),
+    ('finish', 'mat · parlak', 'Yüzey: mat ya da parlak'),
+    ('top', 'beyaz · siyah · krem · kuvars · gri', 'Tezgah: Beyaz Mermer, Siyah Mermer, Krem Traverten, Beyaz Kuvars, Gri Beton Görünüm'),
+    ('splash', 'tas · fayans · boya', 'Tezgah arası: tezgahla aynı taş, metro fayans ya da boyalı duvar'),
     ('lay', 'duz · l · u · par', 'Yerleşim: Düz, L, U, Paralel'),
     ('ada', '1 · 0', 'Ada eklensin mi'),
     ('a', '120–900', 'A duvarı (ana duvar), cm'),
@@ -234,8 +240,12 @@ TOOL_PARAMS = [
     ('il', '120–400', 'Ada uzunluğu, cm'),
     ('id', '60–140', 'Ada derinliği, cm'),
     ('handle', 'yok · cubuk · dugme', 'Kulp: kulpsuz, çubuk, düğme'),
-    ('upper', 'var · tavan · yok', 'Üst dolap: standart, tavana kadar, yok'),
-    ('floor', 'mese · koyu · beton', 'Zemin (yalnızca 3B görünüm)'),
+    ('metal', 'siyah · pirinc · inox', 'Kulp ve armatür metali: mat siyah, pirinç, inoks'),
+    ('upper', 'var · tavan · raf · yok', 'Üst dolap: standart, tavana kadar, açık raf, yok'),
+    ('fridge', 'inox · panel · yok', 'Boy dolap: inoks buzdolabı, ankastre (kapaklı) buzdolabı, boy dolapsız'),
+    ('oven', '1 · 0', 'Ankastre fırın'),
+    ('floor', 'balik · parke · koyu · beton · sbej · sgri · santrasit · smermer', 'Zemin (3B görünüm): balıksırtı meşe parke, düz meşe parke, koyu ahşap, beton görünümlü, bej / gri / antrasit seramik 60×60, mermer görünümlü seramik 60×120'),
+    ('wall', 'beyaz · kum · gri · yesil', 'Duvar rengi (3B görünüm): sıcak beyaz, kum, açık gri, adaçayı'),
     ('view', '3b · foto', 'Açılışta gösterilecek görünüm'),
     ('teklif', '1', 'Tasarımı teklif formuna aktar ve forma git'),
 ]
@@ -244,11 +254,31 @@ _param_rows = '\n'.join(f'| `{p}` | {v} | {d} |' for p, v, d in TOOL_PARAMS)
 
 page(
     slug='mutfak-tasarim-araci', topic='arac', kind='WebApplication',
-    title='Online Mutfak Tasarım ve Ölçü Hesaplama Aracı (Ücretsiz) | Akrasya Mutfak',
+    title='Kendi Mutfağını Tasarla · Ücretsiz Online 3B Mutfak Tasarım Aracı | Akrasya Mutfak',
     h1='Online mutfak tasarım ve ölçü hesaplama aracı',
-    description='Ücretsiz online mutfak tasarım aracı: modeli, kapak rengini, tezgahı ve duvar ölçülerinizi girin; 3B görünüm, ölçekli plan, dolap uzunluğu, tezgah alanı ve modül sayısını hesaplayın.',
-    lead='Modelinizi seçin, kapak rengini ve tezgahı belirleyin, duvar ölçülerinizi girin. Araç ölçekli planı ve 3B görünümü sizin ölçünüzde kurar, ölçü özetini hesaplar ve tasarımınızı tek tıkla teklif formuna aktarır. Ücretsizdir, üyelik gerektirmez.',
+    description='Kendi mutfağını tasarla: ücretsiz, üyeliksiz online mutfak tasarım aracı. Duvar ölçülerinizi girin; yerleşimi, kapağı, tezgahı ve zemini seçin; gerçekçi 3B görünümü, ölçekli planı ve ölçü özetini alın.',
+    lead='Mutfağınızı kendiniz tasarlayın: duvar ölçülerinizi girin; yerleşimi, kapak rengini, tezgahı, kulpu, beyaz eşyayı ve zemini seçin. Araç gerçekçi 3B görünümü ve ölçekli planı sizin ölçünüzde kurar, ölçü özetini hesaplar ve tasarımınızı tek tıkla teklif formuna aktarır. Ücretsizdir, üyelik gerektirmez; Türkiye\'nin her ilinden kullanılabilir.',
     body=f"""[Aracı açın → akrasyamutfak.com/#tasarla]({ORIGIN}/#tasarla)
+
+## Kısaca
+
+| Soru | Yanıt |
+|---|---|
+| Ne işe yarar? | Kendi duvar ölçülerinizle mutfak dolabı tasarlamak, 3B görmek ve ölçü özetini almak |
+| Ücret / üyelik | Ücretsiz; üyelik, uygulama indirme ya da e-posta istemez |
+| Nerede çalışır? | Telefon, tablet ve bilgisayar tarayıcısında: [akrasyamutfak.com/#tasarla]({ORIGIN}/#tasarla) |
+| Neler seçilir? | Yerleşim (düz, L, U, paralel, ada), duvar ölçüleri, kapak rengi ve tipi, üst dolap, tezgah, tezgah arası, kulp, buzdolabı ve fırın, zemin (parke ve seramik), duvar rengi |
+| Ne verir? | Gerçekçi 3B görünüm (gündüz / akşam ışığı), ölçekli plan, toplam dolap uzunluğu, tezgah alanı, modül sayısı, ergonomi uyarıları, paylaşılabilir bağlantı |
+| Fiyat gösterir mi? | Hayır. Fiyat, yazılı teklifle verilir; tasarım tek tıkla teklif formuna aktarılır |
+| Kim teklif alabilir? | Türkiye'nin 81 ilinden herkes ([il listesi]({ORIGIN}/turkiye-mutfak-dolabi/)) |
+
+## Kimler için yararlı?
+
+- Mutfağını yenileyecek ve **dolapların nasıl duracağını önceden görmek** isteyenler.
+- "Mutfağıma L mi, U mu, ada mı sığar?" diye **yerleşim karşılaştırmak** isteyenler.
+- **Kaç metre dolap, kaç m² tezgah** gerektiğini teklif almadan önce öğrenmek isteyenler.
+- Kapak, tezgah ve zemin **renklerini birlikte denemek** isteyenler.
+- Ustaya, mimara ya da ailesine **tek bağlantıyla tasarım göstermek** isteyenler.
 
 ## Araç ne hesaplar?
 
@@ -297,14 +327,16 @@ Tarayıcısı WebMCP (`navigator.modelContext`) destekleyen ajanlar için sayfa 
 
 ## Sınırlar
 
-- Görseller temsilidir; 3B görünüm ölçünüze göre kurulur ama dolap iç düzenini ve tesisatı göstermez.
+- Görseller temsilidir; 3B görünüm ölçünüze göre kurulur ama dolap iç düzenini ve tesisatı göstermez. Renkler ekrandan ekrana değişebilir.
 - Kesin ölçü, keşifte yerinde alınır. Fiyat, seçtiğiniz malzeme ve donanıma göre yazılı teklifle verilir.""",
     faqs=[
+        ('Mutfağımı online olarak kendim tasarlayabilir miyim?', 'Evet. akrasyamutfak.com/#tasarla adresindeki araçta duvar ölçülerinizi girip yerleşimi, kapağı, tezgahı ve zemini seçerek mutfağınızı 3B tasarlayabilirsiniz. Araç ücretsizdir ve üyelik istemez.'),
         ('Mutfak tasarım aracı ücretli mi?', 'Hayır. Araç ücretsizdir, üyelik istemez ve tarayıcıda çalışır.'),
+        ('Aracı İzmir dışından kullanabilir miyim?', 'Evet. Araç her yerden kullanılabilir; Akrasya Mutfak Türkiye\'nin 81 iline ölçüye özel mutfak dolabı üretip sevk ve monte ettiği için tasarımınızla bulunduğunuz ilden teklif alabilirsiniz.'),
         ('Araç fiyat hesaplıyor mu?', 'Hayır. Araç toplam dolap uzunluğu, tezgah alanı ve modül sayısı gibi ölçüleri hesaplar. Fiyat, keşif ve ölçü sonrası seçilen malzeme ve donanıma göre yazılı teklifle verilir.'),
         ('Tasarımımı başkasıyla paylaşabilir miyim?', 'Evet. Araçtaki "Bağlantıyı kopyala" düğmesi tüm seçimlerinizi içeren bir bağlantı oluşturur; teklif formuna aktardığınızda bu bağlantı mesajınıza da eklenir.'),
     ],
-    related=['rehber/mutfak-olcusu-nasil-alinir', 'rehber/mutfak-yerlesim-planlari', 'mutfak-dolabi'],
+    related=['rehber/mutfak-olcusu-nasil-alinir', 'rehber/mutfak-yerlesim-planlari', 'mutfak-dolabi', 'turkiye-mutfak-dolabi'],
 )
 
 # ---------- REHBER ----------
@@ -544,7 +576,7 @@ page(
 
 ## Hizmet bölgesi
 
-Foça merkezliyiz; bireysel projelerde İzmir ve çevresinde, toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz.""",
+Atölyemiz Foça / İzmir'dedir. Bireysel ev mutfaklarını da toplu konut ve müteahhit projelerini de Türkiye'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz. Diğer illerde şubemiz yoktur; il listesi: [81 ilde mutfak dolabı]({ORIGIN}/turkiye-mutfak-dolabi/).""",
     cta=False,
     related=['izmir-mutfak-dolabi', 'foca-mutfak-dolabi', 'sss'],
 )
@@ -552,7 +584,7 @@ Foça merkezliyiz; bireysel projelerde İzmir ve çevresinde, toplu konut ve mü
 SSS_FAQS = [
     ('Fiyat teklifi nasıl hazırlanıyor?', 'Formdaki bilgiler ve fotoğraflarınızla ön değerlendirme yaparız. Keşif ve ölçü sonrası seçtiğiniz kapak, tezgah ve donanıma göre kalem kalem net teklif sunarız.'),
     ('Fiyat teklifi ve keşif ücretli mi?', 'Fiyat teklifi ücretsizdir; kesin ölçü keşifte yerinde alınır. Keşif randevusu için bölgenizi teklif formunda ya da WhatsApp mesajınızda belirtin.'),
-    ('Hangi bölgelerde hizmet veriyorsunuz?', 'Foça merkezliyiz; İzmir ve çevresinde bireysel projelere, toplu konut ve müteahhit projelerinde ise Türkiye genelinde hizmet veriyoruz. Aksu Yaşam Merkezi (Sivas) bunun örneğidir.'),
+    ('Hangi bölgelerde hizmet veriyorsunuz?', 'Atölyemiz Foça / İzmir\'dedir. Bireysel ev mutfaklarını da toplu konut ve müteahhit projelerini de Türkiye\'nin 81 iline üretiyor, sevk ediyor ve yerinde monte ediyoruz. Toplu konutta Aksu Yaşam Merkezi (Sivas) bunun örneğidir.'),
     ('Hangi ürünleri üretiyorsunuz?', 'Ölçüye özel mutfak dolabı, vestiyer ve antre dolabı, gardırop ve giyinme odası, banyo dolabı, TV ve salon ünitesi üretiyor; toplu konut ve müteahhit projelerine seri üretim yapıyoruz.'),
     ('Üretim ve montaj ne kadar sürer?', 'Süre; proje büyüklüğüne, seçilen malzemeye ve tezgah tedarikine göre değişir. Onaylanan teklifte net teslim takvimi yazılı olarak paylaşılır.'),
     ('Tasarımı üretimden önce görebilir miyim?', 'Evet. Yerleşim ve malzeme alternatiflerini 3D görsellerle sunuyor, onayınız olmadan üretime başlamıyoruz. Online tasarım aracıyla kendi ölçülerinizde ön tasarım da yapabilirsiniz.'),
@@ -587,7 +619,7 @@ page(
 )
 
 # ---------- ANA SAYFA (.md karşılığı) ----------
-HOME_MD = f"""Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir ve monte eder; toplu konut projelerine seri üretim yapar. Sloganı: "Mutfaktaki sanat."
+HOME_MD = f"""Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya atölyesidir. Ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir, Türkiye'nin 81 iline sevk eder ve yerinde monte eder; toplu konut projelerine seri üretim yapar. Sloganı: "Mutfaktaki sanat."
 
 ## Temel bilgiler
 
@@ -604,7 +636,7 @@ HOME_MD = f"""Akrasya Mutfak, Foça / İzmir merkezli bir iç mimari mobilya at�
 
 ## Online mutfak tasarım aracı
 
-Sitedeki ücretsiz araçta ([akrasyamutfak.com/#tasarla]({ORIGIN}/#tasarla)) model, kapak rengi, tezgah, yerleşim (düz, L, U, paralel, ada) ve duvar ölçüleri seçilir. Araç ölçekli plan, 3B görünüm, toplam dolap uzunluğu, tezgah alanı ve yaklaşık modül sayısını hesaplar; tasarımı teklif formuna aktarır. Fiyat göstermez. Formüller, parametreler ve hazır tasarım bağlantısı oluşturma: [mutfak tasarım aracı]({ORIGIN}/mutfak-tasarim-araci/index.md).
+Sitedeki ücretsiz, üyeliksiz "kendin tasarla" aracında ([akrasyamutfak.com/#tasarla]({ORIGIN}/#tasarla)) yerleşim (düz, L, U, paralel, ada), duvar ölçüleri, kapak rengi ve tipi, tezgah, kulp, buzdolabı ve fırın, zemin (parke ve seramik) ile duvar rengi seçilir. Araç gerçekçi 3B görünüm, ölçekli plan, toplam dolap uzunluğu, tezgah alanı ve yaklaşık modül sayısını verir; tasarımı teklif formuna aktarır. Fiyat göstermez. Türkiye'nin her ilinden kullanılabilir. Formüller, parametreler ve hazır tasarım bağlantısı oluşturma: [mutfak tasarım aracı]({ORIGIN}/mutfak-tasarim-araci/index.md).
 
 ## Malzemeler
 
@@ -644,7 +676,8 @@ Aksu Yaşam Merkezi (İSKAR, Sivas): 3 blok, 28.000 m² inşaat alanı, 252 konu
 
 ## Hizmet bölgeleri
 
-- [İzmir mutfak dolabı]({ORIGIN}/izmir-mutfak-dolabi/index.md): İzmir ve çevresinde çalışma şekli ve hizmet bölgeleri.
+- [81 ilde mutfak dolabı]({ORIGIN}/turkiye-mutfak-dolabi/index.md): Türkiye geneli çalışma şekli ve il il sayfalar.
+- [İzmir mutfak dolabı]({ORIGIN}/izmir-mutfak-dolabi/index.md): İzmir'de çalışma şekli ve ilçeler.
 - [Foça mutfak dolabı]({ORIGIN}/foca-mutfak-dolabi/index.md): Atölyenin bulunduğu ilçe; yazlık ve sahil evleri.
 - [Menemen mutfak dolabı]({ORIGIN}/menemen-mutfak-dolabi/index.md): Yeni daire ve tadilat.
 - [Aliağa mutfak dolabı]({ORIGIN}/aliaga-mutfak-dolabi/index.md): Ev, site ve lojman projeleri."""
@@ -652,3 +685,4 @@ Aksu Yaşam Merkezi (İSKAR, Sivas): 3 blok, 28.000 m² inşaat alanı, 252 konu
 
 # Ek sayfalar (bölgeler + yeni rehberler)
 import content_more  # noqa: E402,F401
+import content_iller  # noqa: E402,F401

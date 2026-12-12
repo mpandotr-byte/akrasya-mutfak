@@ -6,9 +6,9 @@ Locale: tr-TR
 
 Purpose: Müteahhit ve geliştiricilere seri üretim mutfak dolabı ve vestiyer: tip bazlı fiyat, şantiye takvimine uygun üretim ve montaj. Referans: Aksu Yaşam Merkezi (Sivas).
 
-Content updated: 2026-12-11
+Content updated: 2026-12-12
 
-Source revision: site-2026-12-11
+Source revision: site-2026-12-12
 
 Maintenance owner: Akrasya Mutfak (web sitesi bakımı)
 
@@ -49,11 +49,11 @@ Evet. Proje çizimleri ve bağımsız bölüm listesi üzerinden tip bazlı fiya
 
 ### İzmir dışındaki projelerde çalışıyor musunuz?
 
-Evet. Toplu konut ve müteahhit projelerinde Türkiye genelinde çalışıyoruz; Sivas'taki Aksu Yaşam Merkezi bunun örneğidir.
+Evet. Toplu konut ve müteahhit projelerinde de bireysel mutfaklarda da Türkiye'nin 81 iline çalışıyoruz; Sivas'taki Aksu Yaşam Merkezi bunun örneğidir.
 
 ## Fiyat teklifi ve keşif
 
-Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, keşifte yerinde alınır.
+Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) doldurabilir, [mutfak tasarım aracında](https://akrasyamutfak.com/#tasarla) kendi ölçülerinizle tasarım yapıp teklif formuna aktarabilir ya da [WhatsApp](https://wa.me/905534591495) ve [0553 459 14 95](tel:+905534591495) üzerinden yazabilirsiniz. Kesin ölçü, üretimden önce netleştirilir.
 
 ## İlgili sayfalar
 

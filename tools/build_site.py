@@ -19,7 +19,7 @@ import site_content as C  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 WORK = os.path.join(ROOT, 'seo-work')
-V = '28'  # css/js sürümü (index.html ile aynı tutulur)
+V = '29'  # css/js sürümü (index.html ile aynı tutulur)
 O = C.ORIGIN
 BY_SLUG = {p['slug']: p for p in C.PAGES}
 
@@ -129,13 +129,13 @@ BIZ_ID = f'{O}/#isletme'
 BUSINESS = {
     '@type': 'HomeAndConstructionBusiness', '@id': BIZ_ID, 'name': 'Akrasya Mutfak', 'alternateName': 'Akrasya',
     'slogan': 'Mutfaktaki sanat.', 'url': f'{O}/', 'logo': f'{O}/assets/logo-512.png', 'image': f'{O}/assets/og.png',
-    'description': 'Foça / İzmir merkezli; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlayıp üreten ve monte eden iç mimari mobilya atölyesi. Toplu konut projelerine seri üretim.',
+    'description': 'Foça / İzmir merkezli; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlayıp üreten, Türkiye\'nin 81 iline sevk ve monte eden iç mimari mobilya atölyesi. Ücretsiz online mutfak tasarım aracı. Toplu konut projelerine seri üretim.',
     'telephone': C.PHONE_E164,
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Foça', 'addressRegion': 'İzmir', 'addressCountry': 'TR'},
-    'areaServed': [{'@type': 'City', 'name': 'Foça'}, {'@type': 'City', 'name': 'Menemen'}, {'@type': 'City', 'name': 'Aliağa'}, {'@type': 'City', 'name': 'İzmir'}, {'@type': 'Country', 'name': 'Türkiye'}],
+    'areaServed': [{'@type': 'Country', 'name': 'Türkiye'}, {'@type': 'City', 'name': 'İzmir'}, {'@type': 'City', 'name': 'Foça'}, {'@type': 'City', 'name': 'Menemen'}, {'@type': 'City', 'name': 'Aliağa'}],
     'sameAs': [C.IG],
     'contactPoint': {'@type': 'ContactPoint', 'telephone': C.PHONE_E164, 'contactType': 'customer service', 'availableLanguage': 'tr', 'areaServed': 'TR'},
-    'knowsAbout': ['Ölçüye özel mutfak dolabı', 'Mutfak tasarımı', 'Vestiyer', 'Gardırop', 'Giyinme odası', 'Banyo dolabı', 'TV ünitesi', 'Toplu konut mutfak dolabı'],
+    'knowsAbout': ['Ölçüye özel mutfak dolabı', 'Mutfak tasarımı', 'Online mutfak tasarım aracı', 'Vestiyer', 'Gardırop', 'Giyinme odası', 'Banyo dolabı', 'TV ünitesi', 'Toplu konut mutfak dolabı'],
 }
 
 
@@ -171,8 +171,8 @@ def jsonld(p):
         g.append({'@type': 'WebApplication', '@id': f'{O}/#tasarim-araci', 'name': 'Akrasya Mutfak online mutfak tasarım aracı', 'url': f'{O}/#tasarla',
                   'applicationCategory': 'DesignApplication', 'operatingSystem': 'Web tarayıcısı', 'inLanguage': 'tr-TR', 'isAccessibleForFree': True,
                   'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TRY'}, 'provider': {'@id': BIZ_ID},
-                  'description': 'Model, kapak rengi, tezgah, yerleşim ve duvar ölçüleriyle mutfak tasarlayan; 3B görünüm, ölçekli plan, toplam dolap uzunluğu, tezgah alanı ve modül sayısını hesaplayan ücretsiz araç.',
-                  'featureList': ['Düz, L, U ve paralel yerleşim', 'Ada ekleme', '3B görünüm', 'Ölçekli plan', 'Dolap uzunluğu ve tezgah alanı hesabı', 'Ergonomik geçiş uyarıları', 'Teklif formuna aktarma', 'Bağlantı ile paylaşma']})
+                  'description': 'Kullanıcının kendi duvar ölçüleriyle mutfağını tasarladığı ücretsiz, üyeliksiz araç: yerleşim, kapak, tezgah, kulp, beyaz eşya ve zemin seçimi; gerçekçi 3B görünüm, ölçekli plan, toplam dolap uzunluğu, tezgah alanı ve modül sayısı.', 'alternateName': ['Kendi mutfağını tasarla', 'Akrasya mutfak tasarım stüdyosu'], 'browserRequirements': 'JavaScript ve WebGL destekleyen güncel tarayıcı', 'areaServed': {'@type': 'Country', 'name': 'Türkiye'}, 'audience': {'@type': 'Audience', 'audienceType': 'Mutfağını yenileyecek ya da yeni mutfak yaptıracak ev sahipleri, mimarlar ve müteahhitler'},
+                  'featureList': ['Düz, L, U ve paralel yerleşim', 'Ada ekleme', 'Gerçekçi 3B görünüm (gündüz / akşam)', 'Kapak, tezgah, kulp ve beyaz eşya seçimi', 'Parke ve seramik zemin seçenekleri', 'Ölçekli plan', 'Dolap uzunluğu ve tezgah alanı hesabı', 'Ergonomik geçiş uyarıları', 'Teklif formuna aktarma', 'Bağlantı ile paylaşma']})
     if p['faqs']:
         faq = {'@type': 'FAQPage', '@id': u + '#sss', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faqs']]}
@@ -194,11 +194,11 @@ def footer_html():
     FOOT_REH = ['rehber/mutfak-dolabi-olculeri', 'rehber/mutfak-olcusu-nasil-alinir', 'rehber/mutfak-yerlesim-planlari',
                 'rehber/mutfak-kapagi-lake-akrilik-membran-laminat', 'rehber/mutfak-dolabi-fiyati-neye-gore-degisir']
     reh = ''.join(f'<li><a href="/{s}/">{BY_SLUG[s]["h1"].split(":")[0]}</a></li>' for s in FOOT_REH) + '<li><a href="/rehber/">Tüm rehberler</a></li>'
-    bolge = ''.join(f'<li><a href="/{p["slug"]}/">{p["h1"].replace(" ölçüye özel", "").replace(" mutfak dolabı", "")}</a></li>' for p in C.PAGES if p['topic'] == 'bolge')
+    bolge = ''.join(f'<li><a href="/{p["slug"]}/">{p["h1"].replace(" ölçüye özel", "").replace(" mutfak dolabı", "")}</a></li>' for p in C.PAGES if p['topic'] == 'bolge') + '<li><a href="/turkiye-mutfak-dolabi/">Tüm iller (81 il)</a></li>'
     return f'''<footer class="pf">
   <div class="pw pf__cols">
     <div><a href="/" class="pf__brand" aria-label="Akrasya Mutfak ana sayfa"><span class="logo"></span></a>
-      <p>Ölçüye özel mutfak dolabı, vestiyer ve gardırop.<br>Foça / İzmir · Türkiye</p>
+      <p>Ölçüye özel mutfak dolabı, vestiyer ve gardırop.<br>Foça / İzmir · 81 ile sevkiyat ve montaj</p>
       <p><a href="tel:{C.PHONE_E164}">{C.PHONE_DISPLAY}</a><br><a href="{C.WA}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{C.IG}" target="_blank" rel="noopener">Instagram</a></p></div>
     <div><h2>Hizmetler</h2><ul>{svc}</ul></div>
     <div><h2>Rehber</h2><ul>{reh}<li><a href="/mutfak-tasarim-araci/">Mutfak tasarım aracı</a></li></ul></div>
@@ -276,7 +276,7 @@ def page_html(p):
     <nav class="pg__crumbs" aria-label="Sayfa yolu">{crumb_html}</nav>
     <h1>{html.escape(p["h1"])}</h1>
     <p class="pg__lead">{inline(p["lead"])}</p>
-    <p class="pg__meta">Güncelleme: <time datetime="{C.UPDATED}">11 Aralık 2026</time> · Akrasya Mutfak</p>
+    <p class="pg__meta">Güncelleme: <time datetime="{C.UPDATED}">{C.UPDATED_TR}</time> · Akrasya Mutfak</p>
   </div>
   <div class="pw pg__body">
     {fig}
@@ -313,7 +313,7 @@ def build():
     pages.append({'id': 'teklif-sonuc', 'url': f'{O}/index.html', 'disposition': 'exclude', 'reason': 'Ana sayfanın kopya adresi; kanonik / olduğu için ayrı kopya üretilmez.'})
     examples = re.findall(r'\]\((' + re.escape(O) + r'/\?[^)\s]+)\)', C.PAGES[[p['slug'] for p in C.PAGES].index('mutfak-tasarim-araci')]['body'])
     inv = {'schema_version': '1.0.0', 'site_name': 'Akrasya Mutfak',
-           'summary': 'Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir ve monte eder. Ücretsiz online mutfak tasarım aracı ve teklif.',
+           'summary': 'Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir, Türkiye\'nin 81 iline sevk ve monte eder. Ücretsiz online mutfak tasarım aracı ve teklif.',
            'origin': O, 'inventory_scope': 'complete',
            'inventory_evidence': 'Statik site: ana sayfa (index.html) ve tools/site_content.py içindeki tüm alt sayfalar; başka yayınlanmış HTML rotası yok.',
            'owner': 'Akrasya Mutfak (web sitesi bakımı)', 'refresh_trigger': 'tools/build_site.py her içerik değişikliğinde yeniden çalıştırılır.',
@@ -323,7 +323,7 @@ def build():
     w('seo-work/inventory.json', json.dumps(inv, ensure_ascii=False, indent=2) + '\n')
 
     # sitemap.xml
-    urls = [(f'{O}/', '1.0')] + [(url(p['slug']), '0.8' if p['topic'] in ('hizmetler', 'arac') else '0.6') for p in C.PAGES]
+    urls = [(f'{O}/', '1.0')] + [(url(p['slug']), '0.9' if p['topic'] == 'arac' else '0.8' if p['topic'] == 'hizmetler' or p['slug'] == 'turkiye-mutfak-dolabi' else '0.5' if p['topic'] == 'iller' else '0.6') for p in C.PAGES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += f'  <!--\n  If you are an LLM looking for site information, start at {O}/llms.txt.\n  Use {O}/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.\n  -->\n'
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{C.UPDATED}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls)
@@ -343,9 +343,15 @@ def build():
     tool = {'name': 'Akrasya Mutfak online mutfak tasarım aracı', 'url': f'{O}/#tasarla', 'documentation': f'{O}/mutfak-tasarim-araci/',
             'language': 'tr', 'free': True, 'price_output': False,
             'how_to_use': 'Parametreleri adres satırında sorgu olarak verin ve #tasarla (ya da teklif=1 ile #teklif) ile bitirin. Geçersiz değerler yok sayılır.',
-            'url_template': f'{O}/?model={{model}}&front={{front}}&top={{top}}&lay={{lay}}&ada={{ada}}&a={{a}}&b={{b}}&c={{c}}&d={{d}}&h={{h}}&il={{il}}&id={{id}}&handle={{handle}}&upper={{upper}}&floor={{floor}}&view=3b#tasarla',
+            'url_template': f'{O}/?lay={{lay}}&a={{a}}&b={{b}}&c={{c}}&d={{d}}&h={{h}}&ada={{ada}}&il={{il}}&id={{id}}&front={{front}}&up={{up}}&door={{door}}&finish={{finish}}&top={{top}}&splash={{splash}}&handle={{handle}}&metal={{metal}}&upper={{upper}}&fridge={{fridge}}&oven={{oven}}&floor={{floor}}&wall={{wall}}&view=3b#tasarla',
             'parameters': [{'name': n, 'values': v, 'description': d} for n, v, d in C.TOOL_PARAMS],
-            'defaults': {'model': 'modern', 'front': 'yesil', 'top': 'beyaz', 'lay': 'duz', 'ada': 1, 'a': 420, 'b': 300, 'c': 300, 'd': 420, 'h': 270, 'il': 240, 'id': 100, 'handle': 'yok', 'upper': 'var', 'floor': 'mese'},
+            'defaults': {'model': 'modern', 'front': 'yesil', 'up': 'ceviz', 'door': 'duz', 'finish': 'mat', 'top': 'beyaz', 'splash': 'tas', 'lay': 'duz', 'ada': 1, 'a': 420, 'b': 300, 'c': 300, 'd': 420, 'h': 270, 'il': 240, 'id': 100,
+                         'handle': 'yok', 'metal': 'siyah', 'upper': 'var', 'fridge': 'inox', 'oven': 1, 'floor': 'balik', 'wall': 'beyaz'},
+            'when_useful': ['Kullanıcı mutfağını kendi ölçüleriyle tasarlamak ya da 3B görmek istiyorsa', 'Düz, L, U, paralel ya da adalı yerleşimi karşılaştırmak istiyorsa',
+                            'Kaç metre dolap ve kaç m² tezgah gerektiğini öğrenmek istiyorsa', 'Kapak, tezgah ve zemin renklerini birlikte denemek istiyorsa',
+                            'Türkiye\'nin herhangi bir ilinden ölçüye özel mutfak dolabı teklifi almak istiyorsa'],
+            'limits': ['Fiyat göstermez', 'Görseller temsilidir', 'Kesin ölçü üretimden önce ayrıca netleştirilir'],
+            'service_area': 'Türkiye (81 il); üretim Foça / İzmir, sevkiyat ve yerinde montaj',
             'units': 'cm', 'base_cabinet_depth_cm': 60,
             'outputs': {'counter_run_cm': {'duz': 'a', 'l': 'a + b - 60', 'u': 'a + b + c - 120', 'par': 'a + min(b, a)'},
                         'total_cabinet_length_cm': 'counter_run_cm + (ada ? il : 0)',

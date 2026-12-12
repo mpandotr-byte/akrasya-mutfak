@@ -47,7 +47,7 @@ graph = [B.BUSINESS,
          {'@type': 'WebApplication', '@id': f'{O}/#tasarim-araci', 'name': 'Akrasya Mutfak online mutfak tasarım aracı', 'url': f'{O}/#tasarla',
           'applicationCategory': 'DesignApplication', 'operatingSystem': 'Web tarayıcısı', 'inLanguage': 'tr-TR', 'isAccessibleForFree': True,
           'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TRY'}, 'provider': {'@id': B.BIZ_ID},
-          'description': 'Model, kapak rengi, tezgah, yerleşim ve duvar ölçüleriyle mutfak tasarlayan; 3B görünüm, ölçekli plan, toplam dolap uzunluğu, tezgah alanı ve modül sayısını hesaplayan ücretsiz araç.',
+          'description': 'Kullanıcının kendi duvar ölçüleriyle mutfağını tasarladığı ücretsiz, üyeliksiz araç: yerleşim, kapak, tezgah, kulp, beyaz eşya ve zemin seçimi; gerçekçi 3B görünüm, ölçekli plan, toplam dolap uzunluğu, tezgah alanı ve modül sayısı. Türkiye\'nin her ilinden kullanılabilir.', 'alternateName': 'Kendi mutfağını tasarla',
           'subjectOf': {'@type': 'WebPage', 'url': f'{O}/mutfak-tasarim-araci/'}},
          {'@type': 'OfferCatalog', '@id': f'{O}/#hizmetler', 'name': 'Akrasya Mutfak hizmetleri', 'itemListElement': [
              {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': pg['service'], 'url': B.url(pg['slug']), 'provider': {'@id': B.BIZ_ID}}}
