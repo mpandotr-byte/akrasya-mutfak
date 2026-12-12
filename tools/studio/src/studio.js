@@ -162,12 +162,40 @@ export function create(canvas, opts = {}) {
     frame: std({ color: '#1C1C1E', roughness: 0.45, metalness: 0 }),
     pane: phy({ color: '#000000', roughness: 0.03, metalness: 0, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor })   // cam: manzarayı grileştirmez, yalnız yansıma ekler
   };
-  { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 32; const g = cv.getContext('2d');     // fırın saati
-    g.fillStyle = '#000'; g.fillRect(0, 0, 128, 32); g.fillStyle = '#BFE3FF'; g.font = '600 22px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('12:30', 64, 17);
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
-    M.lcd = std({ color: '#020304', roughness: 0.2, emissive: '#FFFFFF', emissiveMap: t, emissiveIntensity: 1.5 }); }
-  const glyph = (w, h, draw) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); draw(g); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
-  M.lcd2 = std({ color: '#020304', roughness: 0.2, emissive: '#FFFFFF', emissiveIntensity: 1.3, emissiveMap: glyph(128, 48, g => { g.fillStyle = '#CFE9FF'; g.font = '600 20px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('4\u00B0  -18\u00B0', 64, 25); }) });   // buzdolabı göstergesi
+  const glyph = (w, h, draw) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); draw(g); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t; };
+  const uiFont = px => '300 ' + px + 'px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+  const uiIcon = (g, x, y, k) => { g.beginPath();                                                   // dokunmatik simgeler: ince çizgi
+    if (k === 0) { g.arc(x, y, 9, -1.1, 4.25); g.moveTo(x, y - 12); g.lineTo(x, y - 3); }            // açma-kapama
+    else if (k === 1) { g.rect(x - 10, y - 9, 20, 18); g.moveTo(x - 6, y - 4); g.lineTo(x + 6, y - 4); g.moveTo(x - 6, y + 4); g.lineTo(x + 6, y + 4); }   // alt-üst ısıtma
+    else if (k === 2) { g.arc(x, y, 10, 0, 6.2832); g.moveTo(x + 3, y); g.arc(x, y, 3, 0, 6.2832); }  // fan
+    else if (k === 3) { g.moveTo(x - 8, y); g.lineTo(x + 8, y); }                                     // eksi
+    else if (k === 4) { g.moveTo(x - 8, y); g.lineTo(x + 8, y); g.moveTo(x, y - 8); g.lineTo(x, y + 8); }   // artı
+    else if (k === 5) { g.arc(x, y, 10, 0, 6.2832); g.moveTo(x, y - 6); g.lineTo(x, y); g.lineTo(x + 5, y + 3); }   // zamanlayıcı
+    else { g.moveTo(x - 9, y + 7); g.lineTo(x - 9, y - 7); g.lineTo(x + 2, y - 7); g.moveTo(x + 9, y - 7); g.lineTo(x + 9, y + 7); g.lineTo(x - 2, y + 7); }      // kapak aç
+    g.stroke(); };
+  const uiMat = draw => std({ color: '#030304', roughness: 0.06, emissive: '#FFFFFF', emissiveIntensity: 1.25, emissiveMap: glyph(640, 64, g => { g.strokeStyle = '#8C97A6'; g.fillStyle = '#E4EEFF'; g.lineWidth = 2.2; g.textBaseline = 'middle'; draw(g); }) });
+  M.lcd = uiMat(g => {                                                                              // fırın: solda saat, ortada kumanda halkası, sağda sıcaklık
+    [0, 1, 2].forEach(k => uiIcon(g, 34 + k * 46, 32, k));
+    g.font = uiFont(34); g.textAlign = 'right'; g.fillText('12:30', 262, 34);
+    g.textAlign = 'left'; g.fillText('180', 378, 34); g.font = uiFont(18); g.fillText('°C', 438, 26);
+    [3, 4, 5].forEach((k, i) => uiIcon(g, 514 + i * 46, 32, k)); });
+  M.lcd3 = uiMat(g => {                                                                             // mikrodalga: ortada saat, yanlarda güç ve süre
+    [0, 2].forEach((k, i) => uiIcon(g, 34 + i * 46, 32, k));
+    g.font = uiFont(22); g.textAlign = 'left'; g.fillStyle = '#9AA6B6'; g.fillText('900 W', 150, 34);
+    g.font = uiFont(34); g.textAlign = 'center'; g.fillStyle = '#E4EEFF'; g.fillText('12:30', 320, 34);
+    [3, 4, 5, 6].forEach((k, i) => uiIcon(g, 440 + i * 46, 32, k)); });
+  M.lcd2 = std({ color: '#030304', roughness: 0.06, emissive: '#FFFFFF', emissiveIntensity: 1.2, emissiveMap: glyph(256, 64, g => { g.fillStyle = '#E4EEFF'; g.strokeStyle = '#8C97A6'; g.lineWidth = 1.6; g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.font = uiFont(30); g.fillText('4°', 70, 34); g.fillText('−18°', 178, 34); g.beginPath(); g.moveTo(120, 16); g.lineTo(120, 48); g.stroke(); }) });   // buzdolabı göstergesi
+  const cavTex = mw => { const t = glyph(256, 160, g => {                                           // fırın camının ardı: loş iç hacim, tel raflar, arka fan
+      const gr = g.createRadialGradient(128, 70, 10, 128, 80, 150); gr.addColorStop(0, '#34373B'); gr.addColorStop(0.6, '#1D1F22'); gr.addColorStop(1, '#0B0C0D'); g.fillStyle = gr; g.fillRect(0, 0, 256, 160);
+      if (mw) { g.fillStyle = '#050506'; for (let y = 2; y < 160; y += 3) for (let x = 2 + ((y - 2) % 6 ? 1.5 : 0); x < 256; x += 3) { g.beginPath(); g.arc(x, y, 0.9, 0, 6.2832); g.fill(); }   // delikli sac ekran
+        g.strokeStyle = '#3A3D41'; g.lineWidth = 2; g.beginPath(); g.ellipse(128, 132, 78, 12, 0, 0, 6.2832); g.stroke(); return; }
+      g.strokeStyle = '#17181A'; g.lineWidth = 2; g.beginPath(); g.arc(128, 70, 30, 0, 6.2832); g.stroke(); for (let a = 0; a < 6.28; a += 0.524) { g.beginPath(); g.moveTo(128 + Math.cos(a) * 8, 70 + Math.sin(a) * 8); g.lineTo(128 + Math.cos(a) * 28, 70 + Math.sin(a) * 28); g.stroke(); }
+      [58, 112].forEach(y => { g.strokeStyle = '#6A6E74'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(6, y); g.lineTo(250, y); g.stroke(); g.strokeStyle = '#3E4145'; g.lineWidth = 1; for (let x = 18; x < 250; x += 14) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + (x - 128) * 0.06, y + 9); g.stroke(); } g.beginPath(); g.moveTo(10, y + 9); g.lineTo(246, y + 9); g.stroke(); });
+      [14, 242].forEach(x => { g.strokeStyle = '#2C2E31'; g.lineWidth = 2; for (let y = 30; y < 150; y += 27) { g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + 6, y); g.stroke(); } }); });
+    t.anisotropy = 8; if (mw) { t.repeat.set(1, 0.8125); t.offset.set(0, 0.09375); } return t; };   // mikrodalga penceresi daha basık: doku esnetilmez, kırpılır
+  M.cav = phy({ color: '#B4B7BC', roughness: 0.07, map: cavTex(false) });
+  M.cav2 = phy({ color: '#A4A7AC', roughness: 0.07, map: cavTex(true) });
   M.hobUI = new THREE.MeshBasicMaterial({ color: 0x6A6A6A, transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4,
     map: glyph(256, 32, g => { g.strokeStyle = '#FFF'; g.fillStyle = '#FFF'; g.lineWidth = 2; g.font = '18px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       [28, 84, 172, 228].forEach(x => { g.beginPath(); g.arc(x, 16, 8, 0, 6.2832); g.stroke(); }); g.fillText('\u2212', 118, 16); g.fillText('+', 140, 16); g.fillRect(126, 6, 6, 2); }) });   // ocak dokunmatik şeridi
@@ -175,7 +203,6 @@ export function create(canvas, opts = {}) {
   M.oil = phy({ color: '#A8872A', roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 });
   M.cork = std({ color: '#B08A5C', roughness: 0.85 });
   M.back = new THREE.MeshBasicMaterial({ toneMapped: false, fog: false });                           // pencere dışı manzara
-  M.cav = phy({ color: '#17191C', roughness: 0.07 });                                              // fırın camının iç bölmesi
   M.ceramic = std({ color: '#ECE8E0', roughness: 0.28 });
   M.fruitA = std({ color: '#D2811C', roughness: 0.55 }); M.fruitB = std({ color: '#C4AC38', roughness: 0.5 });
   M.sky = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false });   // pencere dışı: parlak gök (HDR)
@@ -305,17 +332,20 @@ export function create(canvas, opts = {}) {
     }
   }
 
-  function oven(g, x, y, z, hh) { // ankastre fırın: tam cam kapak, kumanda paneli, saat, düğmeler, tutamak
-    const w = 0.596, h = hh || 0.595, dh = h - 0.112;
-    box(g, w, h, 0.02, M.black, x, y, z, { r: 0.003 });
-    box(g, w - 0.004, 0.1, 0.006, M.glass, x + 0.002, y + h - 0.1, z + 0.02, { r: 0.002, shadow: false });
-    box(g, 0.09, 0.022, 0.001, M.lcd, x + w / 2 - 0.045, y + h - 0.062, z + 0.0262, { shadow: false });
-    [-0.2, 0.2].forEach(dx => rod(g, 0.017, 0.02, M.steel, x + w / 2 + dx, y + h - 0.05, z + 0.036, 'z'));
-    box(g, w - 0.04, 0.004, 0.006, M.gap, x + 0.02, y + h - 0.107, z + 0.018, { shadow: false });
-    box(g, w - 0.004, dh, 0.022, M.glass, x + 0.002, y + 0.002, z + 0.02, { r: 0.003 });
-    box(g, w - 0.16, dh * 0.55, 0.001, M.cav, x + 0.08, y + dh * 0.2, z + 0.0422, { shadow: false });
-    rod(g, 0.007, w - 0.1, M.steel, x + w / 2, y + h - 0.157, z + 0.072, 'x');
-    [-1, 1].forEach(s => rod(g, 0.005, 0.03, M.steel, x + w / 2 + s * (w / 2 - 0.09), y + h - 0.157, z + 0.057, 'z'));
+  function oven(g, x, y, z, hh, mw) { // ankastre fırın / mikrodalga: tam siyah cam ön yüz, dokunmatik kumanda şeridi
+    const w = 0.596, h = hh || 0.595, band = mw ? 0.074 : 0.094, dh = h - band - 0.007, gz = z + 0.02, fz = gz + 0.022;
+    box(g, w, h, 0.02, M.black, x, y, z, { r: 0.003 });                                            // gövde çerçevesi
+    box(g, w - 0.004, band, 0.022, M.glass, x + 0.002, y + h - band, gz, { r: 0.0025 });           // kumanda camı
+    box(g, 0.34, 0.034, 0.0008, mw ? M.lcd3 : M.lcd, x + w / 2 - 0.17, y + h - band / 2 - 0.017, fz, { shadow: false });
+    if (!mw) { rod(g, 0.021, 0.012, M.steel, x + w / 2, y + h - band / 2, fz + 0.005, 'z'); rod(g, 0.0165, 0.0125, M.glass, x + w / 2, y + h - band / 2, fz + 0.005, 'z'); }   // kumanda halkası
+    box(g, w - 0.004, 0.003, 0.02, M.black, x + 0.002, y + dh + 0.003, gz, { shadow: false });        // panel ile kapak arası derz
+    box(g, w - 0.004, dh, 0.022, M.glass, x + 0.002, y + 0.002, gz, { r: 0.003 });                  // cam kapak
+    box(g, w - 0.004, 0.0035, 0.0225, M.steel, x + 0.002, y + dh - 0.0015, gz, { shadow: false });  // kapak üst kenar çıtası
+    const ww = w - (mw ? 0.2 : 0.13), wh = dh - (mw ? 0.1 : 0.2);
+    box(g, ww, wh, 0.0008, mw ? M.cav2 : M.cav, x + (w - ww) / 2, y + 0.002 + (dh - wh) * (mw ? 0.5 : 0.42), fz, { shadow: false });   // iç hacim penceresi
+    if (!mw) { const hw = w - 0.076, hy = y + dh - 0.052;                                          // yassı çubuk tutamak
+      box(g, hw, 0.013, 0.02, M.steel, x + (w - hw) / 2, hy, fz + 0.03, { r: 0.004 });
+      [-1, 1].forEach(q => box(g, 0.012, 0.011, 0.031, M.steel, x + w / 2 + q * (hw / 2 - 0.045) - 0.006, hy + 0.001, fz, { r: 0.002 })); }
   }
 
   /* bir duvar boyunca dolap dizisi; yerel x: 0..L, ön yüz +z */
@@ -339,7 +369,7 @@ export function create(canvas, opts = {}) {
       const hobI = hasHob ? Math.min(n - 1, Math.max(0, Math.floor((hx + 0.3 - bx) / w))) : -1;
       for (let i = 0; i < n; i++) {
         const x = bx + i * w;
-        if (i === hobI && c.oven && tallW < 1.5 && w >= 0.58) {                             // ocak altı ankastre fırın
+        if (i === hobI && c.oven && tallW < 1.5 && w >= 0.58 && !((c.lay === 'l' || c.lay === 'u') && x < BD - 0.03)) {   // kör köşeye fırın konmaz                             // ocak altı ankastre fırın
           const oh = 0.595, oy = PL + BH - top - oh;
           if (oy - PL > 0.05) door(g, c, x, PL, w, oy - PL, BD - 0.022, M.low, null);
           oven(g, x + (w - 0.596) / 2, oy, BD - 0.022);
@@ -405,16 +435,16 @@ export function create(canvas, opts = {}) {
       carcass(g, tx, PL, tallW, tallH - PL, BD - 0.022, tallMat);
       const fw = tallW >= 1.5 ? 0.9 : tallW, fx = o.tall === 'end' ? tx + tallW - fw : tx, ox = o.tall === 'end' ? tx : tx + fw;
       if (c.fridge === 'inox') {
-        const dz = BD - 0.022, uy = PL + 0.622, nd = fw > 0.7 ? 2 : 1, dw = (fw - 0.008 - (nd - 1) * 0.004) / nd, hz = BD + 0.05;
-        box(g, fw - 0.008, 0.616, 0.03, M.steel, fx + 0.004, PL + 0.002, dz, { r: 0.006 });                          // dondurucu çekmecesi
-        for (let k = 0; k < nd; k++) box(g, dw, 1.95 - uy, 0.03, M.steel, fx + 0.004 + k * (dw + 0.004), uy, dz, { r: 0.006 });
-        const hnd = hx0 => { rod(g, 0.011, 0.78, M.steel, hx0, 1.32, hz, 'y'); [-0.39, 0.39].forEach(d => ball(g, M.steel, 0.011, 0.011, 0.011, hx0, 1.32 + d, hz)); [-0.33, 0.33].forEach(d => rod(g, 0.007, 0.042, M.steel, hx0, 1.32 + d, hz - 0.021, 'z')); };
-        if (nd === 2) { hnd(fx + fw / 2 - 0.05); hnd(fx + fw / 2 + 0.05); } else hnd(fx + 0.06);
-        rod(g, 0.009, fw * 0.6, M.steel, fx + fw / 2, PL + 0.55, hz, 'x'); [-1, 1].forEach(q => rod(g, 0.006, 0.042, M.steel, fx + fw / 2 + q * fw * 0.26, PL + 0.55, hz - 0.021, 'z'));
-        box(g, 0.05, 0.012, 0.001, M.chrome, fx + 0.07, 1.8, dz + 0.03, { shadow: false });
-        box(g, 0.085, 0.032, 0.001, M.lcd2, fx + fw / 2 - (nd === 2 ? 0.26 : 0.04), 1.62, dz + 0.03, { shadow: false });   // sıcaklık göstergesi
+        const dz = BD - 0.022, nd = fw > 0.7 ? 2 : 1, dw = (fw - 0.008 - (nd - 1) * 0.004) / nd, fz = dz + 0.012, dt = 0.042, ly = PL + 0.002, s0 = 0.8, s1 = 0.838;
+        box(g, fw - 0.008, 1.95 - ly, 0.012, M.black, fx + 0.004, ly, dz, { shadow: false });                         // gövde ön yüzü: kapı aralıklarından görünür
+        for (let k = 0; k < nd; k++) { const x0 = fx + 0.004 + k * (dw + 0.004);                                       // düz yüzeyli kapılar: altta dondurucu, üstte soğutucu
+          box(g, dw, s0 - ly, dt, M.steel, x0, ly, fz, { r: 0.005 }); box(g, dw, 1.95 - s1, dt, M.steel, x0, s1, fz, { r: 0.005 }); }
+        box(g, fw - 0.012, s1 - s0, 0.016, M.black, fx + 0.006, s0, fz, { shadow: false });                             // gömme tutamak kanalı
+        box(g, fw - 0.016, 0.004, dt - 0.012, M.steel, fx + 0.008, s1 - 0.004, fz + 0.006, { shadow: false });        // kanalın üst tutma dudağı
+        box(g, 0.1, 0.026, 0.0008, M.lcd2, nd === 2 ? fx + fw / 2 - 0.002 - 0.14 : fx + fw - 0.17, 1.6, fz + dt, { shadow: false });   // dokunmatik sıcaklık göstergesi
+        box(g, 0.04, 0.008, 0.0008, M.chrome, fx + 0.05, 1.86, fz + dt, { shadow: false });
         for (let k = 0; k < 5; k++) box(g, fw - 0.12, 0.004, 0.003, M.gap, fx + 0.06, 0.022 + k * 0.013, BD - 0.08, { shadow: false });   // baza havalandırma ızgarası
-        [fx + 0.03, fx + fw - 0.07].forEach(q => box(g, 0.04, 0.008, 0.03, M.black, q, 1.951, dz + 0.002, { r: 0.002, shadow: false }));   // menteşe kapakları
+        [fx + 0.03, fx + fw - 0.08].forEach(q => box(g, 0.05, 0.008, 0.05, M.black, q, 1.951, dz + 0.002, { r: 0.002, shadow: false }));   // menteşe kapakları
         door(g, c, fx, 1.962, fw, tallH - 1.962, BD - 0.022, tallMat, null);
       } else {
         const half = fw > 0.7 ? fw / 2 : fw;
@@ -423,8 +453,8 @@ export function create(canvas, opts = {}) {
       }
       if (tallW >= 1.5) {
         door(g, c, ox, PL, 0.6, 0.62, BD - 0.022, tallMat, c.handle === 'yok' ? null : 'top');
-        [0.72, 1.22].forEach((y, k) => oven(g, ox + 0.002, y, BD - 0.022, k ? 0.45 : 0.5));
-        door(g, c, ox, 1.67, 0.6, tallH - 1.67, BD - 0.022, tallMat, null);
+        oven(g, ox + 0.002, 0.725, BD - 0.022, 0.595); oven(g, ox + 0.002, 1.326, BD - 0.022, 0.382, true);   // fırın + üstünde ankastre mikrodalga
+        door(g, c, ox, 1.713, 0.6, tallH - 1.713, BD - 0.022, tallMat, null);
       }
     }
     return g;

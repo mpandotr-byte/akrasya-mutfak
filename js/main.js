@@ -753,7 +753,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 3B stüdyo ---------- */
   const gl = document.getElementById('cfg3d'), zoomBox = document.getElementById('cfgZoom'), hint = document.getElementById('cfgHint'), qBadge = document.getElementById('cfgQ');
-  const STUDIO_V = '42';
+  const STUDIO_V = '44';
   const DEF_HANDLE = { modern: 'yok', japandi: 'cubuk', shaker: 'dugme', mono: 'yok' };
   const PRESET = {
     modern: { up: 'ceviz', door: 'duz', handle: 'yok', metal: 'siyah', upper: 'var' },
