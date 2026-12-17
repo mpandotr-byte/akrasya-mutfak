@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="css/style.css?v=31">
+  <link rel="stylesheet" href="css/style.css?v=36">
 
   <script type="application/ld+json">
 {
@@ -548,24 +548,31 @@
 
     <div class="cfg__grid">
       <div class="cfg__left">
-        <figure class="cfg__stage" id="cfgStage">
-          <img id="cfgA" class="is-on" src="assets/cfg/modern-yesil-beyaz.webp?v=2" alt="Mutfak tasarım stüdyosu yükleniyor" width="1600" height="900" loading="lazy" decoding="async">
-          <canvas id="cfg3d" class="cfg__gl" aria-label="Ölçülerinize göre kurulan üç boyutlu mutfak. Döndürmek için sürükleyin." hidden></canvas>
-          <span class="cfg__busy" aria-hidden="true"></span>
-          <div class="cfg__view" role="group" aria-label="Işık">
-            <button type="button" data-light="gunduz" class="is-on" aria-pressed="true">Gündüz</button>
-            <button type="button" data-light="aksam" aria-pressed="false">Akşam</button>
-          </div>
-          <span class="cfg__q" id="cfgQ" hidden><i></i><b>Render hazırlanıyor</b></span>
-          <div class="cfg__zoom" id="cfgZoom" hidden>
-            <button type="button" data-z="0.87" aria-label="Yakınlaştır">+</button>
-            <button type="button" data-z="1.15" aria-label="Uzaklaştır">−</button>
-            <button type="button" data-z="0" aria-label="Görünümü sıfırla">⟲</button>
-            <button type="button" id="cfgShot" aria-label="Görseli indir" title="Görseli indir">⤓</button>
-          </div>
-          <span class="cfg__hint" id="cfgHint" hidden>Döndürmek için sürükleyin</span>
-          <figcaption id="cfgCap" aria-live="polite">Modern Ceviz · Orman Yeşili · Beyaz Mermer</figcaption>
-        </figure>
+        <div class="cfg__preview">
+          <figure class="cfg__stage" id="cfgStage">
+            <div class="cfg__image">
+              <img id="cfgA" class="is-on" src="assets/cfg/modern-yesil-beyaz.webp?v=2" alt="Modern Ceviz stil örneği" width="1600" height="900" loading="lazy" decoding="async">
+              <canvas id="cfg3d" class="cfg__gl" aria-label="Ölçülerinize göre kurulan üç boyutlu mutfak. Döndürmek için sürükleyin." hidden></canvas>
+              <span class="cfg__busy" aria-hidden="true"></span>
+              <span class="cfg__sample">Stil örneği</span>
+              <span class="cfg__q" id="cfgQ" hidden><i></i><b>Render hazırlanıyor</b></span>
+              <span class="cfg__hint" id="cfgHint" hidden>Döndürmek için sürükleyin</span>
+            </div>
+            <div class="cfg__controls">
+              <div class="cfg__view" role="group" aria-label="Işık">
+                <button type="button" data-light="gunduz" class="is-on" aria-label="Gündüz" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Gündüz</span></button>
+                <button type="button" data-light="aksam" aria-label="Akşam" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14a9 9 0 0 1-10.6-10.6A9 9 0 1 0 20.6 14Z"/></svg><span>Akşam</span></button>
+              </div>
+              <div class="cfg__zoom" id="cfgZoom" role="group" aria-label="Görünüm araçları" hidden>
+                <button type="button" data-z="0.87" aria-label="Yakınlaştır" title="Yakınlaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+                <button type="button" data-z="1.15" aria-label="Uzaklaştır" title="Uzaklaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+                <button type="button" data-z="0" aria-label="Görünümü sıfırla" title="Görünümü sıfırla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .6 5M4 4v6h6"/></svg></button>
+                <button type="button" id="cfgShot" aria-label="Görseli indir" title="Görseli indir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></button>
+              </div>
+            </div>
+            <figcaption id="cfgCap" aria-live="polite">Modern Ceviz · Orman Yeşili · Beyaz Mermer</figcaption>
+          </figure>
+        </div>
 
         <div class="cfg__ar" id="cfgAr">
           <div class="cfg__ar-head">
@@ -601,12 +608,12 @@
         <fieldset class="cfg__grp">
           <legend><b>01</b> Stil <span id="cfgLblModel">Modern Ceviz</span></legend>
           <div class="cfg__models">
-            <label><input type="radio" name="model" value="modern" data-label="Modern Ceviz" checked><span><img src="assets/cfg/t-modern.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Modern Ceviz</b><small>Kulpsuz · ceviz üst dolap · şelale ada</small></span></label>
-            <label><input type="radio" name="model" value="japandi" data-label="Japandi Meşe"><span><img src="assets/cfg/t-japandi.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Japandi Meşe</b><small>Açık meşe · sade · ferah</small></span></label>
-            <label><input type="radio" name="model" value="shaker" data-label="Klasik Shaker"><span><img src="assets/cfg/t-shaker.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Klasik Shaker</b><small>Çerçeveli kapak · pirinç kulp</small></span></label>
-            <label><input type="radio" name="model" value="mono" data-label="Monolit"><span><img src="assets/cfg/t-mono.webp?v=2" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Monolit</b><small>Tek renk · kulpsuz · tavana kadar</small></span></label>
+            <label><input type="radio" name="model" value="modern" data-label="Modern Ceviz" checked><span><img src="assets/cfg/t-modern.webp?v=2" srcset="assets/cfg/t-modern.webp?v=2 480w, assets/cfg/modern-yesil-beyaz.webp?v=2 1600w" sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) 18vw, min(16vw, 260px)" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Modern Ceviz</b><small>Kulpsuz · ceviz üst dolap · şelale ada</small></span></label>
+            <label><input type="radio" name="model" value="japandi" data-label="Japandi Meşe"><span><img src="assets/cfg/t-japandi.webp?v=2" srcset="assets/cfg/t-japandi.webp?v=2 480w, assets/cfg/japandi-yesil-beyaz.webp?v=2 1600w" sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) 18vw, min(16vw, 260px)" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Japandi Meşe</b><small>Açık meşe · sade · ferah</small></span></label>
+            <label><input type="radio" name="model" value="shaker" data-label="Klasik Shaker"><span><img src="assets/cfg/t-shaker.webp?v=2" srcset="assets/cfg/t-shaker.webp?v=2 480w, assets/cfg/shaker-yesil-beyaz.webp?v=2 1600w" sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) 18vw, min(16vw, 260px)" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Klasik Shaker</b><small>Çerçeveli kapak · pirinç kulp</small></span></label>
+            <label><input type="radio" name="model" value="mono" data-label="Monolit"><span><img src="assets/cfg/t-mono.webp?v=2" srcset="assets/cfg/t-mono.webp?v=2 480w, assets/cfg/mono-yesil-beyaz.webp?v=2 1600w" sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) 18vw, min(16vw, 260px)" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Monolit</b><small>Tek renk · kulpsuz · tavana kadar</small></span></label>
           </div>
-          <p class="cfg__tip">Stil bir başlangıçtır; aşağıdaki her seçeneği dilediğiniz gibi değiştirebilirsiniz.</p>
+          <p class="cfg__tip">Stil görselleri örnektir. 3B önizleme, ölçülerinize ve seçimlerinize göre güncellenir.</p>
         </fieldset>
 
         <fieldset class="cfg__grp">
@@ -852,11 +859,11 @@
     <div class="qz" id="quoteWizard">
       <aside class="qz__side">
         <ol class="qz__steps" id="qzSteps">
-          <li class="is-active"><span>1</span>Ürün</li>
-          <li><span>2</span>Mekân &amp; ölçü</li>
-          <li><span>3</span>Malzeme</li>
-          <li><span>4</span>Bütçe &amp; zaman</li>
-          <li><span>5</span>İletişim</li>
+          <li class="is-active"><button type="button"><span>1</span>Ürün</button></li>
+          <li><button type="button"><span>2</span>Mekân &amp; ölçü</button></li>
+          <li><button type="button"><span>3</span>Malzeme</button></li>
+          <li><button type="button"><span>4</span>Bütçe &amp; zaman</button></li>
+          <li><button type="button"><span>5</span>İletişim</button></li>
         </ol>
         <div class="qz__summary">
           <h4>Talep özeti</h4>
@@ -869,14 +876,14 @@
         <fieldset class="qz__panel is-active" data-step="1">
           <legend>Ne yaptırmak istiyorsunuz? <small>Birden fazla seçebilirsiniz.</small></legend>
           <div class="opts opts--cards">
-            <label class="opt"><input type="checkbox" name="urun" value="Mutfak Dolabı"><span><i class="ico">▦</i>Mutfak Dolabı</span></label>
-            <label class="opt"><input type="checkbox" name="urun" value="Vestiyer"><span><i class="ico">⌂</i>Vestiyer &amp; Antre</span></label>
-            <label class="opt"><input type="checkbox" name="urun" value="Gardırop / Giyinme Odası"><span><i class="ico">▥</i>Gardırop / Giyinme Odası</span></label>
-            <label class="opt"><input type="checkbox" name="urun" value="Banyo Dolabı"><span><i class="ico">◫</i>Banyo Dolabı</span></label>
-            <label class="opt"><input type="checkbox" name="urun" value="TV / Salon Ünitesi"><span><i class="ico">▭</i>TV / Salon Ünitesi</span></label>
-            <label class="opt"><input type="checkbox" name="urun" value="Toplu Konut / Proje"><span><i class="ico">▤</i>Toplu Konut / Proje</span></label>
+            <label class="opt"><input type="checkbox" name="urun" value="Mutfak Dolabı"><span><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M7 9h58v15H7zM7 37h58v15H7z"/><path fill="none" d="M26 9v15m20-15v15M5 37h62M22 37v15m26-15v15M22 44h26M13 37v-5a3 3 0 0 1 6 0v1M51 34h10M10 52v3m52-3v3"/></svg>Mutfak Dolabı</span></label>
+            <label class="opt"><input type="checkbox" name="urun" value="Vestiyer"><span><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M7 7h23v46H7zM30 40h35v13H30z"/><path fill="none" d="M30 7h35v33M30 14h35M19 7v46m-4-23v5m8-5v5M48 14v5l-10 7h20l-10-7M47 40v13M9 53v2m53-2v2"/></svg>Vestiyer &amp; Antre</span></label>
+            <label class="opt"><input type="checkbox" name="urun" value="Gardırop / Giyinme Odası"><span><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M7 7h58v46H7z"/><path fill="none" d="M26 7v46m20-46v46M7 18h19M7 29h19M7 40h19M46 18h19M46 40h19M46 46h19M36 7v46m-4-22v5m8-5v5M10 53v2m52-2v2"/></svg>Gardırop / Giyinme Odası</span></label>
+            <label class="opt"><input type="checkbox" name="urun" value="Banyo Dolabı"><span><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M9 34h54v17H9zM25 26V16a11 11 0 0 1 22 0v10z"/><path fill="none" d="M6 34h60M36 34v17m-7-11h3m8 0h3M13 51v4m46-4v4M23 31h26l-3 3H26zM55 34v-9h-4"/></svg>Banyo Dolabı</span></label>
+            <label class="opt"><input type="checkbox" name="urun" value="TV / Salon Ünitesi"><span><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M14 8h44v25H14zM5 41h62v11H5z"/><path fill="none" d="M36 33v8m-8-4h16M23 41v11m26-11v11M23 46h26M9 52v3m54-3v3M19 19l6-6m-5 12 5-5"/></svg>TV / Salon Ünitesi</span></label>
+            <label class="opt"><input type="checkbox" name="urun" value="Toplu Konut / Proje"><span><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M6 53V18h18V7h26v19h16v27z"/><path fill="none" d="M3 53h66M24 18v35M50 26v27M32 53V42h10v11M31 15h3m6 0h3M31 24h3m6 0h3M31 33h3m6 0h3M13 26h4m-4 9h4m-4 9h4m39-9h4m-4 9h4"/></svg>Toplu Konut / Proje</span></label>
           </div>
-          <p class="err" data-err="1">Lütfen en az bir ürün seçin.</p>
+          <p class="err" role="alert" data-err="1">Lütfen en az bir ürün seçin.</p>
         </fieldset>
 
         <!-- ADIM 2 -->
@@ -895,7 +902,7 @@
           </div>
           <div class="field">
             <label class="field__lbl" for="uzunluk">Toplam dolap uzunluğu (yaklaşık) <output id="uzunlukOut">4,0 m</output></label>
-            <input type="range" id="uzunluk" name="uzunluk" min="1" max="15" step="0.5" value="4">
+            <input type="range" id="uzunluk" name="uzunluk" min="1" max="15" step="0.01" value="4">
             <div class="range__marks"><span>1 m</span><span>5 m</span><span>10 m</span><span>15 m+</span></div>
           </div>
           <div class="grid2">
@@ -921,8 +928,9 @@
           <div class="field">
             <span class="field__lbl">Kapak</span>
             <div class="opts opts--swatch">
-              <label class="opt"><input type="radio" name="kapak" value="Ahşap kaplama (ceviz/meşe)"><span><i class="swi swi--walnut"></i>Ahşap kaplama</span></label>
-              <label class="opt"><input type="radio" name="kapak" value="Mat lake"><span><i class="swi swi--green"></i>Mat lake</span></label>
+              <label class="opt"><input type="radio" name="kapak" value="Ahşap kaplama (ceviz/meşe)" data-studio="wood"><span><i class="swi swi--walnut"></i>Ahşap kaplama</span></label>
+              <label class="opt"><input type="radio" name="kapak" value="Mat lake" data-studio="mat"><span><i class="swi swi--green"></i>Mat lake</span></label>
+              <label class="opt"><input type="radio" name="kapak" value="Parlak lake" data-studio="parlak"><span><i class="swi swi--gloss"></i>Parlak lake</span></label>
               <label class="opt"><input type="radio" name="kapak" value="Akrilik / parlak"><span><i class="swi swi--sand"></i>Akrilik</span></label>
               <label class="opt"><input type="radio" name="kapak" value="Laminat / membran"><span><i class="swi swi--oak"></i>Laminat / membran</span></label>
               <label class="opt"><input type="radio" name="kapak" value="Emin değilim"><span><i class="swi swi--q">?</i>Emin değilim</span></label>
@@ -931,8 +939,10 @@
           <div class="field">
             <span class="field__lbl">Tezgah</span>
             <div class="opts opts--swatch">
-              <label class="opt"><input type="radio" name="tezgah" value="Kuvars"><span><i class="swi swi--marble"></i>Kuvars</span></label>
-              <label class="opt"><input type="radio" name="tezgah" value="Doğal mermer / granit"><span><i class="swi swi--stone"></i>Mermer / granit</span></label>
+              <label class="opt"><input type="radio" name="tezgah" value="Kuvars" data-studio="kuvars"><span><i class="swi swi--marble"></i>Kuvars</span></label>
+              <label class="opt"><input type="radio" name="tezgah" value="Doğal mermer / granit" data-studio="beyaz siyah"><span><i class="swi swi--stone"></i>Mermer / granit</span></label>
+              <label class="opt"><input type="radio" name="tezgah" value="Krem Traverten" data-studio="krem"><span><i class="swi swi--travertine"></i>Krem traverten</span></label>
+              <label class="opt"><input type="radio" name="tezgah" value="Gri Beton Görünüm" data-studio="gri"><span><i class="swi swi--concrete"></i>Beton görünüm</span></label>
               <label class="opt"><input type="radio" name="tezgah" value="Porselen"><span><i class="swi swi--porc"></i>Porselen</span></label>
               <label class="opt"><input type="radio" name="tezgah" value="Kompakt laminat"><span><i class="swi swi--anth"></i>Kompakt</span></label>
               <label class="opt"><input type="radio" name="tezgah" value="Emin değilim"><span><i class="swi swi--q">?</i>Emin değilim</span></label>
@@ -1009,7 +1019,7 @@
             <textarea id="not" name="not" rows="3" placeholder="Ölçüler, beğendiğiniz bir stil, keşif için uygun gün…"></textarea>
           </div>
           <label class="kvkk"><input type="checkbox" name="kvkk" id="kvkk" required><span>Kişisel verilerimin teklif hazırlanması amacıyla işlenmesini kabul ediyorum (<a href="#kvkk-metni" class="js-kvkk">KVKK aydınlatma metni</a>). *</span></label>
-          <p class="err" data-err="5">Lütfen ad soyad, geçerli bir telefon girin ve KVKK onayını işaretleyin.</p>
+          <p class="err" role="alert" data-err="5">Lütfen ad soyad, geçerli bir telefon girin ve KVKK onayını işaretleyin.</p>
         </fieldset>
 
         <!-- SONUÇ -->
@@ -1090,7 +1100,6 @@
         <p><a href="/banyo-dolabi/">Banyo dolabı</a> · <a href="/tv-unitesi/">TV ünitesi</a> · <a href="/toplu-konut-mutfak-dolabi/">Projeler</a></p>
         <p><a href="/mutfak-tasarim-araci/">Tasarım aracı</a> · <a href="/rehber/">Rehber</a> · <a href="/sss/">SSS</a></p>
         <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>
-        <p><a href="/izmir-mutfak-dolabi/">İzmir</a> · <a href="/foca-mutfak-dolabi/">Foça</a> · <a href="/menemen-mutfak-dolabi/">Menemen</a> · <a href="/aliaga-mutfak-dolabi/">Aliağa</a></p>
         <p><a href="/izmir-mutfak-dolabi/">İzmir</a> · <a href="/foca-mutfak-dolabi/">Foça</a> · <a href="/menemen-mutfak-dolabi/">Menemen</a> · <a href="/aliaga-mutfak-dolabi/">Aliağa</a> · <a href="/turkiye-mutfak-dolabi/">81 il</a></p>
       </div>
       <div>
@@ -1126,6 +1135,6 @@
 <div class="mbar"><a href="#teklif" class="btn btn--sand">Fiyat Teklifi Al</a></div>
 
 <script src="js/seq-player.js?v=28" defer></script>
-<script src="js/main.js?v=77" defer></script>
+<script src="js/main.js?v=81" defer></script>
 </body>
 </html>

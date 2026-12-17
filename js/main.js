@@ -448,10 +448,13 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function show(n) {
+  function show(n, navigate = true) {
     step = n;
     panels.forEach(p => p.classList.toggle('is-active', +p.dataset.step === n));
     stepLis.forEach((li, i) => {
+      const button = $('button', li);
+      if (i + 1 === n) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
       li.classList.toggle('is-active', i + 1 === n);
       li.classList.toggle('is-done', i + 1 < n);
     });
@@ -459,6 +462,12 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     next.textContent = n === TOTAL ? 'Talebi Oluştur ✓' : 'İleri →';
     now.textContent = n;
     $$('.err', form).forEach(e => e.classList.remove('is-shown'));
+    if (navigate) {
+      const legend = $('.is-active legend', form);
+      legend.tabIndex = -1;
+      legend.focus({ preventScroll: true });
+      $('#quoteWizard').scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }
 
   function validate(n) {
@@ -475,6 +484,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fail(n) {
     const e = $(`[data-err="${n}"]`, form);
     e.classList.remove('is-shown'); void e.offsetWidth; e.classList.add('is-shown');
+    e.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     return false;
   }
 
@@ -518,8 +528,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     panels.forEach(p => p.classList.remove('is-active'));
     nav.hidden = true;
     done.hidden = false;
-    stepLis.forEach(li => { li.classList.remove('is-active'); li.classList.add('is-done'); });
-    form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    stepLis.forEach(li => { $('button', li).removeAttribute('aria-current'); li.classList.remove('is-active'); li.classList.add('is-done'); });
+    $('#quoteWizard').scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   next.addEventListener('click', () => {
@@ -533,7 +543,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }));
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); next.click(); }
+    if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox],[type=radio])')) { e.preventDefault(); next.click(); }
   });
   form.addEventListener('input', updateSummary);
   form.addEventListener('change', updateSummary);
@@ -561,15 +571,20 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     e.preventDefault();
     const box = $$('input[name="urun"]', form).find(i => i.value === b.dataset.product);
     if (box) box.checked = true;
-    if (!done.hidden) { done.hidden = true; nav.hidden = false; }
-    show(1); updateSummary();
-    $('#teklif').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    openQuote();
   }));
 
-  show(1);
+  function openQuote() {
+    done.hidden = true;
+    nav.hidden = false;
+    updateSummary();
+    show(1);
+  }
+  form.addEventListener('design-selected', openQuote);
+  show(1, false);
 })();
 
-/* Mobil: teklif formu ekrandayken alttaki sabit butonlar formun üstüne binmesin */
+/* Sabit iletişim düğmeleri tasarım ve teklif seçeneklerini örtmesin. */
 (function quoteInView() {
   if (!('IntersectionObserver' in window)) return;
   const on = new Set();
@@ -753,7 +768,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 3B stüdyo ---------- */
   const gl = document.getElementById('cfg3d'), zoomBox = document.getElementById('cfgZoom'), hint = document.getElementById('cfgHint'), qBadge = document.getElementById('cfgQ');
-  const STUDIO_V = '46';
+  const STUDIO_V = '50';
   const DEF_HANDLE = { modern: 'yok', japandi: 'cubuk', shaker: 'dugme', mono: 'yok' };
   const PRESET = {
     modern: { up: 'ceviz', door: 'duz', handle: 'yok', metal: 'siyah', upper: 'var' },
@@ -784,35 +799,56 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function sync3d() {
     if (!api) return;
     clearTimeout(glTimer);
-    glTimer = setTimeout(() => { const m = measure(); if (m) api.update(cfg3(m)); }, 60);
+    glTimer = setTimeout(() => {
+      glTimer = 0;
+      const m = measure();
+      if (m) api.update(cfg3(m)).catch(previewError);
+    }, 60);
+  }
+  function previewError(error) {
+    console.error('3B önizleme güncellenemedi', error);
+    stage.classList.remove('is-busy');
+    qBadge.hidden = false;
+    qBadge.classList.remove('is-done');
+    qBadge.classList.add('is-error');
+    qBadge.querySelector('b').textContent = '3B önizleme kullanılamıyor';
+    qBadge.querySelector('i').hidden = true;
   }
   function progress(p) {
-    if (p.samples >= 1 && !stage.classList.contains('is-3d')) { stage.classList.add('is-3d'); stage.classList.remove('is-busy'); }
+    if (p.ratio >= 0.5 && !stage.classList.contains('is-3d')) { stage.classList.add('is-3d'); stage.classList.remove('is-busy'); }
+    qBadge.classList.remove('is-error');
+    qBadge.querySelector('i').hidden = false;
     qBadge.hidden = false; qBadge.classList.toggle('is-done', p.ratio >= 1);
     qBadge.querySelector('i').style.setProperty('--p', p.ratio.toFixed(3));
-    qBadge.querySelector('b').textContent = p.ratio >= 1 ? 'Render tamam' : 'Render %' + Math.round(p.ratio * 100);
+    qBadge.querySelector('b').textContent = p.ratio >= 1 ? 'Hazır' : 'Çiziliyor %' + Math.round(p.ratio * 100);
   }
   function start3d() {
-    if (!hasGL) return Promise.reject(new Error('webgl'));
+    if (!hasGL) return Promise.reject(new Error('WebGL 2'));
     if (apiP) return apiP;
     stage.classList.add('is-busy');
     apiP = import(new URL('js/studio.js?v=' + STUDIO_V, document.baseURI).href).then(mod => {
       gl.hidden = false; api = mod.create(gl); api.onProgress(progress);
       zoomBox.hidden = hint.hidden = false;
       const m = measure();
-      return (m ? api.update(cfg3(m)) : Promise.resolve()).then(() => { if (onScreen) api.start(); return api; });
+      if (onScreen) api.start();
+      return m ? api.update(cfg3(m)).then(() => api) : api;
     });
-    apiP.catch(() => { stage.classList.remove('is-busy'); gl.hidden = true; apiP = null; });
+    apiP.catch(() => {
+      if (api) apiP = Promise.resolve(api); // Sonraki seçim aynı WebGL sahnesinde yeniden denenebilir.
+      else { gl.hidden = true; apiP = null; zoomBox.hidden = hint.hidden = true; }
+    });
     return apiP;
   }
-  function setView() { start3d().catch(() => {}); } // eski bağlantılar ve asistan aracı için
+  function setView() { start3d().catch(previewError); } // eski bağlantılar ve asistan aracı için
   zoomBox.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !api) return;
     if (b.id === 'cfgShot') return shot();
-    +b.dataset.z ? api.zoom(+b.dataset.z) : api.reset();
+    if (+b.dataset.z) api.zoom(+b.dataset.z);
+    else api.reset()?.catch(previewError);
   });
   gl.addEventListener('pointerdown', () => { hint.hidden = true; }, { once: true });
   stage.querySelectorAll('[data-light]').forEach(b => b.addEventListener('click', () => {
+    if (light === b.dataset.light) return;
     light = b.dataset.light;
     stage.querySelectorAll('[data-light]').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
     sync3d();
@@ -841,7 +877,21 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     });
   }
   function download(href, name) { const a = document.createElement('a'); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-  function shot() { if (!api) return; api.snapshotAsync('image/jpeg', 0.95).then(d => d && branded(d).then(u => download(u, 'akrasya-mutfak-tasarimim.jpg'))).catch(() => {}); }
+  async function shot() {
+    const m = measure();
+    if (!api || !m) return;
+    try {
+      if (glTimer) {
+        clearTimeout(glTimer);
+        glTimer = 0;
+        await api.update(cfg3(m));
+      }
+      const image = await api.snapshotAsync('image/jpeg', 0.95);
+      if (image) download(await branded(image), 'akrasya-mutfak-tasarimim.jpg');
+    } catch (error) {
+      previewError(error);
+    }
+  }
 
   /* ---------- mutfağınızda görün: fotoğraf + tasarım -> yapay zekâ görseli ---------- */
   (function inRoom() {
@@ -956,12 +1006,19 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     e.preventDefault();
     const m = measure();
     if (!m) { const badEl = form.querySelector('[aria-invalid="true"]'); if (badEl) badEl.focus(); return; }
-    const s = state();
-    const set = (name, value) => { const i = [...q.querySelectorAll(`[name="${name}"]`)].find(x => x.value === value); if (i) i.checked = true; };
+    const set = (name, value) => {
+      const options = [...q.querySelectorAll(`input[name="${name}"]`)];
+      const match = options.find(i => i.dataset.studio ? i.dataset.studio.split(' ').includes(value) : i.value === value);
+      if (match) match.checked = true;
+      else {
+        options.forEach(i => { i.checked = false; });
+        console.warn('Teklifte eşleşmeyen seçim', name, value);
+      }
+    };
     set('urun', 'Mutfak Dolabı');
     set('yerlesim', m.ada ? 'Adalı' : { duz: 'Düz (tek duvar)', l: 'L', u: 'U', par: 'Paralel' }[m.lay]);
-    set('kapak', picked('front').dataset.wood ? 'Ahşap kaplama' : picked('finish').value === 'parlak' ? 'Parlak lake' : 'Mat lake');
-    set('tezgah', s.top === 'krem' || s.top === 'kuvars' || s.top === 'gri' ? 'Kuvars' : 'Doğal mermer / granit');
+    set('kapak', picked('front').dataset.wood ? 'wood' : picked('finish').value);
+    set('tezgah', picked('top').value);
     const note = q.querySelector('[name="not"]');
     if (note) {
       const TAG = 'Tasarım aracındaki seçimim:';
@@ -975,18 +1032,16 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       note.value = [note.value.split('\n').filter(l => !l.startsWith(TAG)).join('\n').trim(), line].filter(Boolean).join('\n');
     }
     const len = q.querySelector('#uzunluk');
-    if (len) { len.value = Math.min(+len.max, Math.max(+len.min, Math.round(m.total / 50) / 2)); len.dispatchEvent(new Event('input', { bubbles: true })); }
-    q.dispatchEvent(new Event('change', { bubbles: true }));
-    q.dispatchEvent(new Event('input', { bubbles: true }));
-    document.getElementById('teklif').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (len) { len.value = Math.min(+len.max, Math.max(+len.min, m.total / 100)); len.dispatchEvent(new Event('input', { bubbles: true })); }
+    q.dispatchEvent(new Event('design-selected'));
   });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => {
       onScreen = es[0].isIntersecting;
-      if (onScreen) { if (api) api.start(); else start3d().catch(() => {}); } else if (api) api.stop();
+      if (onScreen) { if (api) api.start(); else start3d().catch(previewError); } else if (api) api.stop();
     }, { rootMargin: '300px' }).observe(stage);
-  } else { onScreen = true; start3d().catch(() => {}); }
+  } else { onScreen = true; start3d().catch(previewError); }
   /* ---------- bağlantı ile tasarım: ?model=..&lay=..&a=..#tasarla (paylaşım ve yapay zekâ asistanları için) ---------- */
   const RADIO = ['model', 'front', 'up', 'door', 'finish', 'top', 'splash', 'lay', 'handle', 'metal', 'upper', 'fridge', 'floor', 'wall'];
   const ALIAS = { floor: { mese: 'balik' } }; // eski bağlantılar

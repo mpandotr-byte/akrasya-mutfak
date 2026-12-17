@@ -94,7 +94,7 @@ once('''        <h4>Menü</h4>
         <p><a href="/mutfak-tasarim-araci/">Tasarım aracı</a> · <a href="/rehber/">Rehber</a> · <a href="/sss/">SSS</a></p>
         <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>''')
 once('        <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>\n',
-     '        <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>\n        <p><a href="/izmir-mutfak-dolabi/">İzmir</a> · <a href="/foca-mutfak-dolabi/">Foça</a> · <a href="/menemen-mutfak-dolabi/">Menemen</a> · <a href="/aliaga-mutfak-dolabi/">Aliağa</a></p>\n')
+     '        <p><a href="/hakkimizda/">Hakkımızda</a> · <a href="/iletisim/">İletişim</a></p>\n        <p><a href="/izmir-mutfak-dolabi/">İzmir</a> · <a href="/foca-mutfak-dolabi/">Foça</a> · <a href="/menemen-mutfak-dolabi/">Menemen</a> · <a href="/aliaga-mutfak-dolabi/">Aliağa</a> · <a href="/turkiye-mutfak-dolabi/">81 il</a></p>\n')
 
 io.open(p, 'w', encoding='utf-8', newline='\n').write(s)
 print('ok, faq', len(faqs))

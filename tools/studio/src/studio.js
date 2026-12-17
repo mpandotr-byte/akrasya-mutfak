@@ -8,12 +8,13 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
+import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const BD = 0.60, BH = 0.72, PL = 0.10, WT = 0.03, CT = PL + BH + WT; // alt dolap derinlik/yükseklik, baza, tezgah
 const UD = 0.36, UY = 1.42;                                            // üst dolap derinliği ve alt kotu
-const G = 0.003;                                                       // kapak arası boşluk
+const G = 0.0045;                                                       // kapak arası boşluk
 const WOODTINT = {}, WOODGAIN = { ceviz: 1.12, mese: 1.04, siyahmese: 1.1 };   // ahşap: Poly Haven CC0 kaplama dokuları (tools/studio/ph-textures.py)
 const METAL = { siyah: ['#19191B', 0.4, 0], pirinc: ['#B08A4E', 0.26, 1], inox: ['#C4C7CA', 0.3, 1] };
 
@@ -39,9 +40,15 @@ function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) /
 
 export function create(canvas, opts = {}) {
   patchShaders();
-  const mobile = matchMedia('(max-width: 900px)').matches || matchMedia('(pointer: coarse)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const mobile = matchMedia('(max-width: 900px)').matches || touch;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+  // Panel değiştikçe CSS aynı 8:5 kareyi ölçekler. Çizim tamponunu sadece bir kere ayır.
+  // Geniş ekranda stüdyo sütunu en fazla 1088 px, telefonda ekran genişliğiyle sınırlı.
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
+  const frameWidth = Math.max(768, Math.ceil((touch ? Math.min(screen.width, 1088) : 1088) * pixelRatio / 8) * 8);
+  const frameHeight = frameWidth * 5 / 8;
+  renderer.setSize(frameWidth, frameHeight, false);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.97;   // nötr eşleme: renkler seçilen tona sadık kalır
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -77,7 +84,7 @@ export function create(canvas, opts = {}) {
   const LOBE = 1 - Math.cos(1.2), GC = 1 / (Math.PI * LOBE), RECT = { value: 1 };
   let VPL_GAIN = 2.2, PRAC_GAIN = 1.0, skyI = 0, fillPrev = 0.4, fillAcc = 0.04, portal = null, vplSeq = [], pracSeq = [], pracPrev = null;
 
-  const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.2, 45);
+  const camera = new THREE.PerspectiveCamera(33, frameWidth / frameHeight, 0.2, 45);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan = false; controls.enableZoom = false;
   controls.minPolarAngle = Math.PI * 0.26; controls.maxPolarAngle = Math.PI * 0.5; controls.rotateSpeed = 0.6;
@@ -86,11 +93,21 @@ export function create(canvas, opts = {}) {
   /* ---------- kare biriktirme: her kare hafif kaydırılmış ışık ve kamerayla çizilir, ortalaması gösterilir ---------- */
   const TARGET = opts.samples || (mobile ? 64 : 256);
   const rtOpts = { type: THREE.HalfFloatType, colorSpace: THREE.LinearSRGBColorSpace };
-  const rtFrame0 = new THREE.WebGLRenderTarget(4, 4, Object.assign({ samples: 4 }, rtOpts)), rtFrame = new THREE.WebGLRenderTarget(4, 4, Object.assign({}, rtOpts));   // çok örneklemeli hedef yalnız ilk karede; sonrakiler piksel kaydırmayla yumuşar
-  const rtAcc = new THREE.WebGLRenderTarget(4, 4, Object.assign({ depthBuffer: false }, rtOpts));
-  const rtPrev = new THREE.WebGLRenderTarget(4, 4, Object.assign({ depthBuffer: false }, rtOpts)), rtMix = new THREE.WebGLRenderTarget(4, 4, Object.assign({ depthBuffer: false }, rtOpts));
+  const rtFrame0 = new THREE.WebGLRenderTarget(frameWidth, frameHeight, Object.assign({ samples: 4 }, rtOpts)), rtFrame = new THREE.WebGLRenderTarget(frameWidth, frameHeight, Object.assign({}, rtOpts));   // çok örneklemeli hedef yalnız ilk karede; sonrakiler piksel kaydırmayla yumuşar
+  const rtAcc = new THREE.WebGLRenderTarget(frameWidth, frameHeight, Object.assign({ depthBuffer: false }, rtOpts));
+  const rtPrev = new THREE.WebGLRenderTarget(frameWidth, frameHeight, Object.assign({ depthBuffer: false }, rtOpts)), rtMix = new THREE.WebGLRenderTarget(frameWidth, frameHeight, Object.assign({ depthBuffer: false }, rtOpts));
   const FADE1 = Math.min(mobile ? 44 : 120, TARGET >> 1), FADE0 = Math.min(mobile ? 12 : 30, FADE1 >> 2);   // ilk kareler gösterilmez; sabit önizlemeden birikmiş görüntüye yumuşak geçilir (titreme olmaz)
   const blendQ = new FullScreenQuad(new THREE.MeshBasicMaterial({ map: rtFrame.texture, transparent: true, opacity: 1, depthTest: false, depthWrite: false, toneMapped: false }));
+  // Tek sabit kamera için temas gölgesini bir defa çıkar. Işık örneklerinde aynı haritayı kullan.
+  const aoScale = Math.min(1, (mobile ? 840 : 1440) / frameWidth);
+  const ao = new GTAOPass(scene, camera, Math.round(frameWidth * aoScale), Math.round(frameHeight * aoScale), null, {
+    radius: 0.19, thickness: 0.13, distanceExponent: 1.8, scale: 1.32, samples: mobile ? 30 : 50
+  }, { samples: mobile ? 24 : 36, radius: 4, radiusExponent: 1, rings: 3, depthPhi: 0.035, normalPhi: 2 });
+  ao.output = GTAOPass.OUTPUT.Off;
+  const shaded = new FullScreenQuad(new THREE.MeshBasicMaterial({
+    map: rtFrame.texture, aoMap: ao.gtaoMap, aoMapIntensity: 0.92,
+    transparent: true, depthTest: false, depthWrite: false, toneMapped: false
+  }));
   const outPass = new OutputPass(); outPass.renderToScreen = true;
   try { const om = outPass.material, k = 'gl_FragColor = texture2D( tDiffuse, vUv );'; if (om.fragmentShader.includes(k)) { om.fragmentShader = om.fragmentShader.replace(k, k + '\n\tgl_FragColor.rgb *= mix( 0.84, 1.0, 1.0 - smoothstep( 0.3, 0.92, length( vUv - 0.5 ) ) );');
     // görüntü kodlandıktan sonra: hafif kontrast eğrisi, gölgede serin / ışıkta sıcak ton, ince film greni ve renk bandı önleyici titreşim
@@ -100,9 +117,44 @@ export function create(canvas, opts = {}) {
     outPass.uniforms.uSeed = { value: new THREE.Vector2() }; outPass.uniforms.uGrain = { value: 0.011 };
     om.needsUpdate = true; } } catch (e) { /* mercek etkileri isteğe bağlı */ }
   // parlama: yalnız çok parlak yerler (pencere, LED, spot) çevresine hafif ışık taşırır
-  const rtPost = new THREE.WebGLRenderTarget(4, 4, Object.assign({ depthBuffer: false }, rtOpts));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.09, 0.7, 2.4); bloom.highPassUniforms.smoothWidth.value = 0.6;
-  function present(src) {
+  const rtPost = new THREE.WebGLRenderTarget(frameWidth, frameHeight, Object.assign({ depthBuffer: false }, rtOpts));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(frameWidth, frameHeight).multiplyScalar(mobile ? 0.5 : 1), 0.09, 0.7, 2.4); bloom.highPassUniforms.smoothWidth.value = 0.6;
+  // Yerleşim değişiminde iki ayrı mutfağı tüm kare boyunca üst üste gösterme.
+  // Malzeme ve ışık seçimlerinde her piksel aynı anda yeni tona geçer.
+  const dissolve = new FullScreenQuad(new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false, toneMapped: false,
+    uniforms: {
+      previousFrame: { value: rtPrev.texture }, nextFrame: { value: rtAcc.texture },
+      amount: { value: 0 }, sweep: { value: false }
+    },
+    vertexShader: `varying vec2 coord;
+      void main() { coord = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `varying vec2 coord;
+      uniform sampler2D previousFrame, nextFrame;
+      uniform float amount;
+      uniform bool sweep;
+      void main() {
+        float t = amount;
+        if (sweep) {
+          float x = 0.9 * coord.x + 0.1 * (1.0 - coord.y);
+          t = smoothstep(x - 0.18, x + 0.18, amount * 1.36 - 0.18);
+        }
+        vec3 a = texture2D(previousFrame, coord).rgb;
+        vec3 b = texture2D(nextFrame, coord).rgb;
+        gl_FragColor = vec4(mix(a, b, t), 1.0);
+      }`
+  }));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Son görünen karenin ışığını da sakla. Özellikle gündüz/akşam değişiminde
+  // önceki kareyi yeni pozlamayla göstermek kısa bir parlama oluşturur.
+  let displayed = null, shownNight = 0, nightTarget = 0, fade = null;
+  let layout = '', shownLayout = '';
+  function present(src, night = nightTarget) {
+    displayed = src;
+    shownNight = night;
+    renderer.toneMappingExposure = 1.04 + 0.18 * night;
+    bloom.strength = 0.09 + 0.08 * night;
+    bloom.threshold = 1.45 - night * 1.28;
     const bm = blendQ.material, ac = renderer.autoClear; renderer.autoClear = false;
     renderer.setRenderTarget(rtPost); bm.map = src.texture; bm.opacity = 1; blendQ.render(renderer);
     try { bloom.render(renderer, null, rtPost); } catch (e) { /* parlama olmadan devam */ }
@@ -117,9 +169,12 @@ export function create(canvas, opts = {}) {
   const BASE = new URL('../assets/', import.meta.url).href, loader = new THREE.TextureLoader(), TEX = new Map();
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   function tex(path, srgb) {
-    if (!TEX.has(path)) TEX.set(path, new Promise(ok => loader.load(BASE + path + '?v=9', t => {
+    if (!TEX.has(path)) TEX.set(path, new Promise((ok, reject) => loader.load(BASE + path + '?v=9', t => {
       t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; ok(t);
-    }, undefined, () => ok(null))));
+    }, undefined, () => {
+      TEX.delete(path);
+      reject(new Error('Doku yüklenemedi: ' + path));
+    })));
     return TEX.get(path);
   }
   const pbr = async n => { const [map, normalMap, roughnessMap] = await Promise.all([tex(`studio/tx/${n}-diff.webp`, true), tex(`studio/tx/${n}-nor.webp`), tex(`studio/tx/${n}-rough.webp`)]); return { map, normalMap, roughnessMap }; };
@@ -189,6 +244,8 @@ export function create(canvas, opts = {}) {
     handle: std({ color: '#19191B', roughness: 0.4, metalness: 0 }),
     ring: std({ color: '#5A5A60', roughness: 0.12 }),
     seat: std({ color: '#E3DBCB', roughness: 0.95 }),
+    bronze: std({ color: '#967350', metalness: 0.82, roughness: 0.34 }),
+    linen: std({ color: '#E3D8C4', vertexColors: true, side: THREE.DoubleSide, roughness: 1, emissive: '#FFF6E8' }),
     clay: std({ color: '#D5C9B6', roughness: 0.8 }),
     leaf: std({ color: '#4F6A43', roughness: 0.75 }),
     glow: std({ color: '#FFFFFF', emissive: '#FFE2B8', emissiveIntensity: 3 }),
@@ -248,7 +305,7 @@ export function create(canvas, opts = {}) {
   const TEXTURED = new Set([M.low, M.up, M.stone, M.splash, M.deco, M.steel]);
   const SCALE = new Map([[M.low, 1.25], [M.up, 1.25], [M.deco, 1.25], [M.stone, 2.4], [M.splash, 2.4], [M.steel, 0.5]]);
 
-  const reflRT = new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+  const reflRT = new THREE.WebGLRenderTarget(frameWidth / 2, frameHeight / 2, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
   const vcam = new THREE.PerspectiveCamera(), floorU = { tRefl: { value: reflRT.texture }, reflM: { value: new THREE.Matrix4() }, reflK: { value: 0 }, reflBlur: { value: 2.0 } };
   let floorMesh = null, reflOK = true;
   M.floor.onBeforeCompile = sh => {
@@ -286,7 +343,7 @@ export function create(canvas, opts = {}) {
     const g = r > 0.0004 ? new RoundedBoxGeometry(w, h, d, 2, r) : new THREE.BoxGeometry(w, h, d);
     if (TEXTURED.has(mat)) { const st = mat === M.stone || mat === M.splash; boxUV(g, o.sc || SCALE.get(mat), st ? x + w / 2 : rnd() * 3, st ? y * 0.6 + z + d / 2 : rnd() * 3 + y + h / 2, st ? z + d / 2 + y * 0.6 : rnd() * 3); }
     if (mat === M.low || mat === M.up) { // her parça biraz farklı ton alır: gerçek kaplamada iki kapak birebir aynı olmaz
-      const f = 1 + (rndTone() - 0.5) * 2 * (TONE.get(mat) || 0), n = g.attributes.position.count, col = new Float32Array(n * 3).fill(f);
+      const f = (o.tone || 1) * (1 + (rndTone() - 0.5) * 2 * (TONE.get(mat) || 0)), n = g.attributes.position.count, col = new Float32Array(n * 3).fill(f);
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     }
     const m = new THREE.Mesh(g, mat); m.position.set(x + w / 2, y + h / 2, z + d / 2);
@@ -298,6 +355,33 @@ export function create(canvas, opts = {}) {
     m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
   }
   function ball(parent, mat, sx, sy, sz, x, y, z) { const m = new THREE.Mesh(sph, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; }
+
+  const vaseG = lathe([[0, 0], [0.069, 0], [0.073, 0.01], [0.052, 0.075], [0.094, 0.117], [0.096, 0.132], [0.057, 0.17], [0.043, 0.19], [0.045, 0.223], [0.04, 0.223], [0.035, 0.182]]);
+  const leafG = new THREE.SphereGeometry(1, 7, 5);
+  function branches(g, x, y, z) {
+    const vase = new THREE.Mesh(vaseG, M.clay);
+    vase.position.set(x, y, z);
+    vase.castShadow = vase.receiveShadow = true;
+    g.add(vase);
+    const noise = rng(822);
+    for (let i = -2; i <= 2; i++) {
+      const length = 0.26 + noise() * 0.11 - Math.abs(i) * 0.028;
+      const twig = new THREE.Group();
+      twig.position.set(x, y + 0.18, z);
+      twig.rotation.set((noise() - 0.5) * 0.48, 0, i * 0.32);
+      g.add(twig);
+      rod(twig, 0.002, length, M.leaf, 0, length / 2, 0, 'y');
+      for (let j = 0; j < 10; j++) {
+        const leaf = new THREE.Mesh(leafG, M.leaf);
+        const a = j * 2.4 + i, l = 0.026 + noise() * 0.02;
+        leaf.scale.set(0.011, l, 0.002);
+        leaf.rotation.set(0, a, -0.94, 'YXZ');
+        leaf.position.set(l * 0.77 * Math.cos(a), length * (0.41 + j * 0.069) + l * 0.52, -l * 0.77 * Math.sin(a));
+        leaf.castShadow = leaf.receiveShadow = true;
+        twig.add(leaf);
+      }
+    }
+  }
 
   /* gövde: kapakların arkasında koyu derz bırakır */
   function carcass(g, x, y, w, h, d, mat) {
@@ -348,9 +432,9 @@ export function create(canvas, opts = {}) {
   function door(g, c, x, y, w, h, z, mat, handleAt) {
     const T = 0.019;
     if (c.door === 'shaker' && w > 0.2 && h > 0.2) { // çerçeveli kapak: tabla içeride, çerçeve önde
-      const f = Math.min(0.068, w * 0.22), t = 0.007;
-      box(g, w - G, h - G, T - t, mat, x + G / 2, y + G / 2, z, { r: 0.001 });
-      const zz = z + T - t, o = { r: 0.0012, shadow: false };
+      const f = Math.min(0.074, w * 0.22), t = 0.010;
+      box(g, w - G, h - G, T - t, mat, x + G / 2, y + G / 2, z, { r: 0.001, tone: 0.83 });
+      const zz = z + T - t, o = { r: 0.0025 };
       box(g, w - G, f, t, mat, x + G / 2, y + G / 2, zz, o); box(g, w - G, f, t, mat, x + G / 2, y + h - f - G / 2, zz, o);
       box(g, f, h - G - f * 2, t, mat, x + G / 2, y + f + G / 2, zz, o); box(g, f, h - G - f * 2, t, mat, x + w - f - G / 2, y + f + G / 2, zz, o);
     } else box(g, w - G, h - G, T, mat, x + G / 2, y + G / 2, z, { r: 0.0026 });
@@ -358,8 +442,8 @@ export function create(canvas, opts = {}) {
     const hm = M.handle, zz = z + T + 0.028;
     const horiz = handleAt === 'top' || handleAt === 'mid';
     const hx = handleAt === 'left' ? x + 0.045 : handleAt === 'right' ? x + w - 0.045 : x + w / 2;
-    const hy = handleAt === 'top' ? y + h - 0.05 : handleAt === 'low' ? y + 0.3 : y + h / 2;
-    const cy = horiz ? hy : (handleAt === 'low' ? hy : y + h / 2);
+    const hy = handleAt === 'top' ? y + h - 0.04 : handleAt === 'low' ? y + Math.min(h / 2, c.handle === 'dugme' ? 0.044 : 0.19) : y + h / 2;
+    const cy = hy;
     if (c.handle === 'dugme') { ball(g, hm, 0.015, 0.015, 0.011, hx, cy, zz); rod(g, 0.0055, 0.028, hm, hx, cy, zz - 0.014, 'z'); }
     else {
       const len = horiz ? Math.min(0.32, w * 0.55) : Math.min(0.42, h * 0.32);
@@ -387,44 +471,82 @@ export function create(canvas, opts = {}) {
   /* bir duvar boyunca dolap dizisi; yerel x: 0..L, ön yüz +z */
   function run(c, L, o, lights) {
     const g = new THREE.Group(); if (L <= 0.05) return g;
+    // Köşede tezgâh duvara kadar uzanır, kapaklar ve cihazlar yan sıranın önünden başlar.
+    const left = o.cornerL ? BD + 0.04 : 0, right = o.cornerR ? BD + 0.04 : 0;
+    const clear = L - left - right;
+    if (clear <= 0.05) {
+      box(g, L, PL + BH, BD, M.low, 0, 0, 0);
+      slab(g, 0, L, 0, BD + 0.02, PL + BH, null);
+      return g;
+    }
     const wantTall = o.tall && c.fridge !== 'yok';
-    const tallW = wantTall ? (L >= 3.4 && c.oven ? 1.5 : L >= 2.0 ? (c.fridge === 'inox' ? 0.9 : 0.6) : 0) : 0;
-    const topY = c.upper === 'tavan' ? c.h - 0.02 : 2.16, tallH = Math.min(c.h - 0.02, topY);
-    const tx = o.tall === 'end' ? L - tallW : 0, bx = o.tall === 'start' ? tallW : 0, bl = L - tallW;
-    const tallMat = c.up.wood ? M.up : M.low;
+    const tallW = wantTall ? (clear >= 3.4 && c.oven ? 1.5 : clear >= 2.0 ? (c.fridge === 'inox' ? 0.9 : 0.6) : 0) : 0;
+    const tallH = Math.min(3, c.h) - 0.02;
+    const topY = c.upper === 'tavan' ? tallH : Math.min(tallH, 2.33);
+    const tx = o.tall === 'end' ? L - tallW : 0, bx = o.tall === 'start' ? tallW : left, bl = clear - tallW;
+    for (const start of [left ? 0 : null, right ? L - right : null]) {
+      if (start === null) continue;
+      box(g, BD + 0.04, PL + BH, BD - 0.004, M.low, start, 0, 0);
+      slab(g, start, start + BD + 0.04, 0, BD + 0.02, PL + BH, null);
+    }
+    if (c.upper === 'var' && !o.low && topY < tallH) {
+      // Üst modüllerin bitişinde geriye çekilmiş alçı alın ve gölge derzi.
+      const end = o.tall === 'end' ? L - tallW : L;
+      const start = o.tall === 'start' ? tallW : 0;
+      const extension = BD + 0.02 - UD;
+      const sx = o.upExt === 'start' ? start - extension : start;
+      const ex = o.upExt === 'end' ? end + extension : end;
+      box(g, ex - sx, c.h - topY - 0.018, UD - 0.01, M.wall, sx, topY + 0.018, 0);
+      box(g, ex - sx, 0.018, UD - 0.018, M.gap, sx, topY, 0);
+    }
+    const tallMat = c.upper === 'var' || c.upper === 'tavan' ? M.up : M.low;
     if (bl > 0.05) {
       box(g, bl, PL, BD - 0.08, plinthMat || M.plinth, bx, 0, 0);
       const hasSink = !!o.sink && bl >= 0.9, hasHob = hasSink && bl >= 1.75, SW = 0.5, SZ0 = 0.13, SZ1 = 0.5, SDp = 0.19;
-      const sx = hasHob ? bx + bl * (o.tall === 'start' ? 0.28 : 0.72) - 0.25 : bx + bl / 2 - 0.25, hx = bx + bl * (o.tall === 'start' ? 0.68 : 0.3) - 0.3;
+      const underOven = hasHob && c.oven && tallW < 1.5;
+      const n = Math.max(1, underOven ? Math.floor(bl / 0.6) : Math.round(bl / 0.6)), w = bl / n, top = c.handle === 'yok' ? 0.028 : 0;
+      const tallLeft = o.tall === 'start';
+      const sx = bx + bl * (hasHob ? (tallLeft ? 0.28 : 0.72) : 0.5) - SW / 2;
+      const hobRatio = tallLeft ? 0.68 : 0.3;
+      const hobI = Math.floor(n * hobRatio);
+      // Tezgâh altı fırın, ocak ve davlumbaz aynı eksende olmalı.
+      const hx = bx + (underOven ? (hobI + 0.5) * w : bl * hobRatio) - 0.3;
       if (hasSink) {
         carcass(g, bx, PL, sx - bx, BH, BD - 0.022, M.low); carcass(g, sx + SW, PL, bx + bl - sx - SW, BH, BD - 0.022, M.low);
         box(g, SW, BH - SDp - 0.01, BD - 0.03, M.gap, sx, PL, 0);
       } else carcass(g, bx, PL, bl, BH, BD - 0.022, M.low);
-      const n = Math.max(1, Math.round(bl / 0.6)), w = bl / n, top = c.handle === 'yok' ? 0.028 : 0;
-      if (top) box(g, bl, top, 0.012, M.plinth, bx, PL + BH - top, BD - 0.034, { shadow: false }); // kulpsuz kanal
-      const hobI = hasHob ? Math.min(n - 1, Math.max(0, Math.floor((hx + 0.3 - bx) / w))) : -1;
+      if (top) box(g, bl, top, 0.012, c.model === 'mono' ? M.black : M.bronze, bx, PL + BH - top, BD - 0.022, { shadow: false }); // kulpsuz kanal
       for (let i = 0; i < n; i++) {
         const x = bx + i * w;
-        if (i === hobI && c.oven && tallW < 1.5 && w >= 0.58 && !((c.lay === 'l' || c.lay === 'u') && x < BD - 0.03)) {   // kör köşeye fırın konmaz                             // ocak altı ankastre fırın
+        if (i === hobI && underOven) {
           const oh = 0.595, oy = PL + BH - top - oh;
           if (oy - PL > 0.05) door(g, c, x, PL, w, oy - PL, BD - 0.022, M.low, null);
+          const filler = (w - 0.596) / 2;
+          if (filler > 0.005) {
+            for (const fx of [x, x + w - filler]) box(g, filler - 0.002, oh, 0.019, M.low, fx + 0.001, oy, BD - 0.022);
+          }
           oven(g, x + (w - 0.596) / 2, oy, BD - 0.022);
-        } else if (i % 3 === 1) { const hs = [0.14, (BH - top - 0.14) / 2, (BH - top - 0.14) / 2]; let y = PL + BH - top;
+        } else if (i % 3 === 1 && !(hasSink && x < sx + SW && x + w > sx)) { const hs = [0.14, (BH - top - 0.14) / 2, (BH - top - 0.14) / 2]; let y = PL + BH - top;
           hs.forEach(hh => { y -= hh; door(g, c, x, y, w, hh, BD - 0.022, M.low, c.handle === 'dugme' ? 'mid' : 'top'); }); }
         else door(g, c, x, PL, w, BH - top, BD - 0.022, M.low, 'top');
       }
-      const sr = { r: 0.003 };
+      // Tezgâh ve duvar kaplaması, yan sıranın köşede bıraktığı boşluğu örter.
+      const splashX = bx - left, splashW = bl + left + right;
       if (hasSink) {                                                                        // tezgah (evye boşluklu)
         slab(g, bx, bx + bl, 0, BD + 0.02, PL + BH, { x0: sx + 0.012, x1: sx + SW - 0.012, z0: SZ0 + 0.012, z1: SZ1 - 0.012, r: 0.03 });
         basin(g, sx + 0.004, sx + SW - 0.004, SZ0 + 0.004, SZ1 - 0.004, PL + BH + 0.001, SDp - WT);
       } else slab(g, bx, bx + bl, 0, BD + 0.02, PL + BH, null);
       const hasUp = (c.upper === 'var' || c.upper === 'tavan') && !o.low, shelf = c.upper === 'raf' && !o.low;
-      const bsTop = hasUp ? UY : shelf ? UY + 0.42 : CT + (c.splash === 'boya' ? 0.1 : 0.6);
+      const bsTop = c.splash === 'boya' ? CT + 0.1 : hasUp ? UY : shelf ? UY + 0.42 : CT + 0.6;
       if (o.low) box(g, bl, PL + BH, 0.018, M.low, bx, 0, -0.018, { r: 0.0015 });           // serbest duran sıra: bitmiş arka pano
-      else box(g, bl, bsTop - CT, 0.012, c.splash === 'boya' ? M.stone : M.splash, bx, CT, 0, { shadow: false, sc: c.splash === 'fayans' ? 0.4 : undefined });
+      else box(g, splashW, bsTop - CT, 0.012, c.splash === 'boya' ? M.stone : M.splash, splashX, CT, 0, { shadow: false, sc: c.splash === 'fayans' ? 0.4 : undefined });
       if (hasUp) {                                                                          // üst dolaplar
-        const uh = topY - UY, E = BD - UD, eS = o.upExt === 'start' && bx === 0 ? E : 0, eE = o.upExt === 'end' && o.tall !== 'end' ? E : 0;
-        const ux = bx - eS, ul = bl + eS + eE, un = Math.max(1, Math.round(ul / 0.6)), uw = ul / un;
+        const uh = topY - UY, E = BD + 0.02 - UD, eS = o.upExt === 'start' && bx === 0 ? E : 0, eE = o.upExt === 'end' && o.tall !== 'end' ? E : 0;
+        const cornerL = left ? UD + 0.04 : 0, cornerR = right ? UD + 0.04 : 0;
+        const ux = bx - eS - left + cornerL, ul = bl + eS + eE + left + right - cornerL - cornerR;
+        const un = Math.max(1, Math.round(ul / 0.6)), uw = ul / un;
+        if (cornerL) box(g, cornerL, uh, UD - 0.005, M.up, 0, UY, 0);
+        if (cornerR) box(g, cornerR, uh, UD - 0.005, M.up, L - cornerR, UY, 0);
         carcass(g, ux, UY, ul, uh, UD - 0.02, M.up);
         const split = uh > 1.05 ? 0.72 : 0;                                                  // tavana kadar: iki sıra kapak
         for (let i = 0; i < un; i++) {
@@ -433,9 +555,9 @@ export function create(canvas, opts = {}) {
         }
         box(g, ul, 0.028, 0.018, M.up, ux, UY - 0.028, UD - 0.04, { r: 0.001 });                   // ışık perdesi
         box(g, bl - 0.04, 0.005, 0.016, M.glow, bx + 0.02, UY - 0.006, UD - 0.09, { shadow: false }); // dolap altı LED
-        if (lights) lights.push({ g, w: Math.min(bl - 0.1, 3.2), x: bx + bl / 2, y: UY - 0.012, z: UD - 0.08 });
+        if (lights && bl > 0.15) lights.push({ g, w: Math.min(bl - 0.1, 3.2), x: bx + bl / 2, y: UY - 0.012, z: UD - 0.08 });
       }
-      if (shelf) [UY, UY + 0.38].forEach(y => {                                             // açık raflar
+      if (shelf && bl >= 0.55) [UY, UY + 0.38].forEach(y => {                                             // açık raflar
         box(g, bl - 0.3, 0.035, 0.24, M.deco, bx + 0.15, y, 0.012, { r: 0.002 });
         const k = Math.max(2, Math.round(bl / 0.7));
         for (let i = 0; i < k; i++) { const px = bx + 0.3 + (bl - 0.6) * (i + 0.5) / k + (rnd() - 0.5) * 0.12; if (rnd() > 0.45) { const hh = 0.1 + rnd() * 0.08; rod(g, 0.045 + rnd() * 0.02, hh, i % 2 ? M.clay : M.seat, px, y + 0.035 + hh / 2, 0.13, 'y'); } else ball(g, M.clay, 0.07, 0.035, 0.07, px, y + 0.07, 0.13); }
@@ -451,20 +573,28 @@ export function create(canvas, opts = {}) {
             box(g, 0.48, 0.003, 0.24, M.black, hx + 0.06, UY - 0.038, 0.05, { shadow: false });           // filtre paneli
             for (let k = 0; k < 5; k++) box(g, 0.42, 0.002, 0.012, M.gap, hx + 0.09, UY - 0.0395, 0.075 + k * 0.042, { shadow: false }); }
           else if (!shelf) { box(g, 0.7, 0.06, 0.45, M.steel, hx - 0.05, 1.62, 0.012, { r: 0.004 }); box(g, 0.6, 0.003, 0.34, M.black, hx, 1.617, 0.06, { shadow: false }); [0.26, 0.3, 0.34].forEach(q => rod(g, 0.006, 0.003, M.chrome, hx + q, 1.65, 0.4635, 'z')); box(g, 0.26, Math.max(0.1, c.h - 1.68 - 0.02), 0.24, M.steel, hx + 0.17, 1.68, 0.012, { r: 0.003 }); }
-          const vx = (sx + hx) / 2 + 0.3;                                                    // vazo ve kesme tahtası
-          rod(g, 0.05, 0.16, M.clay, vx, CT + 0.08, 0.2, 'y'); ball(g, M.clay, 0.07, 0.06, 0.07, vx, CT + 0.2, 0.2);
-          [[-0.05, 0.32, 0.5], [0.06, 0.4, -0.3], [0, 0.46, 0.15]].forEach(p => { const st = rod(g, 0.004, p[1], M.leaf, vx + p[0], CT + 0.24 + p[1] / 2, 0.2, 'y'); st.rotation.z = p[2]; });
-          const cb = box(g, 0.24, 0.34, 0.02, M.deco, bx + bl - 0.5, CT, 0.03, { r: 0.004 }); cb.rotation.x = -0.12;
-          const free = (a, b) => (b < sx - 0.04 || a > sx + SW + 0.04) && (b < hx - 0.04 || a > hx + 0.64) && (b < vx - 0.1 || a > vx + 0.1) && a > bx + 0.05 && b < bx + bl - 0.05;
+          const vx = (sx + hx + (sx < hx ? SW : 0.6)) / 2;
+          const hasVase = (!c.ada || c.il < 1.8) && Math.abs(hx + 0.3 - sx - SW / 2) > 0.83;
+          if (hasVase) branches(g, vx, CT, 0.19);
+          const free = (a, b) => (b < sx - 0.04 || a > sx + SW + 0.04) && (b < hx - 0.04 || a > hx + 0.64) && (!hasVase || b < vx - 0.12 || a > vx + 0.12) && a > bx + 0.02 && b < bx + bl - 0.02;
+          const cbx = bx + bl - 0.31;
+          if (free(cbx, cbx + 0.24)) {
+            const cb = box(g, 0.24, 0.34, 0.02, M.deco, cbx, CT, 0.038, { r: 0.004 });
+            cb.rotation.x = -0.12;
+          }
           const put = (geo, mat, px, pz, k) => { const m = new THREE.Mesh(geo, mat); m.position.set(px, CT + 0.0004, pz); if (k) m.scale.setScalar(k); m.rotation.y = rnd() * 6.28; m.castShadow = m.receiveShadow = true; g.add(m); return m; };
           const gx = bx + bl - 0.74;                                                         // şişeler, kavanoz, fincan: tahtanın yanında
           if (free(gx - 0.16, gx + 0.08)) { put(bottleG, M.bottle, gx, 0.14); put(bottleG, M.oil, gx - 0.085, 0.19, 0.82); rod(g, 0.0125, 0.02, M.cork, gx, CT + 0.31, 0.14, 'y'); rod(g, 0.0105, 0.018, M.cork, gx - 0.085, CT + 0.256, 0.19, 'y'); put(jarG, M.ceramic, gx + 0.02, 0.27, 0.9); }
           const kx = vx - 0.24; if (free(kx - 0.05, kx + 0.05)) put(cupG, M.ceramic, kx, 0.22);
           if (!o.low) { const sy = CT + 0.16 < bsTop ? 0.012 : 0;                             // prizler
             [bx + bl * 0.1, bx + bl - 0.2].forEach(px => { if (!free(px - 0.02, px + 0.1) || (px + 0.1 > gx - 0.2 && px < bx + bl - 0.2)) return;
-              box(g, 0.082, 0.082, 0.008, M.trim, px, CT + 0.16, sy, { r: 0.004, shadow: false }); rod(g, 0.019, 0.002, M.gap, px + 0.041, CT + 0.201, sy + 0.0085, 'z').castShadow = false; }); }
+              box(g, 0.082, 0.082, 0.008, M.trim, px, CT + 0.16, sy, { r: 0.004, shadow: false }); for (const dx of [0.031, 0.051]) rod(g, 0.003, 0.002, M.gap, px + dx, CT + 0.201, sy + 0.0085, 'z').castShadow = false; }); }
         }
       }
+    }
+    if (tallW && c.upper !== 'yok' && c.upper !== 'raf') {
+      const panelX = o.tall === 'end' ? tx - 0.018 : tx + tallW;
+      box(g, 0.018, tallH - CT, BD, tallMat, panelX, CT, 0, { r: 0.002 });
     }
     if (tallW) {                                                                            // boy dolaplar: buzdolabı + fırın kolonu
       box(g, tallW, PL, BD - 0.08, c.fridge === 'inox' && tallW < 1.5 ? M.plinth : plinthMat || M.plinth, tx, 0, 0);
@@ -481,6 +611,13 @@ export function create(canvas, opts = {}) {
         box(g, 0.04, 0.008, 0.0008, M.chrome, fx + 0.05, 1.86, fz + dt, { shadow: false });
         for (let k = 0; k < 5; k++) box(g, fw - 0.12, 0.004, 0.003, M.gap, fx + 0.06, 0.022 + k * 0.013, BD - 0.08, { shadow: false });   // baza havalandırma ızgarası
         [fx + 0.03, fx + fw - 0.08].forEach(q => box(g, 0.05, 0.008, 0.05, M.black, q, 1.951, dz + 0.002, { r: 0.002, shadow: false }));   // menteşe kapakları
+        // Değişken ortamı yansıtan fırçalı tutamaklar ve gerçek bağlantı ayakları.
+        for (let k = 0; k < nd; k++) {
+          const px = fx + (nd === 1 ? fw - 0.05 : fw / 2 + (k ? 0.038 : -0.038));
+          const z = fz + dt;
+          rod(g, 0.012, 0.83, M.chrome, px, 1.39, z + 0.042, 'y');
+          for (const y of [1.015, 1.765]) rod(g, 0.009, 0.042, M.steel, px, y, z + 0.021, 'z');
+        }
         door(g, c, fx, 1.962, fw, tallH - 1.962, BD - 0.022, tallMat, null);
       } else {
         const half = fw > 0.7 ? fw / 2 : fw;
@@ -491,38 +628,76 @@ export function create(canvas, opts = {}) {
         door(g, c, ox, PL, 0.6, 0.62, BD - 0.022, tallMat, c.handle === 'yok' ? null : 'top');
         oven(g, ox + 0.002, 0.725, BD - 0.022, 0.595); oven(g, ox + 0.002, 1.326, BD - 0.022, 0.382, true);   // fırın + üstünde ankastre mikrodalga
         door(g, c, ox, 1.713, 0.6, tallH - 1.713, BD - 0.022, tallMat, null);
+        if (c.model === 'modern' && c.door === 'duz' && c.up.wood && tallMat === M.up) {
+          // Modern Ceviz örneğindeki düşey yivleri fırın kolonunun üst kapağında sürdür.
+          for (let k = 0; k < 24; k++) {
+            box(g, 0.019, tallH - 1.721, 0.01, tallMat, ox + 0.003 + 0.025 * k, 1.717, BD - 0.003, { r: 0.002 });
+          }
+        }
       }
     }
     return g;
   }
 
+  // Ön ayaklar taşın altında, sırtlık tezgâhın önünde kalır.
+  function stool(g, model, x, z) {
+    const frame = model === 'japandi' || model === 'shaker' ? M.deco : model === 'mono' ? M.black : M.bronze;
+    const fabric = model === 'mono' ? M.black : M.seat;
+    const r = frame === M.deco ? 0.017 : 0.011;
+    box(g, 0.394, 0.026, 0.354, frame, x - 0.197, 0.594, z - 0.177, { r: 0.01 });
+    box(g, 0.41, 0.065, 0.38, fabric, x - 0.205, 0.62, z - 0.19, { r: 0.029 });
+    for (const side of [-1, 1]) {
+      for (const end of [-1, 1]) {
+        const rear = end > 0, height = rear ? 0.91 : 0.604;
+        const leg = rod(g, r, height + 0.002, frame, x + side * 0.16, height / 2, z + (rear ? 0.174 : -0.15), 'y');
+        leg.rotation.z = side * 0.055;
+        leg.rotation.x = -end * 0.04;
+      }
+      rod(g, 0.008, 0.344, frame, x + side * 0.17, 0.22, z + 0.012, 'z');
+      rod(g, 0.009, 0.345, frame, x, 0.22, z + (side > 0 ? 0.183 : -0.154), 'x');
+    }
+    const pad = box(g, 0.424, 0.192, 0.068, fabric, x - 0.212, 0.798, z + 0.111, { r: 0.03 });
+    pad.rotation.x = 0.11;
+  }
+
   function island(c, lights) {
     const g = new THREE.Group(), L = c.il, D = c.id, fall = c.model === 'modern' || c.model === 'mono';
-    const seatL = L >= 2.0 ? Math.min(1.1, L * 0.38) : 0, bodyL = L - seatL - (fall ? 0.03 : 0), x0 = fall ? 0.03 : 0;
+    const seatL = L >= 2.0 ? Math.min(1.16, L * 0.435) : 0, bodyL = L - seatL - (fall ? 0.06 : 0), x0 = fall ? 0.03 : 0;
     box(g, bodyL - 0.06, PL, D - 0.16, plinthMat || M.plinth, x0 + 0.03, 0, 0.08);
     box(g, bodyL, BH, D - 0.044, M.low, x0, PL, 0.02); box(g, bodyL - 0.03, BH - 0.004, 0.004, M.gap, x0 + 0.015, PL + 0.002, D - 0.024, { shadow: false });
-    const n = Math.max(1, Math.round(bodyL / 0.9)), w = bodyL / n, top = c.handle === 'yok' ? 0.028 : 0;
-    if (top) box(g, bodyL, top, 0.012, M.plinth, x0, PL + BH - top, D - 0.032, { shadow: false });
-    for (let i = 0; i < n; i++) [0, 1].forEach(r => { const hh = (BH - top) / 2; door(g, c, x0 + i * w, PL + r * hh, w, hh, D - 0.02, M.low, 'top'); });
+    const n = Math.max(1, Math.round(bodyL / 0.68)), w = bodyL / n, channel = c.handle === 'yok' ? 0.026 : 0;
+    const hh = BH / 2 - channel;
+    for (let row = 0; row < 2; row++) {
+      const y = PL + row * BH / 2;
+      if (channel) box(g, bodyL, channel, 0.008, c.model === 'mono' ? M.black : M.bronze, x0, y + hh, D - 0.019, { shadow: false });
+      for (let i = 0; i < n; i++) door(g, c, x0 + i * w, y, w, hh, D - 0.02, M.low, c.handle === 'dugme' ? 'mid' : 'top');
+    }
     const over = fall ? 0 : 0.03;
     box(g, L + over * 2, WT, D + 0.04, M.stone, -over, PL + BH, -0.02, { r: 0.003 });
     if (fall) { box(g, 0.03, PL + BH, D + 0.04, M.stone, 0, 0, -0.02, { r: 0.002 }); box(g, 0.03, PL + BH, D + 0.04, M.stone, L - 0.03, 0, -0.02, { r: 0.002 }); }
-    if (seatL) { // tabureler
-      const k = seatL > 0.95 ? 2 : 1, woodSeat = c.model === 'japandi' || c.model === 'shaker', sm = c.model === 'mono' ? M.black : M.seat;
-      for (let i = 0; i < k; i++) {
-        const sx = x0 + bodyL + seatL * (i + 0.5) / k, sz = D - 0.08;
-        if (woodSeat) box(g, 0.36, 0.03, 0.36, M.deco, sx - 0.18, 0.63, sz - 0.18, { r: 0.012 }); else rod(g, 0.185, 0.025, M.black, sx, 0.645, sz, 'y');
-        ball(g, sm, 0.175, 0.03, 0.175, sx, 0.668, sz);
-        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(p => { const lg = rod(g, 0.011, 0.645, M.black, sx + p[0] * 0.14, 0.3225, sz + p[1] * 0.14, 'y'); lg.rotation.z = -p[0] * 0.05; lg.rotation.x = p[1] * 0.05; });
-        const fr = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.006, 10, 44), M.black); fr.rotation.x = Math.PI / 2; fr.position.set(sx, 0.24, sz); fr.castShadow = true; g.add(fr);
-      }
+    if (seatL) {
+      if (!fall) box(g, 0.04, CT - WT, D - 0.18, M.low, L - 0.05, 0, 0.04, { r: 0.002 });
+      box(g, seatL - (fall ? 0 : 0.05), CT - WT, 0.02, M.low, x0 + bodyL, 0, 0.02);
+      const count = seatL >= 1.01 ? 2 : 1;
+      for (let i = 0; i < count; i++) stool(g, c.model, x0 + bodyL + seatL * (i + 0.5) / count, D - 0.044);
     }
-    { const bx0 = L * 0.3, bz0 = D * 0.45, by0 = CT + 0.0005;                                          // seramik kâse ve meyveler
+    { const bx0 = L * (L >= 1.8 ? 0.75 : 0.3), bz0 = D * 0.45, by0 = CT + 0.0005;                                          // seramik kâse ve meyveler
       const bw = new THREE.Mesh(bowlG, c.model === 'mono' ? M.clay : M.ceramic); bw.position.set(bx0, by0, bz0); bw.castShadow = bw.receiveShadow = true; g.add(bw);
       [[0, 0.05, 0, 0.04, 0], [0.068, 0.062, 0.012, 0.037, 1], [-0.058, 0.06, 0.04, 0.036, 1], [-0.012, 0.064, -0.07, 0.038, 0], [0.03, 0.105, -0.01, 0.036, 1]].forEach(f => { const m = ball(g, f[4] ? M.fruitB : M.fruitA, f[3], f[3] * 0.94, f[3], bx0 + f[0], by0 + f[1], bz0 + f[2]); m.receiveShadow = true; }); }
+    if (L >= 1.8) branches(g, L * 0.23, CT, D * 0.46);
     // sarkıt
-    const py = Math.min(c.h - 0.5, 1.75), cx = L / 2, cz = D / 2;
-    if (c.model === 'japandi') { ball(g, M.paper, 0.17, 0.17, 0.17, cx, py + 0.22, cz); rod(g, 0.003, c.h - py - 0.39, M.black, cx, (c.h + py + 0.39) / 2, cz, 'y'); }
+    const py = Math.min(c.h - 0.5, 1.80), cx = L / 2, cz = D / 2;
+    if (c.model === 'japandi') {
+      // Kâğıt fenerin halkalarına kabartı ver.
+      const ribs = Array.from({ length: 81 }, (_, i) => {
+        const a = Math.PI * (i / 80 - 0.5);
+        return [Math.cos(a) * (i % 2 ? 0.181 : 0.178), Math.sin(a) * 0.166];
+      });
+      const lamp = new THREE.Mesh(lathe(ribs, 40), M.paper);
+      lamp.position.set(cx, py + 0.22, cz);
+      g.add(lamp);
+      rod(g, 0.003, c.h - py - 0.38, M.black, cx, (c.h + py + 0.38) / 2, cz, 'y');
+    }
     else if (c.model === 'shaker') [-0.4, 0.4].forEach(dx => { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M.handle); s.scale.setScalar(0.13); s.position.set(cx + dx, py, cz); s.castShadow = true; g.add(s); ball(g, M.paper, 0.035, 0.035, 0.035, cx + dx, py + 0.02, cz); rod(g, 0.003, c.h - py - 0.13, M.black, cx + dx, (c.h + py + 0.13) / 2, cz, 'y'); });
     else { const bl = Math.min(L * 0.75, 2.2); box(g, bl, 0.02, 0.03, M.black, cx - bl / 2, py, cz - 0.015, { shadow: false }); box(g, bl - 0.02, 0.004, 0.02, M.glow, cx - bl / 2 + 0.01, py - 0.004, cz - 0.01, { shadow: false });
       [-1, 1].forEach(s => rod(g, 0.0025, c.h - py - 0.02, M.black, cx + s * bl * 0.42, (c.h + py + 0.02) / 2, cz, 'y')); }
@@ -531,7 +706,7 @@ export function create(canvas, opts = {}) {
   }
 
   /* ---------- sahne ---------- */
-  let root = null, running = false, zoom = 1, baseDist = 6, lastLay = '', last = null, token = 0;
+  let root = null, running = false, zoom = 1, baseDist = 6, lastLay = '', last = null, building = false;
   const target = new THREE.Vector3(), room = { x0: -1, x1: 5, y1: 2.7, z1: 9 }, areaLights = [];
   const dirV = new THREE.Vector3();
 
@@ -555,27 +730,29 @@ export function create(canvas, opts = {}) {
     jobs.push(face(M.low, c.low), face(M.up, c.up));
     jobs.push((async () => { const t = await pbr(c.up.wood || c.low.wood || 'mese'); Object.assign(M.deco, t); M.deco.color.set('#FFFFFF'); M.deco.roughness = 1; M.deco.needsUpdate = true; })());
     jobs.push((async () => {
-      const S = { beyaz: ['cfg/tx/mermer-beyaz.webp', '#FFFFFF', 0.12, 0.5], siyah: ['cfg/tx/mermer-siyah.webp', '#FFFFFF', 0.12, 0.55], krem: ['cfg/tx/traverten.webp', '#FFFFFF', 0.4, 0.1], kuvars: [null, '#EDEBE6', 0.22, 0.3], gri: [null, '#8D8C88', 0.5, 0.05] }[c.top] || [null, '#EDEBE6', 0.22, 0.3];
+      const S = { beyaz: ['cfg/tx/mermer-beyaz.webp', '#FFFFFF', 0.12, 0.5], siyah: ['cfg/tx/mermer-siyah.webp', '#FFFFFF', 0.12, 0.55], krem: ['cfg/tx/traverten.webp', '#FFFFFF', 0.4, 0.1], kuvars: [null, '#EDEBE6', 0.22, 0.3], gri: ['cfg/tx/beton.webp', '#C3C2BC', 0.5, 0.05] }[c.top] || [null, '#EDEBE6', 0.22, 0.3];
       M.stone.map = S[0] ? await tex(S[0], true) : null; M.stone.color.set(S[1]); M.stone.roughness = S[2]; M.stone.clearcoat = S[3]; M.stone.needsUpdate = true;
       if (c.splash === 'fayans') { M.splash.map = TILE; M.splash.color.set('#FFFFFF'); M.splash.roughness = 0.14; M.splash.clearcoat = 0.6; M.splash.clearcoatRoughness = 0.08; }
       else { M.splash.map = M.stone.map; M.splash.color.copy(M.stone.color); M.splash.roughness = M.stone.roughness; M.splash.clearcoat = M.stone.clearcoat; M.splash.clearcoatRoughness = 0.1; }
       M.splash.needsUpdate = true;
     })());
     jobs.push((async () => {
-      const F = { balik: ['balik', '#F4EEE4'], parke: ['parke', '#F6F1E8'], koyu: ['parke', '#7A5C47'], beton: ['beton', '#FFFFFF'] }[c.floor] || ['balik', '#FFFFFF'];
+      const F = { balik: ['balik', '#E1E2E4'], parke: ['parke', '#F6F1E8'], koyu: ['parke', '#7A5C47'], beton: ['beton', '#FFFFFF'] }[c.floor] || ['balik', '#FFFFFF'];
       const cer = CER[c.floor];
       Object.assign(M.floor, cer ? cerTex(c.floor) : await pbr(F[0])); M.floor.color.set(cer ? '#FFFFFF' : F[1]); if (c.floor === 'balik' || c.floor === 'parke') M.floor.color.multiplyScalar(1.04); if (c.floor === 'beton') { M.floor.map = null; M.floor.color.set('#B4B1AA'); }
       // beton: lekesiz düz ton. Pürüz haritası kapalı ve yüzey mat: LED alan ışıkları gölge üretmediğinden
       // parlak zeminde dolabın içinden geçip kıvrımlı beyaz lekeler bırakıyordu; parlaklık düzlem yansımasından gelir.
       M.floor.roughnessMap = null; M.floor.roughness = cer ? cer.rough : c.floor === 'beton' ? 0.8 : 0.9; M.floor.normalScale = new THREE.Vector2(cer ? 0.7 : 0.3, cer ? 0.7 : 0.3); M.floor.needsUpdate = true;
     })());
-    await Promise.all(jobs);
+    // Sonraki seçime geçmeden önce ortak malzemelere yazan tüm işleri bekle.
+    const failed = (await Promise.allSettled(jobs)).find(job => job.status === 'rejected');
+    if (failed) throw failed.reason;
     const hm = METAL[c.metal] || METAL.siyah; M.handle.color.set(hm[0]); M.handle.roughness = hm[1]; M.handle.metalness = hm[2];
     M.wall.color.set(c.wallHex || '#E4DED3');
-    M.gap.color.set(c.low.hex || '#1A120B').multiplyScalar(0.12);
+    M.gap.color.set('#130F0B');
   }
 
-  const SHARED = new Set([cyl, sph, bezelG, bowlG, bottleG, jarG, cupG]);
+  const SHARED = new Set([cyl, sph, bezelG, bowlG, bottleG, jarG, cupG, vaseG, leafG]);
   function dispose(o) { o.traverse(m => { if (m.geometry && !SHARED.has(m.geometry)) m.geometry.dispose(); }); }
 
   /* Sahne kurulduktan sonra parçalar malzemeye göre tek geometride birleştirilir: her örnekte sahne
@@ -619,7 +796,7 @@ export function create(canvas, opts = {}) {
     const mx = Math.max(_alb.r, _alb.g, _alb.b); if (mx > 0.85) _alb.multiplyScalar(0.85 / mx);
     return _alb;
   }
-  const SKIP = () => new Set([M.pane, M.glow, M.spot, M.paper, M.sky, M.back, M.hobUI]);
+  const SKIP = () => new Set([M.linen, M.pane, M.glow, M.spot, M.paper, M.sky, M.back, M.hobUI]);
   function hit(o, d, skip) {
     rc.set(o, d); const hs = rc.intersectObject(root, true);
     for (const h of hs) {
@@ -689,10 +866,9 @@ export function create(canvas, opts = {}) {
   }
 
   async function build(c) {
-    TONE.set(M.low, c.low.wood ? 0.075 : 0.014); TONE.set(M.up, c.up.wood ? 0.075 : 0.014);
-    const my = ++token;
+    TONE.set(M.low, c.low.wood ? 0.09 : 0.026); TONE.set(M.up, c.up.wood ? 0.09 : 0.026);
     await materials(c);
-    if (my !== token) return;
+    if (c !== last) return;
     rnd = rng(77); rndTone = rng(31); plinthMat = c.model === 'shaker' || c.model === 'japandi' ? M.low : null;                                      // aynı seçim her zaman aynı görüntüyü verir
     if (root) { scene.remove(root); dispose(root); }
     areaLights.length = 0;
@@ -706,26 +882,36 @@ export function create(canvas, opts = {}) {
     // kamera
     const depth = c.ada || lay !== 'duz' ? D : BD + 1.2;
     const old = target.clone(), off = camera.position.clone().sub(old), had = off.lengthSq() > 0.01;
-    target.set(W / 2, c.ada ? 0.98 : 1.08, lay === 'par' ? D / 2 : Math.min(depth, 4.2) * 0.3);
-    const tv = Math.tan(camera.fov * Math.PI / 360), th = tv * camera.aspect;
-    if (lay === 'par') baseDist = Math.max((D + 0.3) / (2 * th), (Math.min(c.h, 2.7) + 0.1) / (2 * tv)) + W * 0.5;
-    else baseDist = Math.max((W + 0.4) / (2 * th), (Math.min(c.h, 2.7) + 0.05) / (2 * tv)) + Math.min(depth, 4.2) * (c.ada ? 0.46 : 0.34);   // adalı düzende ada kadraja tam girsin
+    target.set(W / 2, lay === 'u' ? 1.15 : c.ada ? 1.025 : lay === 'duz' ? 1.29 : 1.19, lay === 'par' ? D / 2 : Math.min(depth, 4.2) * 0.31);
+    const tv = Math.tan(camera.fov * Math.PI / 360);
+    let fitHeight, fitWidth, fitDepth;
+    if (lay === 'par') {
+      fitHeight = 1.54 / tv + W * 0.49;
+      fitWidth = (D / 2 + 0.32) / tv;
+      fitDepth = W * 0.44;
+    } else {
+      const straight = lay === 'duz';
+      fitHeight = (Math.min(c.h, 3) / 2 + 0.06) / tv + (straight ? (c.ada ? 1.11 : 0.58) : lay === 'u' ? 1.95 : 1.62);
+      fitWidth = (W / 2 + (straight ? 0.28 : 0.45)) / tv;
+      fitDepth = straight ? (c.ada ? 0.3 : 0) : Math.max(0, Math.max(c.b, c.c) - target.z) * 0.9;
+    }
+    baseDist = Math.max(fitHeight, fitWidth / camera.aspect + fitDepth);
     const DR = Math.max(D + 3.2, target.z + baseDist * 1.5 + 1.5), x00 = lay === 'par' ? wx0 - baseDist * 1.5 - 2 : wx0;
     Object.assign(room, { x0: (lay === 'par' ? x00 + 1 : wx0) + 0.25, x1: wx1 - 0.25, y1: c.h - 0.18, z1: DR - 0.6 });
 
     // zemin, tavan
-    const fsc = CER[c.floor] ? 1.2 : c.floor === 'beton' ? 2.2 : c.floor === 'balik' ? 1.7 : 2.2;
+    const fsc = CER[c.floor] ? 1.2 : c.floor === 'balik' ? 2.65 : 2.2;
     const fg = new THREE.PlaneGeometry(wx1 - x00, DR + 0.2); { const uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (wx1 - x00) / fsc, uv.getY(i) * (DR + 0.2) / fsc); }
     const fl = new THREE.Mesh(fg, M.floor); fl.rotation.x = -Math.PI / 2; fl.position.set((x00 + wx1) / 2, 0, DR / 2 - 0.1); fl.receiveShadow = true; root.add(fl); floorMesh = fl;
     // kapalı oda: tavan ve dört duvar gölge düşürür; ışık yalnız pencere açıklığından girer
-    const WT2 = 0.28, FW = wx1 - x00 + WTK + WT2, PW = 1.3;
+    const WT2 = 0.28, FW = wx1 - x00 + WTK + WT2, PW = Math.min(1.3, W / 2 - 0.08);
     box(root, FW + 0.1, 0.12, DR + WTK * 2 + 0.1, M.ceil, x00 - WTK - 0.05, c.h, -WTK - 0.05);
     box(root, FW, c.h, WTK, M.wall, x00 - WTK, 0, -WTK);
     box(root, RW, 0.08, 0.012, M.trim, wx0, 0, 0, { shadow: false });
     if (lw) { box(root, WTK, c.h, DR, M.wall, wx0 - WTK, 0, 0); box(root, 0.012, 0.08, DR, M.trim, wx0, 0, 0, { shadow: false }); }
     else box(root, WTK, c.h, DR, M.wall, x00 - WTK, 0, 0);
     const win = lay !== 'u';
-    const wz0 = BD + 0.6, wz1 = Math.min(wz0 + 2.3, DR - 0.5), wy0 = 0.9, wy1 = Math.min(c.h - 0.3, 2.35), zc = (wz0 + wz1) / 2, yc = (wy0 + wy1) / 2;
+    const wz0 = BD + 0.6, wz1 = Math.min(wz0 + 2.3, DR - 0.5), wy0 = 0.06, wy1 = Math.min(c.h - 0.12, 2.55), zc = (wz0 + wz1) / 2, yc = (wy0 + wy1) / 2;
     const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
     const skyPlane = (w, h, pos, rotY) => {         // pencere dışı: gök, ufuk pusu, ağaç hattı (gece: koyu gök ve uzak ışıklar)
       if (!VIEW[night ? 1 : 0]) { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const g = cv.getContext('2d'), r0 = rng(night ? 9 : 4), hz = 256;
@@ -751,6 +937,25 @@ export function create(canvas, opts = {}) {
       [wz0, (wz0 + wz1) / 2 - fr0 / 2, wz1 - fr0].forEach(z => box(root, 0.05, wy1 - wy0, fr0, M.frame, fx, wy0, z));
       box(root, 0.006, wy1 - wy0, wz1 - wz0, M.pane, fx + 0.02, wy0, wz0, { shadow: false });
       box(root, 0.2 + 0.1, 0.03, wz1 - wz0 + 0.1, M.trim, wx1 - 0.06, wy0 - 0.03, wz0 - 0.05, { r: 0.004 });   // denizlik
+      // Pileli tül: düşey kıvrımlar pencere önünde, camın ve duvarın içinde değil.
+      const fabric = new THREE.PlaneGeometry(1, 1, 216, 12);
+      const pos = fabric.attributes.position;
+      const weave = new Float32Array(pos.count * 3);
+      const wide = wz1 - wz0 + 0.52;
+      for (let i = 0; i < pos.count; i++) {
+        const u = pos.getX(i) + 0.5, v = 0.5 - pos.getY(i);
+        const phase = u * Math.PI * 34 + 0.82 * Math.sin(23 * u + v) + v * 0.42 * Math.sin(47 * u);
+        const fold = Math.sin(phase) + 0.22 * Math.sin(phase * 2 + 0.8);
+        const shade = (0.78 + 0.18 * fold) * (0.79 + 0.21 * Math.sin(v * Math.PI));
+        weave.fill(shade, i * 3, i * 3 + 3);
+        pos.setXYZ(i, wx1 - 0.158 + (0.05 + 0.018 * v) * fold, c.h * (1 - v) + v * (0.014 + fold * 0.008), zc + (u - 0.5) * (wide + v * 0.09));
+      }
+      fabric.setAttribute('color', new THREE.BufferAttribute(weave, 3));
+      fabric.computeVertexNormals();
+      M.linen.emissiveIntensity = night ? 0.025 : 0.21;
+      const curtain = new THREE.Mesh(fabric, M.linen);
+      curtain.receiveShadow = true;
+      root.add(curtain);
       skyPlane(56, 0, V3(wx1 + WT2 + 9, 0, zc), -Math.PI / 2);
       portal = { c: V3(wx1 + WT2, yc, zc), n: V3(-1, 0, 0), u: V3(0, 0, (wz1 - wz0) / 2), v: V3(0, (wy1 - wy0) / 2, 0) };
     } else {                                                                                     // U düzen: pencere kamera arkasındaki duvarda
@@ -770,9 +975,9 @@ export function create(canvas, opts = {}) {
     // dolap dizileri
     const L = [];
     const tallA = lay === 'duz' ? 'start' : lay === 'l' || lay === 'par' ? 'end' : null;
-    root.add(run(c, W, { tall: tallA, sink: true }, L));
-    if (lay === 'l' || lay === 'u') { const B = run(c, c.b - BD, { tall: null, upExt: 'end' }, L); B.rotation.y = Math.PI / 2; B.position.set(0, 0, c.b); root.add(B); }
-    if (lay === 'u') { const C = run(c, c.c - BD, { tall: 'end', upExt: 'start' }, L); C.rotation.y = -Math.PI / 2; C.position.set(W, 0, BD); root.add(C); }
+    root.add(run(c, W, { tall: tallA, sink: true, cornerL: lay === 'l' || lay === 'u', cornerR: lay === 'u' }, L));
+    if (lay === 'l' || lay === 'u') { const B = run(c, c.b - BD - 0.02, { tall: null, upExt: 'end' }, L); B.rotation.y = Math.PI / 2; B.position.set(0, 0, c.b); root.add(B); }
+    if (lay === 'u') { const C = run(c, c.c - BD - 0.02, { tall: 'end', upExt: 'start' }, L); C.rotation.y = -Math.PI / 2; C.position.set(W, 0, BD + 0.02); root.add(C); }
     if (lay === 'par') { const len = Math.min(c.b, W), P = run(c, len, { tall: null, low: true }); P.rotation.y = Math.PI; P.position.set((W - len) / 2 + len, 0, D); root.add(P); }
     if (c.ada) {
       const fL = lay === 'l' || lay === 'u' ? BD : 0, fR = lay === 'u' ? BD : 0, yEnd = lay === 'par' ? D - BD : D;
@@ -784,7 +989,7 @@ export function create(canvas, opts = {}) {
     }
     // dolap altı ve sarkıt ışıkları (alan ışığı: yumuşak düşer)
     L.slice(0, 4).forEach(l => {
-      const a = new THREE.RectAreaLight('#FFD9A6', (night ? 26 : 14) * (l.k || 1), l.w, l.d || 0.03);
+      const a = new THREE.RectAreaLight('#FFD9A6', (night ? 28 : 22) * (l.k || 1), l.w, l.d || 0.03);
       a.position.set(l.x, l.y, l.z); a.rotation.x = -Math.PI / 2; l.g.add(a); areaLights.push(a); a.userData.I = a.intensity;
     });
 
@@ -792,20 +997,22 @@ export function create(canvas, opts = {}) {
     scene.background.set(night ? '#141B29' : '#EAF2FC');
     if (envBase) envBase.dispose(); envBase = baseEnv(night ? '#27324A' : '#E8F0FA', night ? '#3A3027' : '#CFC2AE');
     M.glow.emissiveIntensity = night ? 9 : 5; M.spot.emissiveIntensity = night ? 12 : 5; M.paper.emissiveIntensity = night ? 5 : 1.8;
-    sun.color.set(night ? '#FFB98A' : '#FFE7C6'); sky.color.set(night ? '#5B74B5' : '#DCE8FF');
-    bounce.color.set(night ? '#3A3F52' : '#C9CDD6'); bounce.groundColor.set(CER[c.floor] ? (c.floor === 'santrasit' ? '#8E8E90' : c.floor === 'sbej' ? '#DDD5C8' : c.floor === 'sgri' ? '#C2C2BF' : '#D2D1CD') : c.floor === 'beton' ? '#CFCCC6' : c.floor === 'koyu' ? '#A58E7C' : '#DDD2C2');
+    sun.color.set(night ? '#FFB98A' : '#FFF0DD'); sky.color.set(night ? '#5B74B5' : '#E7F1FF');
+    bounce.color.set(night ? '#635952' : '#E7E9F0'); bounce.groundColor.set(CER[c.floor] ? (c.floor === 'santrasit' ? '#8E8E90' : c.floor === 'sbej' ? '#DDD5C8' : c.floor === 'sgri' ? '#C2C2BF' : '#D2D1CD') : c.floor === 'beton' ? '#CFCCC6' : c.floor === 'koyu' ? '#A58E7C' : '#DDD2C2');
     { const uh = portal.u.clone().normalize();                                                   // güneş aynı açıklıktan, yaklaşık 30° yükseklikten girer
       sunPos.copy(portal.c).addScaledVector(portal.n, -5).addScaledVector(uh, -1.2); sunPos.y += night ? 0.8 : win ? 3 : 1.5;   // U düzende güneş alçaktan girer, adaya kadar uzanır
       sun.target.position.copy(portal.c).addScaledVector(tD.copy(portal.c).sub(sunPos).normalize(), 4); }
-    sun.intensity = night ? 0 : (win ? 6.5 : 4.5); sun.shadow.autoUpdate = !night;
-    skyI = (night ? 1.0 : win ? 13 : 30 * Math.min(2.2, Math.pow((DR - D / 2) / (3.2 + D / 2), 2))) * portal.area;   // U düzende pencere uzaklığı ekran oranına göre değişir: güç buna göre dengelenir
-    fillPrev = night ? 0.45 : 0.4; fillAcc = mobile ? 0.12 : night ? 0.07 : 0.04;
-    renderer.toneMappingExposure = night ? 1.32 : 1.08; bloom.strength = night ? 0.17 : 0.09; bloom.threshold = night ? 1.5 : 1.45;
+    sun.intensity = night ? 0 : (win ? 3.6 : 2.6); sun.shadow.autoUpdate = !night;
+    skyI = (night ? 0.62 : win ? 8.2 : 19 * Math.min(2.2, Math.pow((DR - D / 2) / (3.2 + D / 2), 2))) * portal.area;   // U düzende pencere uzaklığı ekran oranına göre değişir: güç buna göre dengelenir
+    fillPrev = night ? 0.44 : 0.85;
+    fillAcc = night ? 0.38 : win ? 0.54 : 0.32;
+    nightTarget = night ? 1 : 0;
+    layout = [lay, c.ada, c.a, c.b, c.c, c.d, c.h, c.il, c.id].join('/');
     roomBox.min.set(x00 - 0.3, -0.05, -0.3); roomBox.max.set(wx1 + 0.45, c.h + 0.2, DR + 0.3); fitOrtho(sun, sunPos, 0.5);
     floorU.reflK.value = reflOK ? (CER[c.floor] ? CER[c.floor].k : c.floor === 'beton' ? 0.12 : c.floor === 'koyu' ? 0.12 : 0.08) : 0; floorU.reflBlur.value = c.floor === 'smermer' ? 2.6 : c.floor === 'beton' ? 4.2 : 3.6;
 
     const keep = had && lay === lastLay;
-    const az0 = lay === 'par' ? -Math.PI * 0.47 : lay === 'u' ? 0 : lay === 'l' ? 0.3 : -0.3, el0 = lay === 'u' ? 0.115 : 0.1;
+    const az0 = lay === 'par' ? -Math.PI * 0.47 : lay === 'u' ? 0 : lay === 'l' ? 0.29 : -0.19, el0 = lay === 'u' ? 0.095 : 0.074;
     const dir = keep ? off.normalize() : new THREE.Vector3(Math.sin(az0) * Math.cos(el0), Math.sin(el0), Math.cos(az0) * Math.cos(el0)); lastLay = lay;
     if (lay === 'par') { controls.minAzimuthAngle = -Math.PI * 0.6; controls.maxAzimuthAngle = -Math.PI * 0.36; }
     else { const azM = lay === 'u' ? 0.2 : 0.36; controls.minAzimuthAngle = -Math.PI * azM; controls.maxAzimuthAngle = Math.PI * azM; }
@@ -818,15 +1025,29 @@ export function create(canvas, opts = {}) {
     L.forEach(l => { const a = l.g.localToWorld(V3(l.x - l.w / 2, l.y - 0.01, l.z)), b = l.g.localToWorld(V3(l.x + l.w / 2, l.y - 0.01, l.z));
       EM.push({ a, b, ang: 1.3, pen: 1, nb: 0.008, col: '#FFD9A6', P: (night ? (l.pend ? 3 : 2.3) : 0.55) * l.w }); });
     const strips = L.some(l => !l.pend);                                                       // üst dolap LED'i yoksa akşam aydınlatmasını spotlar üstlenir
-    DL.forEach(p => { const a = p.clone(); a.y = c.h - 0.02; EM.push({ a, b: a, ang: 0.62, pen: 0.7, nb: 0.012, col: '#FFE4C4', P: night ? (strips ? 8.5 : 19) : 0.35, spot: 1 }); });
+    DL.forEach(p => { const a = p.clone(); a.y = c.h - 0.02; EM.push({ a, b: a, ang: 0.62, pen: 0.7, nb: 0.012, col: '#FFE4C4', P: night ? (strips ? 8.5 : 19) : 1.18, spot: 1 }); });
     schedule(EM);
     try { tracePaths(prac || (night && !strips) ? EM : EM.slice(0, Math.min(4, L.length))); } catch (e) { vplSeq = []; }   // telefonda yalnız doğrudan ışığı da olan şeritler (şerit yoksa akşam spotları) seken ışık üretir
     mergeStatic();
     scene.updateMatrixWorld(true);
 
+    // Fotoğraf stüdyosundaki geniş yansıtıcılar gibi, yalnız parlak yüzeylere yansıyan ışıklar.
+    // Aynı oda haritasını kullanır, her örnekte ek ışık veya gölge hesabı gerekmez.
+    const cards = new THREE.Group();
+    const reflection = new THREE.MeshBasicMaterial({ color: night ? '#FFCB8E' : '#FBFCFF', side: THREE.DoubleSide });
+    reflection.color.multiplyScalar(night ? 0.7 : 2.6);
+    const card = new THREE.PlaneGeometry(1, 1);
+    for (const side of [-1, 1]) {
+      const panel = new THREE.Mesh(card, reflection);
+      panel.scale.set(side < 0 ? 0.45 : 1.15, 2.25, 1);
+      panel.position.set(W / 2 + side * 1.25, 1.44, Math.min(DR - 0.2, 6.35));
+      cards.add(panel);
+    }
+    scene.add(cards);
+    const reflectivity = floorU.reflK.value;
     // oda yansıması: parlak yüzeyler pencereyi, zemini ve dolapları yansıtır (önizleme ışıklarıyla iki geçiş)
     try {
-      const k = floorU.reflK.value; floorU.reflK.value = 0;
+      floorU.reflK.value = 0;
       scene.environment = envBase.texture; scene.environmentIntensity = 1.25;
       setLights(0); renderer.shadowMap.needsUpdate = true;
       { let cz = Math.min(D, 4.2) * 0.5 + 0.7; cubeCam.position.set(W / 2, 1.3, c.ada ? Math.min(DR - 1, cz + 0.9) : cz); }
@@ -834,9 +1055,17 @@ export function create(canvas, opts = {}) {
       let e1 = pmrem.fromCubemap(cubeRT.texture);
       if (!mobile) { scene.environment = e1.texture; cubeCam.update(renderer, scene); const e2 = pmrem.fromCubemap(cubeRT.texture); e1.dispose(); e1 = e2; }
       if (envRoom) envRoom.dispose(); envRoom = e1;
-      scene.environment = envRoom.texture; floorU.reflK.value = k;
-    } catch (e) { scene.environment = envBase.texture; }
-    renderer.setRenderTarget(null);
+      scene.environment = envRoom.texture;
+    } catch (error) {
+      scene.environment = envBase.texture;
+      console.warn('Oda yansıması oluşturulamadı', error);
+    } finally {
+      floorU.reflK.value = reflectivity;
+      scene.remove(cards);
+      card.dispose();
+      reflection.dispose();
+      renderer.setRenderTarget(null);
+    }
     acc = 0; emit(0);
   }
 
@@ -907,76 +1136,139 @@ export function create(canvas, opts = {}) {
   let progressCb = null, lastEmit = -1;
   function emit(s) { if (progressCb && s !== lastEmit) { lastEmit = s; progressCb({ samples: s, target: TARGET, ratio: Math.min(1, s / TARGET) }); } }
 
-  function resize() {
-    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    const pr = renderer.getPixelRatio(), W = Math.floor(w * pr), H = Math.floor(h * pr);
-    if (W === rtFrame.width && H === rtFrame.height) return;                 // boyut değişmediyse tuvale dokunma (yoksa görüntü bir an silinir)
-    renderer.setSize(w, h, false);
-    rtFrame.setSize(W, H); rtFrame0.setSize(W, H); rtAcc.setSize(W, H); rtPrev.setSize(W, H); rtMix.setSize(W, H); rtPost.setSize(W, H); bloom.setSize(mobile ? W >> 1 : W, mobile ? H >> 1 : H); reflRT.setSize(Math.max(64, W >> 1), Math.max(64, H >> 1));
-    camera.aspect = w / h; camera.updateProjectionMatrix(); acc = 0;
-  }
-  function renderFrame(i, draw = true) {
+  function renderFrame(i) {
     if (i === 0) { aim(); setLights(0); renderer.shadowMap.needsUpdate = true; reflect(); }             // zemin yansıması sabit önizleme ışıklarıyla alınır
-    else { setLights(i); renderer.shadowMap.needsUpdate = true; }
+    else {
+      if (i === 1) ao.render(renderer); // İlk karenin kaydırılmamış kamera matrisi.
+      setLights(i);
+      renderer.shadowMap.needsUpdate = true;
+    }
     const rt = i === 0 ? rtFrame0 : rtFrame, w = rt.width, h = rt.height;
     camera.setViewOffset(w, h, i ? halton(i, 2) - 0.5 : 0, (i ? halton(i, 3) - 0.5 : 0) + shiftPx, w, h);
     renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera);
     const ac = renderer.autoClear, bm = blendQ.material; renderer.autoClear = false;
-    bm.map = rt.texture; bm.opacity = 1 / (i + 1);
-    renderer.setRenderTarget(rtAcc); blendQ.render(renderer);
-    if (i === 0) { renderer.setRenderTarget(rtPrev); blendQ.render(renderer); }                // sabit ışıklı önizleme
-    let k = (i + 1 - FADE0) / (FADE1 - FADE0); k = i >= TARGET - 1 || k >= 1 ? 1 : k <= 0 ? 0 : k * k * (3 - 2 * k);
-    if (!draw) { renderer.autoClear = ac; return; }
-    if (k >= 1) present(rtAcc);
-    else if (k <= 0) present(rtPrev);
-    else {
-      renderer.setRenderTarget(rtMix); bm.map = rtPrev.texture; bm.opacity = 1; blendQ.render(renderer);
-      bm.map = rtAcc.texture; bm.opacity = k; blendQ.render(renderer);
-      present(rtMix);
+    if (i === 0) {
+      // Hızlı seçimde ekrandaki ara kareyi, rtAcc üzerine yazmadan önce koru.
+      fade = displayed ? { night: shownNight, sweep: shownLayout !== layout, elapsed: 0, last: null } : null;
+      if (displayed !== rtPrev) {
+        bm.map = (displayed || rt).texture; bm.opacity = 1;
+        renderer.setRenderTarget(rtPrev); blendQ.render(renderer);
+      }
     }
-    bm.map = rtFrame.texture; renderer.autoClear = ac;
+    // Aynı dokunun komşu noktalarını da biriktir. Sabit gölge gürültüsü ahşaba basılmasın.
+    if (i) ao.gtaoMap.offset.set((halton(i, 5) - 0.5) * 3 / ao.width, (halton(i, 7) - 0.5) * 3 / ao.height);
+    const sample = i ? shaded : blendQ;
+    sample.material.map = rt.texture;
+    sample.material.opacity = 1 / (i + 1);
+    renderer.setRenderTarget(rtAcc); sample.render(renderer);
+    renderer.autoClear = ac;
   }
-  let cost = 20;
-  function frame() {
-    if (!running) return;
-    requestAnimationFrame(frame);
-    if (!root) return;
-    if (controls.update()) { place(); acc = 0; } else aim();
+
+  function showFrame(now) {
+    // İlk açılış ve sürükleme sırasında tek kareyi geciktirmeden göster.
+    // Seçimlerde ise gürültülü ilk örnekleri atla ve geçişi ekran hızından ayır.
+    let progress = acc >= TARGET ? 1 : THREE.MathUtils.smoothstep(acc, FADE0, FADE1);
+    if (fade && progress > 0 && !reducedMotion.matches) {
+      // Takılan bir kare veya sekmeye geri dönüş geçişin tamamını atlamasın.
+      if (fade.last !== null) fade.elapsed += Math.min(50, now - fade.last);
+      fade.last = now;
+      progress = Math.min(progress, THREE.MathUtils.smoothstep(fade.elapsed, 0, fade.sweep ? 640 : 480));
+    }
+    if (progress >= 1) {
+      fade = null;
+      shownLayout = layout;
+      present(rtAcc);
+    } else if (!progress) {
+      if (displayed !== rtPrev) present(rtPrev, fade?.night ?? nightTarget);
+    } else {
+      dissolve.material.uniforms.amount.value = progress;
+      dissolve.material.uniforms.sweep.value = !!fade?.sweep && !reducedMotion.matches;
+      renderer.setRenderTarget(rtMix);
+      dissolve.render(renderer);
+      present(rtMix, THREE.MathUtils.lerp(fade?.night ?? nightTarget, nightTarget, progress));
+    }
+  }
+  let cost = 20, frameId = 0;
+  function schedule() {
+    if (running && !frameId && root && !building && !buildError && (acc < TARGET || fade)) {
+      frameId = requestAnimationFrame(frame);
+    }
+  }
+  // Kamera hareketi ve yeni seçimler çizimi uyandırır. Hazır görüntüde döngü durur.
+  function cameraChanged() {
+    if (building || !root) return;
+    displayed = fade = null;
+    acc = 0;
+    schedule();
+  }
+  controls.addEventListener('change', cameraChanged);
+  function frame(now) {
+    frameId = 0;
+    if (!running || !root || building || buildError) return;
+    controls.update();
+    if (!acc) place();
+    else aim();
     if (acc < TARGET) {                                                    // hızlı cihazda karede birden çok örnek: daha çabuk durulur
       const t0 = performance.now(), n = acc < 2 ? 1 : Math.max(1, Math.min(mobile ? 2 : 4, Math.floor(13 / cost)));
-      for (let j = 0; j < n && acc < TARGET; j++) { renderFrame(acc, j === n - 1 || acc === TARGET - 1); acc++; }
+      for (let j = 0; j < n && acc < TARGET; j++) { renderFrame(acc); acc++; }
       if (acc > 2) cost = cost * 0.8 + ((performance.now() - t0) / n) * 0.2;
-      emit(acc);
     }
+    showFrame(now);
+    emit(acc);
+    schedule();
   }
-  const ro = 'ResizeObserver' in window ? new ResizeObserver(resize) : null; if (ro) ro.observe(canvas);
 
-  let queue = Promise.resolve();
+  // İndirme her zaman yeni tasarımı alır. Devam eden geçişi ekranda kesme.
+  function exportFrame(type, quality) {
+    const previous = displayed === rtAcc ? rtPrev : displayed, night = shownNight;
+    present(rtAcc);
+    try { return canvas.toDataURL(type, quality); }
+    finally { if (fade && previous) present(previous, night); }
+  }
+
+  let queue = Promise.resolve(), buildError = null;
   return {
-    update(c) { last = c; resize(); const p = queue.then(() => (c === last ? build(c) : null)); queue = p.catch(() => {}); return p; },   // kurulumlar sıraya girer: iki seçimin dokuları birbirine karışmaz
-    start() { if (!running) { running = true; resize(); requestAnimationFrame(frame); } },
-    stop() { running = false; },
-    zoom(f) { zoom = Math.min(1.45, Math.max(0.5, zoom * f)); place(); acc = 0; },
-    reset() { zoom = 1; camera.position.copy(target); lastLay = ''; if (last) this.update(last); },
+    update(c) {
+      last = c;
+      // Malzemeler aynı nesnelere yazılır. Yükleme sürerken yarım sahne çizme.
+      building = true;
+      buildError = null;
+      const pending = queue.then(() => c === last ? build(c) : null).catch(error => {
+        if (c !== last) return;
+        buildError = error;
+        throw error;
+      }).finally(() => {
+        if (c === last) { building = false; schedule(); }
+      });
+      queue = pending.catch(() => {}); // Hatayı çağırana ilet, sonraki seçimi engelleme.
+      return pending;
+    },
+    start() { running = true; schedule(); },
+    stop() { running = false; cancelAnimationFrame(frameId); frameId = 0; if (fade) fade.last = null; },
+    zoom(f) { zoom = Math.min(1.45, Math.max(0.5, zoom * f)); place(); cameraChanged(); },
+    reset() { zoom = 1; camera.position.copy(target); lastLay = ''; if (last) return this.update(last); },
     onProgress(cb) { progressCb = cb; },
     /* o anki görüntüyü veri adresi olarak verir; kareler tamamlanmadıysa önce tamamlar */
     snapshot(type = 'image/jpeg', q = 0.92, finish = true) {
-      if (!root) return null;
-      if (finish) while (acc < TARGET) { renderFrame(acc, false); acc++; }
-      if (acc === 0) { renderFrame(0, false); acc = 1; }
-      emit(acc); present(rtAcc);
-      return canvas.toDataURL(type, q);
+      if (!root || building || buildError) return null;
+      if (finish) while (acc < TARGET) { renderFrame(acc); acc++; }
+      if (acc === 0) { renderFrame(0); acc = 1; }
+      emit(acc);
+      return exportFrame(type, q);
     },
     /* aynı görüntü, sayfayı dondurmadan: kalan kareler küçük parçalar halinde tamamlanır */
     snapshotAsync(type = 'image/jpeg', q = 0.92) {
-      return new Promise(res => {
+      return new Promise((res, reject) => {
         const t0 = performance.now();
         const step = () => {
+          if (buildError) return reject(buildError);
+          if (performance.now() - t0 >= 60000) return reject(new Error('Önizleme zamanında tamamlanamadı'));
+          if (building) return setTimeout(step, 16);
           if (!root) return res(null);
-          for (let j = 0; j < 4 && acc < TARGET; j++) { renderFrame(acc, false); acc++; }
+          for (let j = 0; j < 4 && acc < TARGET; j++) { renderFrame(acc); acc++; }
           emit(acc);
-          if (acc < TARGET && performance.now() - t0 < 60000) return setTimeout(step, 0);
-          present(rtAcc); res(canvas.toDataURL(type, q));
+          if (acc < TARGET) return setTimeout(step, 0);
+          res(exportFrame(type, q));
         };
         step();
       });
