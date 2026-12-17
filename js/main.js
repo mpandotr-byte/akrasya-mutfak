@@ -114,10 +114,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Aşama sınırları (kaydırma oranı)
   const B = [0, 0.07, 0.24, 0.40, 0.55, 0.72, 1];
   // Render zaman çizelgesi: kaydırma oranı → kare (1..240)
-  // 1-5 boş oda · 5-72 gövdeler · 72-132 kapaklar · 132-186 tezgah/ankastre
+  // 1 boş oda · 2-72 gövdeler · 72-132 kapaklar · 132-186 tezgah/ankastre
   // 186-240 ışıklar + aksesuar (fotogerçekçi AI kareleri)
   const COUNT = 240;
-  const FMAP = [[0, 1], [0.07, 5], [0.24, 72], [0.40, 132], [0.55, 186], [0.72, 240], [1, 240]];
+  const FMAP = [[0, 1], [0.07, 7], [0.24, 72], [0.40, 132], [0.55, 186], [0.72, 240], [1, 240]];
   const frameAt = p => {
     for (let k = 0; k < FMAP.length - 1; k++) {
       const [p0, f0] = FMAP[k], [p1, f1] = FMAP[k + 1];
@@ -141,12 +141,11 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     minStep: (navigator.connection && (navigator.connection.saveData || /(^|-)2g$|^3g$/.test(navigator.connection.effectiveType || ''))) ? 3 : 1
   });
 
-  let intro = reduceMotion ? 1 : 0;   // açılışta ölçü çizgileri kendiliğinden çizilir
   let target = 0, current = 0, lastStage = -1, raf = 0, lastT = 0;
 
   function render(p) {
-    // kare: ilk aşamada intro animasyonu ile kaydırmanın büyüğü
-    player.render(Math.max(frameAt(p), 1 + intro * 4));
+    // İlk gövde ikinci karede yükselmeye başlar. Kaydırılmadan boş oda sabit kalır.
+    player.render(frameAt(p));
 
     sticky.style.setProperty('--night', String(easeOut(clamp((p - B[4]) / (B[5] - B[4])))));
     sticky.style.setProperty('--tag', String(clamp((p - B[5]) / 0.1)));
@@ -188,34 +187,15 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   const kick = () => { measure(); if (!raf) { lastT = 0; raf = requestAnimationFrame(loop); } };
   addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', () => { player.resize(); kick(); });
+  addEventListener('resize', kick);
   measure(); current = target;
 
-  // kareleri yükle: kaba geçiş hazır olunca sahne görünür, gerisi arkadan gelir
+  // Yeni kare geldikçe bekleyen çizime kat. Etkileşim beklerken zamanlayıcı çalıştırma.
   player.load((first, all) => {
     loadBar.style.width = (all * 100).toFixed(1) + '%';
     if (all >= 1) loadEl.classList.add('is-done');
-  }).then(() => { canvas.classList.add('is-ready'); render(current); });
-  // yeni kareler geldikçe yeniden çiz
-  const tick = setInterval(() => { render(current); if (player.loadedCount >= player.order().length) clearInterval(tick); }, 250);
-
-  // sayfa yükleyicisi kapanınca ölçü çizgilerini oynat
-  if (!reduceMotion) {
-    const startIntro = () => {
-      const t0 = performance.now();
-      (function step(now) {
-        intro = clamp((now - t0) / 2600);
-        render(current);
-        if (intro < 1) requestAnimationFrame(step);
-      })(t0);
-    };
-    if (document.body.classList.contains('is-loading')) {
-      const mo = new MutationObserver(() => {
-        if (!document.body.classList.contains('is-loading')) { mo.disconnect(); setTimeout(startIntro, 300); }
-      });
-      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    } else setTimeout(startIntro, 300);
-  }
+    if (first >= 1 && player.visible && !raf) raf = requestAnimationFrame(loop);
+  }).then(() => { render(current); canvas.classList.add('is-ready'); });
 })();
 
 /* =========================================================

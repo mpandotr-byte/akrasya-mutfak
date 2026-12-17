@@ -18,7 +18,7 @@
       this.focus = opts.focus || [0.5, 0.5];
       this.imgs = new Array(this.count + 1);
       this.ok = new Uint8Array(this.count + 1);
-      this.loadedCount = 0;
+      this.firstFailed = false;
       this.frame = 1; this.drawn = -1;
       this.zoom = 1; this.panX = 0; this.panY = 0;
       this.visible = true;
@@ -26,7 +26,7 @@
       addEventListener('resize', this.resize);
       this.resize();
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(es => { this.visible = es[0].isIntersecting; if (this.visible) this.drawn = -1; }).observe(canvas);
+        new IntersectionObserver(es => { this.visible = es[0].isIntersecting; if (this.visible) this.render(this.frame); }).observe(canvas);
       }
     }
 
@@ -58,17 +58,20 @@
             const i = q[idx++]; active++;
             const im = new Image(); im.decoding = 'async';
             im.onload = () => {
-              const fin = () => { this.imgs[i] = im; this.ok[i] = 1; this.loadedCount++; this.drawn = -1; end(); };
+              const fin = () => { this.imgs[i] = im; this.ok[i] = 1; end(); };
               im.decode ? im.decode().then(fin, fin) : fin();
             };
-            im.onerror = end;
+            im.onerror = () => {
+              if (i === 1) this.firstFailed = true;
+              end();
+            };
             im.src = this.path(i);
           }
         };
         const end = () => {
           active--; done++;
           if (onProgress) onProgress(Math.min(1, done / need), Math.min(1, done / (open ? q.length : coarse)));
-          if (!resolved && done >= need) { resolved = true; resolveFirst(this); }
+          if (!resolved && done >= need && (this.ok[1] || this.firstFailed)) { resolved = true; resolveFirst(this); }
           next();
         };
         pump = next;
@@ -104,8 +107,9 @@
 
     /** f: 1..count (ondalıklı) */
     render(f) {
-      if (!this.visible) return;
-      f = Math.max(1, Math.min(this.count, f));
+      this.frame = f = Math.max(1, Math.min(this.count, f));
+      // Açılış karesi geç gelirse henüz kurulmamış dolapları önden gösterme.
+      if (!this.visible || (f === 1 && !this.ok[1] && !this.firstFailed)) return;
       const a = Math.floor(f), t = f - a;
       const ia = this.nearest(a), ib = this.nearest(Math.min(this.count, a + 1));
       if (!ia) return;
