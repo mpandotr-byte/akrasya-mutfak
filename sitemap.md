@@ -1,6 +1,6 @@
 # Akrasya Mutfak content map
 
-Inventory scope: complete. Public documents: 108.
+Inventory scope: complete. Public documents: 109.
 
 Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer, gardırop, banyo dolabı ve TV ünitesi tasarlar, üretir, Türkiye'nin 81 iline sevk ve monte eder. Ücretsiz online mutfak tasarım aracı ve teklif.
 
@@ -123,3 +123,4 @@ Foça / İzmir merkezli Akrasya Mutfak; ölçüye özel mutfak dolabı, vestiyer
 - [Yalova mutfak dolabı](https://akrasyamutfak.com/yalova-mutfak-dolabi/index.md): Yalova iline ölçüye özel mutfak dolabı: mutfağınızı ücretsiz online araçla tasarlayın, teklif alın. Üretim Foça / İzmir'de; Yalova iline sevkiyat ve yerinde montaj. (tr-TR); [canonical page](https://akrasyamutfak.com/yalova-mutfak-dolabi/).
 - [Yozgat mutfak dolabı](https://akrasyamutfak.com/yozgat-mutfak-dolabi/index.md): Yozgat iline ölçüye özel mutfak dolabı: mutfağınızı ücretsiz online araçla tasarlayın, teklif alın. Üretim Foça / İzmir'de; Yozgat iline sevkiyat ve yerinde montaj. (tr-TR); [canonical page](https://akrasyamutfak.com/yozgat-mutfak-dolabi/).
 - [Zonguldak mutfak dolabı](https://akrasyamutfak.com/zonguldak-mutfak-dolabi/index.md): Zonguldak iline ölçüye özel mutfak dolabı: mutfağınızı ücretsiz online araçla tasarlayın, teklif alın. Üretim Foça / İzmir'de; Zonguldak iline sevkiyat ve yerinde montaj. (tr-TR); [canonical page](https://akrasyamutfak.com/zonguldak-mutfak-dolabi/).
+- [Mutfak dolabı tekliflerini karşılaştırın](https://akrasyamutfak.com/mutfak-dolabi-teklif-karsilastirma/index.md) — HTML: https://akrasyamutfak.com/mutfak-dolabi-teklif-karsilastirma/

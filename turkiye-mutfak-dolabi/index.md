@@ -6,7 +6,7 @@ Locale: tr-TR
 
 Purpose: Akrasya Mutfak, Türkiye'nin 81 iline ölçüye özel mutfak dolabı üretir, sevk eder ve yerinde monte eder. Mutfağınızı ücretsiz online tasarım aracında çizin, bulunduğunuz ilden teklif alın.
 
-Content updated: 2026-12-12
+Content updated: 2026-12-15
 
 Source revision: site-2026-12-12
 
@@ -85,3 +85,12 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 - [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
 - [Toplu konut ve müteahhit projelerine mutfak dolabı](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/index.md)
 - [İzmir ölçüye özel mutfak dolabı](https://akrasyamutfak.com/izmir-mutfak-dolabi/index.md)
+
+
+## Ölçüden montaja, 81 ilde Akrasya
+
+Akrasya Mutfak’ın profesyonel ekibi Türkiye’nin 81 iline hizmet verir. Ölçüye özel mutfak ve banyo dolabı, vestiyer, gardırop ve TV ünitelerini Foça’daki atölyemizde üretir, adresinize sevk eder ve yerinde monte ederiz.
+
+İlk teklif için her duvarın uzunluğunu, pencere ve kapıların köşeye uzaklığını ve ankastre cihazların modelini paylaşın. İki teklifi karşılaştırırken gövde, kapak, mekanizma, tezgâh, nakliye ve montaj bedellerini ayrı ayrı sorun.
+
+[Mutfağınızı tasarlayın](https://akrasyamutfak.com/mutfak-tasarim-araci/) · [Toplu konut projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/)

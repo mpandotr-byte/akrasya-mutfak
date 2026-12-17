@@ -6,7 +6,7 @@ Locale: tr-TR
 
 Purpose: Ağrı iline ölçüye özel mutfak dolabı: mutfağınızı ücretsiz online araçla tasarlayın, teklif alın. Üretim Foça / İzmir'de; Ağrı iline sevkiyat ve yerinde montaj.
 
-Content updated: 2026-12-12
+Content updated: 2026-12-15
 
 Source revision: site-2026-12-12
 
@@ -84,3 +84,12 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 - [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)
 - [Online mutfak tasarım ve ölçü hesaplama aracı](https://akrasyamutfak.com/mutfak-tasarim-araci/index.md)
 - [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
+
+
+## Ağrı için montaj öncesi ölçü listesi
+
+Ağrı genelinde (Merkez, Doğubayazıt, Patnos, Diyadin dahil) profesyonel ekibimizle ölçüye özel ürünlerimizi adresinize ulaştırıyor ve monte ediyoruz. Üretim yerimiz İzmir, Foça.
+
+Teklif örneği — Ağrı / Merkez, L mutfak, 310 ve 220 cm duvar, 60 cm bulaşık makinesi. Bu örneği kendi ölçülerinizle güncelleyin. Su giderinin köşeye uzaklığını, katı ve yük asansörü olup olmadığını ekleyin. Üretimden önce son ölçüyü ekiple teyit edin.
+
+[İlinizi seçin](https://akrasyamutfak.com/turkiye-mutfak-dolabi/) · [Mutfağınızı tasarlayın](https://akrasyamutfak.com/mutfak-tasarim-araci/) · [Toplu konut projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/)

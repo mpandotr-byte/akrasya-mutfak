@@ -6,7 +6,7 @@ Locale: tr-TR
 
 Purpose: İzmir'de ölçüye özel mutfak dolabı, vestiyer ve gardırop: Foça atölyesinde üretim, yerinde ölçü, 3D tasarım ve montaj. Ücretsiz online tasarım aracı ve teklif.
 
-Content updated: 2026-12-12
+Content updated: 2026-12-15
 
 Source revision: site-2026-12-12
 
@@ -72,3 +72,12 @@ Fiyat teklifi ücretsizdir. [Teklif formunu](https://akrasyamutfak.com/#teklif) 
 - [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md)
 - [Ölçüye özel mutfak dolabı](https://akrasyamutfak.com/mutfak-dolabi/index.md)
 - [81 ilde ölçüye özel mutfak dolabı](https://akrasyamutfak.com/turkiye-mutfak-dolabi/index.md)
+
+
+## İzmir için montaj öncesi ölçü listesi
+
+İzmir genelinde (Foça, Menemen, Aliağa dahil) profesyonel ekibimizle ölçüye özel ürünlerimizi adresinize ulaştırıyor ve monte ediyoruz. Üretim yerimiz İzmir, Foça.
+
+Teklif örneği — İzmir / Foça, L mutfak, 310 ve 220 cm duvar, 60 cm bulaşık makinesi. Bu örneği kendi ölçülerinizle güncelleyin. Su giderinin köşeye uzaklığını, katı ve yük asansörü olup olmadığını ekleyin. Üretimden önce son ölçüyü ekiple teyit edin.
+
+[İlinizi seçin](https://akrasyamutfak.com/turkiye-mutfak-dolabi/) · [Mutfağınızı tasarlayın](https://akrasyamutfak.com/mutfak-tasarim-araci/) · [Toplu konut projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/)

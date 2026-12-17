@@ -6,7 +6,7 @@ Locale: tr-TR
 
 Purpose: İşletme özeti, hizmetler, tasarım aracı ve iletişim
 
-Content updated: 2026-12-12
+Content updated: 2026-12-15
 
 Source revision: site-2026-12-12
 
@@ -82,3 +82,12 @@ Aksu Yaşam Merkezi (İSKAR, Sivas): 3 blok, 28.000 m² inşaat alanı, 252 konu
 - [Foça mutfak dolabı](https://akrasyamutfak.com/foca-mutfak-dolabi/index.md): Atölyenin bulunduğu ilçe; yazlık ve sahil evleri.
 - [Menemen mutfak dolabı](https://akrasyamutfak.com/menemen-mutfak-dolabi/index.md): Yeni daire ve tadilat.
 - [Aliağa mutfak dolabı](https://akrasyamutfak.com/aliaga-mutfak-dolabi/index.md): Ev, site ve lojman projeleri.
+
+
+## Ölçüden montaja, 81 ilde Akrasya
+
+Akrasya Mutfak’ın profesyonel ekibi Türkiye’nin 81 iline hizmet verir. Ölçüye özel mutfak ve banyo dolabı, vestiyer, gardırop ve TV ünitelerini Foça’daki atölyemizde üretir, adresinize sevk eder ve yerinde monte ederiz.
+
+İlk teklif için her duvarın uzunluğunu, pencere ve kapıların köşeye uzaklığını ve ankastre cihazların modelini paylaşın. İki teklifi karşılaştırırken gövde, kapak, mekanizma, tezgâh, nakliye ve montaj bedellerini ayrı ayrı sorun.
+
+[İlinizi seçin](https://akrasyamutfak.com/turkiye-mutfak-dolabi/) · [Mutfağınızı tasarlayın](https://akrasyamutfak.com/mutfak-tasarim-araci/) · [Toplu konut projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/)

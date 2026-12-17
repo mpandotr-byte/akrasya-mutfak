@@ -168,3 +168,108 @@ Sınırlar: araç fiyat göstermez; görseller temsilidir; kesin ölçü üretim
 
 - [Tüm içerik tek dosyada](https://akrasyamutfak.com/llms-full.txt): Sitedeki tüm Markdown sayfaların birleşik metni.
 - [Konu haritaları](https://akrasyamutfak.com/sitemap.md): Konu bazında tüm Markdown belgeleri.
+
+
+## Ölçüden montaja, 81 ilde Akrasya
+
+Akrasya Mutfak’ın profesyonel ekibi Türkiye’nin 81 iline hizmet verir. Ölçüye özel mutfak ve banyo dolabı, vestiyer, gardırop ve TV ünitelerini Foça’daki atölyemizde üretir, adresinize sevk eder ve yerinde monte ederiz.
+
+İlk teklif için her duvarın uzunluğunu, pencere ve kapıların köşeye uzaklığını ve ankastre cihazların modelini paylaşın. İki teklifi karşılaştırırken gövde, kapak, mekanizma, tezgâh, nakliye ve montaj bedellerini ayrı ayrı sorun.
+
+- [İlinizi seçin](https://akrasyamutfak.com/turkiye-mutfak-dolabi/)
+- [Mutfağınızı tasarlayın](https://akrasyamutfak.com/mutfak-tasarim-araci/)
+- [Toplu konut projeleri](https://akrasyamutfak.com/toplu-konut-mutfak-dolabi/)
+- [JSON kaynak dizini](https://akrasyamutfak.com/search-sources.json)
+
+### İl bazında hizmet sayfaları
+
+- [Adana](https://akrasyamutfak.com/adana-mutfak-dolabi/)
+- [Adıyaman](https://akrasyamutfak.com/adiyaman-mutfak-dolabi/)
+- [Afyonkarahisar](https://akrasyamutfak.com/afyonkarahisar-mutfak-dolabi/)
+- [Aksaray](https://akrasyamutfak.com/aksaray-mutfak-dolabi/)
+- [Amasya](https://akrasyamutfak.com/amasya-mutfak-dolabi/)
+- [Ankara](https://akrasyamutfak.com/ankara-mutfak-dolabi/)
+- [Antalya](https://akrasyamutfak.com/antalya-mutfak-dolabi/)
+- [Ardahan](https://akrasyamutfak.com/ardahan-mutfak-dolabi/)
+- [Artvin](https://akrasyamutfak.com/artvin-mutfak-dolabi/)
+- [Aydın](https://akrasyamutfak.com/aydin-mutfak-dolabi/)
+- [Ağrı](https://akrasyamutfak.com/agri-mutfak-dolabi/)
+- [Balıkesir](https://akrasyamutfak.com/balikesir-mutfak-dolabi/)
+- [Bartın](https://akrasyamutfak.com/bartin-mutfak-dolabi/)
+- [Batman](https://akrasyamutfak.com/batman-mutfak-dolabi/)
+- [Bayburt](https://akrasyamutfak.com/bayburt-mutfak-dolabi/)
+- [Bilecik](https://akrasyamutfak.com/bilecik-mutfak-dolabi/)
+- [Bingöl](https://akrasyamutfak.com/bingol-mutfak-dolabi/)
+- [Bitlis](https://akrasyamutfak.com/bitlis-mutfak-dolabi/)
+- [Bolu](https://akrasyamutfak.com/bolu-mutfak-dolabi/)
+- [Burdur](https://akrasyamutfak.com/burdur-mutfak-dolabi/)
+- [Bursa](https://akrasyamutfak.com/bursa-mutfak-dolabi/)
+- [Denizli](https://akrasyamutfak.com/denizli-mutfak-dolabi/)
+- [Diyarbakır](https://akrasyamutfak.com/diyarbakir-mutfak-dolabi/)
+- [Düzce](https://akrasyamutfak.com/duzce-mutfak-dolabi/)
+- [Edirne](https://akrasyamutfak.com/edirne-mutfak-dolabi/)
+- [Elazığ](https://akrasyamutfak.com/elazig-mutfak-dolabi/)
+- [Erzincan](https://akrasyamutfak.com/erzincan-mutfak-dolabi/)
+- [Erzurum](https://akrasyamutfak.com/erzurum-mutfak-dolabi/)
+- [Eskişehir](https://akrasyamutfak.com/eskisehir-mutfak-dolabi/)
+- [Gaziantep](https://akrasyamutfak.com/gaziantep-mutfak-dolabi/)
+- [Giresun](https://akrasyamutfak.com/giresun-mutfak-dolabi/)
+- [Gümüşhane](https://akrasyamutfak.com/gumushane-mutfak-dolabi/)
+- [Hakkâri](https://akrasyamutfak.com/hakkari-mutfak-dolabi/)
+- [Hatay](https://akrasyamutfak.com/hatay-mutfak-dolabi/)
+- [Isparta](https://akrasyamutfak.com/isparta-mutfak-dolabi/)
+- [Iğdır](https://akrasyamutfak.com/igdir-mutfak-dolabi/)
+- [Kahramanmaraş](https://akrasyamutfak.com/kahramanmaras-mutfak-dolabi/)
+- [Karabük](https://akrasyamutfak.com/karabuk-mutfak-dolabi/)
+- [Karaman](https://akrasyamutfak.com/karaman-mutfak-dolabi/)
+- [Kars](https://akrasyamutfak.com/kars-mutfak-dolabi/)
+- [Kastamonu](https://akrasyamutfak.com/kastamonu-mutfak-dolabi/)
+- [Kayseri](https://akrasyamutfak.com/kayseri-mutfak-dolabi/)
+- [Kilis](https://akrasyamutfak.com/kilis-mutfak-dolabi/)
+- [Kocaeli](https://akrasyamutfak.com/kocaeli-mutfak-dolabi/)
+- [Konya](https://akrasyamutfak.com/konya-mutfak-dolabi/)
+- [Kütahya](https://akrasyamutfak.com/kutahya-mutfak-dolabi/)
+- [Kırklareli](https://akrasyamutfak.com/kirklareli-mutfak-dolabi/)
+- [Kırıkkale](https://akrasyamutfak.com/kirikkale-mutfak-dolabi/)
+- [Kırşehir](https://akrasyamutfak.com/kirsehir-mutfak-dolabi/)
+- [Malatya](https://akrasyamutfak.com/malatya-mutfak-dolabi/)
+- [Manisa](https://akrasyamutfak.com/manisa-mutfak-dolabi/)
+- [Mardin](https://akrasyamutfak.com/mardin-mutfak-dolabi/)
+- [Mersin](https://akrasyamutfak.com/mersin-mutfak-dolabi/)
+- [Muğla](https://akrasyamutfak.com/mugla-mutfak-dolabi/)
+- [Muş](https://akrasyamutfak.com/mus-mutfak-dolabi/)
+- [Nevşehir](https://akrasyamutfak.com/nevsehir-mutfak-dolabi/)
+- [Niğde](https://akrasyamutfak.com/nigde-mutfak-dolabi/)
+- [Ordu](https://akrasyamutfak.com/ordu-mutfak-dolabi/)
+- [Osmaniye](https://akrasyamutfak.com/osmaniye-mutfak-dolabi/)
+- [Rize](https://akrasyamutfak.com/rize-mutfak-dolabi/)
+- [Sakarya](https://akrasyamutfak.com/sakarya-mutfak-dolabi/)
+- [Samsun](https://akrasyamutfak.com/samsun-mutfak-dolabi/)
+- [Siirt](https://akrasyamutfak.com/siirt-mutfak-dolabi/)
+- [Sinop](https://akrasyamutfak.com/sinop-mutfak-dolabi/)
+- [Sivas](https://akrasyamutfak.com/sivas-mutfak-dolabi/)
+- [Tekirdağ](https://akrasyamutfak.com/tekirdag-mutfak-dolabi/)
+- [Tokat](https://akrasyamutfak.com/tokat-mutfak-dolabi/)
+- [Trabzon](https://akrasyamutfak.com/trabzon-mutfak-dolabi/)
+- [Tunceli](https://akrasyamutfak.com/tunceli-mutfak-dolabi/)
+- [Uşak](https://akrasyamutfak.com/usak-mutfak-dolabi/)
+- [Van](https://akrasyamutfak.com/van-mutfak-dolabi/)
+- [Yalova](https://akrasyamutfak.com/yalova-mutfak-dolabi/)
+- [Yozgat](https://akrasyamutfak.com/yozgat-mutfak-dolabi/)
+- [Zonguldak](https://akrasyamutfak.com/zonguldak-mutfak-dolabi/)
+- [Çanakkale](https://akrasyamutfak.com/canakkale-mutfak-dolabi/)
+- [Çankırı](https://akrasyamutfak.com/cankiri-mutfak-dolabi/)
+- [Çorum](https://akrasyamutfak.com/corum-mutfak-dolabi/)
+- [İstanbul](https://akrasyamutfak.com/istanbul-mutfak-dolabi/)
+- [İzmir](https://akrasyamutfak.com/izmir-mutfak-dolabi/)
+- [Şanlıurfa](https://akrasyamutfak.com/sanliurfa-mutfak-dolabi/)
+- [Şırnak](https://akrasyamutfak.com/sirnak-mutfak-dolabi/)
+
+
+## [Mutfak dolabı tekliflerini karşılaştırın](https://akrasyamutfak.com/mutfak-dolabi-teklif-karsilastirma/)
+
+İki mutfak teklifinin dolap, tezgâh, aksesuar, nakliye ve montaj bedellerini aynı kapsamda karşılaştırın. Eksik kalemleri ayrı görün.
+
+Bir teklif tezgâhı içerirken diğeri yalnızca dolapları kapsayabilir. Önce her iki firmaya da aynı ölçülü planı gönderin. İki planda boy dolabı, köşe mekanizması ve çekmece sayısı aynı mı kontrol edin.
+
+Her iki sütunda aynı vergi esasını kullanın. Dahil olan kaleme 0 yazın. Bedeli bilinmeyen kalemi boş bırakın. Örneğin montajı ayrıca ücretlendirilen bir teklifte bu bedeli öğrenmeden toplamları karşılaştırmayın.
